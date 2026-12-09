@@ -18,37 +18,32 @@ internal static class Program {
   catch(Exception e) { Log(e.ToString()); MessageBox.Show("MyRDP 启动失败。\r\n"+e.Message+"\r\n日志："+LogFile,"MyRDP",MessageBoxButtons.OK,MessageBoxIcon.Error); return 1; }
  }
  static void Seed() {
-  if(File.Exists(Script)) return;
-  using(Stream s=Assembly.GetExecutingAssembly().GetManifestResourceStream("MyRDP.RDP-Panel.ps1")) {
-   if(s==null) throw new Exception("EXE 缺少内置面板源码。");
-   string t=Script+".new"; using(FileStream f=File.Create(t)) s.CopyTo(f);
-   Validate(t,null); File.Move(t,Script); Log("初始化内置源码");
-  }
- }
- static void Update() {
+  string temp=Script+".seed-"+Guid.NewGuid().ToString("N");
   try {
-   ServicePointManager.SecurityProtocol=SecurityProtocolType.Tls12;
-   HttpWebRequest q=(HttpWebRequest)WebRequest.Create("https://api.github.com/repos/"+Repo+"/contents/"+Name+"?ref=main");
-   q.UserAgent="MyRDP-Launcher"; q.Accept="application/vnd.github+json"; q.Timeout=12000;
-   using(HttpWebResponse r=(HttpWebResponse)q.GetResponse())
-   using(StreamReader sr=new StreamReader(r.GetResponseStream(),Encoding.UTF8)) {
-    var j=new JavaScriptSerializer().DeserializeObject(sr.ReadToEnd()) as System.Collections.Generic.Dictionary<string,object>;
-    if(j==null || (string)j["type"]!="file" || (string)j["path"]!=Name || (string)j["encoding"]!="base64") throw new Exception("GitHub 源码元数据无效");
-    string blob=Convert.ToString(j["sha"]); int size=Convert.ToInt32(j["size"]);
-    if(!Regex.IsMatch(blob,"^[0-9a-fA-F]{40}$") || size<3 || size>900000) throw new Exception("源码大小或哈希格式无效");
-    byte[] data=Convert.FromBase64String(Convert.ToString(j["content"]).Replace("\r","").Replace("\n","").Trim());
-    if(data.Length!=size || !String.Equals(GitSha(data),blob,StringComparison.OrdinalIgnoreCase)) throw new Exception("Git blob 校验失败");
-    if(data[0]!=239 || data[1]!=187 || data[2]!=191) throw new Exception("源码编码无效");
-    string text=Encoding.UTF8.GetString(data,3,data.Length-3);
-    Match m=Regex.Match(text,@"(?m)^\$script:AppVersion\s*=\s*'(\d+\.\d+\.\d+)'\s*$");
-    if(!m.Success) throw new Exception("无法识别远程版本");
-    Version remote=new Version(m.Groups[1].Value), local=ReadVersion(Script);
-    if(remote<=local) { Log("源码已是最新："+local); return; }
-    string temp=Script+".download"; File.WriteAllBytes(temp,data); Validate(temp,remote);
-    if(File.Exists(Previous)) File.Delete(Previous);
-    File.Replace(temp,Script,Previous); Log("源码更新："+local+" -> "+remote);
+   using(Stream stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("MyRDP.RDP-Panel.ps1")) {
+    if(stream==null) throw new Exception("Embedded panel missing.");
+    using(FileStream f=File.Create(temp)) stream.CopyTo(f);
    }
-  } catch(Exception e) { Log("在线更新失败，使用本地源码："+e.Message); }
+   Version embedded=ReadVersion(temp);
+   string marker=Path.Combine(Root,"launcher-"+embedded.ToString()+".initialized");
+   if(!File.Exists(Script)) {
+    Validate(temp,embedded); File.Move(temp,Script); Log("Initialized embedded panel"); File.WriteAllText(marker,"ok"); return;
+   }
+   if(File.Exists(marker)) return; // Do not undo a subsequent rollback.
+   Version current;
+   try { current=ReadVersion(Script); }
+   catch {
+    if(File.Exists(Previous)) {
+     Validate(Previous,null); File.Copy(Previous,Script,true); current=ReadVersion(Script); Log("Recovered previous panel");
+    } else {
+     Validate(temp,embedded); File.Replace(temp,Script,Previous); File.WriteAllText(marker,"ok"); return;
+    }
+   }
+   if(current<embedded && MessageBox.Show("Install the panel bundled with this launcher ("+embedded+")? Your saved settings are kept.","MyRDP",MessageBoxButtons.YesNo,MessageBoxIcon.Question)==DialogResult.Yes) {
+    Validate(temp,embedded); File.Replace(temp,Script,Previous); Log("Installed bundled panel "+embedded);
+   }
+   File.WriteAllText(marker,"ok");
+  } finally { if(File.Exists(temp)) File.Delete(temp); }
  }
  static void Validate(string path,Version expected) {
   byte[] b=File.ReadAllBytes(path);
