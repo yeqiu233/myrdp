@@ -44,5 +44,52 @@ jobs:
           if (-not $credentialCode.Success) { throw 'Missing credential metadata code.' }
           Add-Type -TypeDefinition $credentialCode.Groups[1].Value -Language CSharp
           if ($source -match 'Remove-LocalUser|Remove-CimInstance|Disable-LocalUser') { throw 'Unexpected local account management operation.' }
+          # Non-destructive smoke tests: execute only whitelisted UI/formatting functions.
+          $ast = [System.Management.Automation.Language.Parser]::ParseFile($path,[ref]$tokens,[ref]$errors)
+          $wanted = @('Add-Options','Select-Value','Test-RdpAddress','Initialize-Profile','Initialize-ProfileExtras','Get-ProfileDefaults','Set-ProfileEditor','Get-ConnectionProfileLines','Draw-Trend','Start-SamplerJob','Read-SamplerJob','Show-Metric','Update-NetSample','Update-LiveSample')
+          foreach ($fn in $ast.FindAll({param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst]},$true)) {
+            if ($wanted -contains $fn.Name) { . ([scriptblock]::Create($fn.Extent.Text)) }
+          }
+          $ui = @{}
+          foreach ($node in $document.SelectNodes('//*[@*[local-name()="Name"]]')) {
+            $name = $node.GetAttribute('Name','http://schemas.microsoft.com/winfx/2006/xaml')
+            if ($name) { $ui[$name]=$window.FindName($name) }
+          }
+          function Get-RegValue($p,$n) { return $null }
+          $policy='mock'
+          foreach ($name in @('ProfileCombos','ProfileTexts','ProfileChecks')) {
+            $needle = '$script:' + $name + '='
+            $line = @($source -split '\r?\n' | Where-Object { $_.StartsWith($needle) })[0]
+            if (-not $line) { throw "Missing profile field list $name" }
+            . ([scriptblock]::Create($line))
+          }
+          Initialize-Profile
+          Initialize-ProfileExtras
+          $script:ProfileDefaults=Get-ProfileDefaults
+          $ui.ProfileAddress.Text='192.0.2.10:3389'
+          $ui.ProfileAlias.Text='Test profile'
+          Select-Value $ui.Resolution '2560x1440'
+          $ui.RedirectDrive.IsChecked=$false
+          $saved=Get-ProfileDefaults
+          Set-ProfileEditor $script:ProfileDefaults
+          Set-ProfileEditor $saved
+          $lines=@(Get-ConnectionProfileLines)
+          foreach ($expected in @('full address:s:192.0.2.10:3389','desktopwidth:i:2560','desktopheight:i:1440','authentication level:i:2','drivestoredirect:s:','redirectclipboard:i:1')) { if ($lines -notcontains $expected) { throw "Missing profile output $expected" } }
+          if ($lines -match '(?i)^password') { throw 'Profile unexpectedly includes a password.' }
+          if (Test-RdpAddress "test /admin") { throw 'Invalid target accepted.' }
+          $script:NetTarget='test'; $script:NetSamples=@()
+          Update-NetSample ([pscustomobject]@{Ms=12;Status='Success';Time=(Get-Date)})
+          Update-NetSample ([pscustomobject]@{Ms=18;Status='Success';Time=(Get-Date)})
+          Update-NetSample ([pscustomobject]@{Ms=$null;Status='TimedOut';Time=(Get-Date)})
+          if ($ui.NetCount.Text -ne '3' -or $ui.NetJitter.Text -notmatch '6') { throw 'Network sample calculation failed.' }
+          $script:LiveSamples=@(); $script:OverlayText=$null
+          Update-LiveSample ([pscustomobject]@{Fps=60;Input=60;ServerDrops=0;NetworkDrops=2;ClientDrops=0;TcpRtt=10;UdpRtt=$null;TcpBw=100;UdpBw=$null;Cpu=20;Memory=30;Gpu=10;Encoder=5;Decoder=0;InputDelay=1;EncodeTime=3})
+          if ($ui.LiveFps.Text -ne '60' -or $ui.LiveAdvice.Text -notmatch '网络') { throw 'Live sample display failed.' }
+          $script:Workers=@{}
+          Start-SamplerJob 'test' { param($x) $x*2 } @(21)
+          $deadline=(Get-Date).AddSeconds(15)
+          do { Start-Sleep -Milliseconds 100; $result=Read-SamplerJob 'test' } until ($result -or (Get-Date) -gt $deadline)
+          if (-not $result -or $result.Data[0] -ne 42) { throw 'Async sampling smoke test failed.' }
+          Write-Host 'Profile roundtrip, sample display and async worker smoke tests passed.'
           $window.Close()
           Write-Host 'PowerShell syntax and WPF XAML validation passed.'
