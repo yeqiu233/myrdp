@@ -1,9 +1,9 @@
 ﻿# MyRDP
-$script:AppVersion = '1.1.2'
+$script:AppVersion = '1.1.3'
 $ErrorActionPreference = 'Stop'
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
-    Start-Process "$PSHOME\powershell.exe" -Verb RunAs -ArgumentList ('-NoProfile -STA -ExecutionPolicy Bypass -File "' + $PSCommandPath + '"')
+    Start-Process "$PSHOME\powershell.exe" -Verb RunAs -WindowStyle Hidden -ArgumentList ('-NoProfile -STA -ExecutionPolicy Bypass -File "' + $PSCommandPath + '"')
     return
 }
 Add-Type -AssemblyName PresentationFramework,PresentationCore,WindowsBase
