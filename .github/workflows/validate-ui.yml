@@ -23,7 +23,8 @@ jobs:
             $errors | Format-List | Out-String | Write-Error
           }
           $source = Get-Content -LiteralPath $path -Raw
-          $match = [regex]::Match($source, "(?s)\[xml\]\$xaml\s*=\s*@'\r?\n(.*?)\r?\n'@")
+          $pattern = '(?s)\[xml\]\$xaml\s*=\s*@''\r?\n(.*?)\r?\n''@'
+          $match = [regex]::Match($source, $pattern)
           if (-not $match.Success) { throw 'Could not extract the WPF XAML here-string.' }
           [xml]$document = $match.Groups[1].Value
           Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
