@@ -26,7 +26,7 @@ jobs:
           $m = Select-String -Path RDP-Panel.ps1 -Pattern "AppVersion"
           $v = [regex]::Match((Get-Content RDP-Panel.ps1 -Raw), "AppVersion\s*=\s*'([0-9.]+)'").Groups[1].Value
           if (-not $v) { throw 'Cannot determine app version' }
-          msbuild Launcher\MyRDP.csproj /t:Rebuild /p:Configuration=Release /verbosity:minimal
+          dotnet build Launcher\MyRDP.csproj --configuration Release --verbosity minimal
           if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
           Copy-Item Launcher\bin\Release\MyRDP.exe "MyRDP-$v.exe"
           "APP_VERSION=$v" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
