@@ -1,5 +1,13 @@
 # 更新日志
 
+## v1.1.3
+
+- 新增独立 WinExe 启动器 MyRDP.exe，内置初始面板源码并提供无控制台启动。
+- 启动时从 GitHub main 获取 PowerShell 源码，验证 Git blob SHA-1、长度、UTF-8 BOM、版本和语法后更新本地缓存。
+- 源码缓存位于 LocalAppData，网络不可用时离线启动；保留上一版源码及日志。
+- 启动器以普通用户运行，WPF 面板按需通过 UAC 提权。
+- 新增 Windows GitHub Actions 启动器构建和 Release 上传工作流；普通面板源码更新不重建 EXE。
+
 ## v1.1.2
 
 - 重构 WPF 界面：左侧深色导航、浅色工作区、统一圆角卡片、按钮及输入样式，优化标题与信息层级。
