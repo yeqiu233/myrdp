@@ -1,5 +1,5 @@
 ﻿# MyRDP
-$script:AppVersion = '1.1.3'
+$script:AppVersion = '1.1.4'
 $ErrorActionPreference = 'Stop'
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
@@ -16,23 +16,26 @@ $stations = 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations'
 $ts = 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server'
 $nl = [Environment]::NewLine
 [xml]$xaml = @'
-<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="MyRDP · 远程桌面控制中心" Width="1240" Height="820" MinWidth="900" MinHeight="620" WindowStartupLocation="CenterScreen" Background="#F4F6FA" FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="13" Foreground="#192436" UseLayoutRounding="True" SnapsToDevicePixels="True">
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework" Title="MyRDP · 远程桌面控制中心" Width="1320" Height="860" MinWidth="1000" MinHeight="680" WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize" Background="#EEF1F5" FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="13" Foreground="#202938" UseLayoutRounding="True" SnapsToDevicePixels="True" ShowInTaskbar="True">
+ <shell:WindowChrome.WindowChrome>
+  <shell:WindowChrome CaptionHeight="54" ResizeBorderThickness="7" CornerRadius="10" GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
+ </shell:WindowChrome.WindowChrome>
  <Window.Resources>
-  <SolidColorBrush x:Key="Ink" Color="#192436"/>
-  <SolidColorBrush x:Key="Muted" Color="#64748B"/>
-  <SolidColorBrush x:Key="Line" Color="#E1E7F0"/>
-  <SolidColorBrush x:Key="Accent" Color="#2563EB"/>
+  <SolidColorBrush x:Key="Ink" Color="#202938"/>
+  <SolidColorBrush x:Key="Muted" Color="#7A8493"/>
+  <SolidColorBrush x:Key="Line" Color="#E7EAF0"/>
+  <SolidColorBrush x:Key="Accent" Color="#3978E8"/>
   <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
-  <Style x:Key="PageTitle" TargetType="TextBlock"><Setter Property="FontSize" Value="25"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="Margin" Value="0,0,0,4"/></Style>
+  <Style x:Key="PageTitle" TargetType="TextBlock"><Setter Property="FontSize" Value="24"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="Margin" Value="0,0,0,4"/></Style>
   <Style x:Key="SubTitle" TargetType="TextBlock"><Setter Property="Foreground" Value="{StaticResource Muted}"/><Setter Property="FontSize" Value="12"/><Setter Property="Margin" Value="0,0,0,17"/></Style>
   <Style x:Key="Heading" TargetType="TextBlock"><Setter Property="FontSize" Value="16"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="Margin" Value="0,0,0,12"/></Style>
   <Style x:Key="Label" TargetType="TextBlock"><Setter Property="Foreground" Value="#34445B"/><Setter Property="FontWeight" Value="Medium"/><Setter Property="Margin" Value="0,0,0,5"/></Style>
   <Style x:Key="Hint" TargetType="TextBlock"><Setter Property="Foreground" Value="{StaticResource Muted}"/><Setter Property="FontSize" Value="12"/><Setter Property="LineHeight" Value="19"/></Style>
-  <Style x:Key="Card" TargetType="Border"><Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="12"/><Setter Property="Padding" Value="17"/></Style>
+  <Style x:Key="Card" TargetType="Border"><Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="13"/><Setter Property="Padding" Value="20"/></Style>
   <Style x:Key="Metric" TargetType="Border"><Setter Property="Background" Value="#F5F8FC"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="9"/><Setter Property="Padding" Value="11"/><Setter Property="Margin" Value="0,0,8,0"/></Style>
   <Style x:Key="MetricValue" TargetType="TextBlock"><Setter Property="FontSize" Value="22"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#334155"/><Setter Property="Margin" Value="0,6,0,0"/></Style>
   <Style TargetType="Button">
-   <Setter Property="Background" Value="White"/><Setter Property="Foreground" Value="#334155"/><Setter Property="BorderBrush" Value="#D6DFEA"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="13,8"/><Setter Property="MinHeight" Value="36"/><Setter Property="Margin" Value="0,0,8,8"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontWeight" Value="Medium"/>
+   <Setter Property="Background" Value="White"/><Setter Property="Foreground" Value="#334155"/><Setter Property="BorderBrush" Value="#D6DFEA"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="15,9"/><Setter Property="MinHeight" Value="38"/><Setter Property="Margin" Value="0,0,8,8"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontWeight" Value="Medium"/>
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
     <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7" Padding="{TemplateBinding Padding}">
      <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" RecognizesAccessKey="True"/>
@@ -52,32 +55,42 @@ $nl = [Environment]::NewLine
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox"><Border x:Name="InputBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7"><ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" Focusable="False"/></Border><ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="InputBorder" Property="BorderBrush" Value="#2563EB"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="InputBorder" Property="Opacity" Value="0.5"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
   </Style>
   <Style x:Key="Report" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}"><Setter Property="IsReadOnly" Value="True"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="VerticalScrollBarVisibility" Value="Auto"/><Setter Property="HorizontalScrollBarVisibility" Value="Disabled"/><Setter Property="Background" Value="#F8FAFC"/><Setter Property="Padding" Value="13"/><Setter Property="Margin" Value="0"/><Setter Property="FontFamily" Value="Consolas, Microsoft YaHei UI"/><Setter Property="FontSize" Value="12"/><Setter Property="MinHeight" Value="110"/></Style>
-  <Style TargetType="TabItem"><Setter Property="Foreground" Value="#BBC8DC"/><Setter Property="Background" Value="Transparent"/><Setter Property="FontSize" Value="13"/><Setter Property="FontWeight" Value="Medium"/><Setter Property="Margin" Value="0,0,0,5"/><Setter Property="Padding" Value="12,12"/><Setter Property="HorizontalContentAlignment" Value="Left"/><Setter Property="Cursor" Value="Hand"/>
-   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabItem"><Border x:Name="NavBorder" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="4"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border x:Name="NavMark" Background="Transparent" CornerRadius="2" Margin="0,1,0,1"/><ContentPresenter Grid.Column="1" Margin="8,0,0,0" ContentSource="Header" HorizontalAlignment="Left" VerticalAlignment="Center"/></Grid></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="NavBorder" Property="Background" Value="#25364D"/><Setter Property="Foreground" Value="White"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="NavBorder" Property="Background" Value="#234578"/><Setter TargetName="NavMark" Property="Background" Value="#71A8FF"/><Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="NavMark" Property="Background" Value="#B0CEFF"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+  <Style TargetType="TabItem"><Setter Property="Foreground" Value="#596579"/><Setter Property="Background" Value="Transparent"/><Setter Property="FontSize" Value="13"/><Setter Property="FontWeight" Value="Medium"/><Setter Property="Margin" Value="0,2,0,5"/><Setter Property="Padding" Value="13,12"/><Setter Property="HorizontalContentAlignment" Value="Left"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabItem"><Border x:Name="NavBorder" Background="{TemplateBinding Background}" CornerRadius="9" Padding="{TemplateBinding Padding}"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="3"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border x:Name="NavMark" Background="Transparent" CornerRadius="2"/><ContentPresenter Grid.Column="1" Margin="10,0,0,0" ContentSource="Header" HorizontalAlignment="Left" VerticalAlignment="Center"/></Grid></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="NavBorder" Property="Background" Value="#EEF3FC"/><Setter Property="Foreground" Value="#285DB5"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="NavBorder" Property="Background" Value="#EAF1FF"/><Setter TargetName="NavMark" Property="Background" Value="#3978E8"/><Setter Property="Foreground" Value="#245DBB"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
   </Style>
   <Style TargetType="TabControl"><Setter Property="TabStripPlacement" Value="Left"/><Setter Property="Background" Value="Transparent"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabControl">
-   <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="190"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-    <Border Background="#142238" CornerRadius="13" Padding="12,18" Margin="0,0,17,0">
+   <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="218"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Border Grid.Column="0" Background="#F7F8FA" BorderBrush="#E9ECF1" BorderThickness="0,0,1,0" CornerRadius="12" Padding="15,20,14,16" Margin="0,0,16,0">
      <DockPanel LastChildFill="True">
-      <StackPanel DockPanel.Dock="Top" Margin="8,2,8,24">
-       <Border Width="40" Height="40" HorizontalAlignment="Left" CornerRadius="10" Background="#2563EB"><TextBlock Text="R" FontSize="23" FontWeight="Bold" Foreground="White" TextAlignment="Center" VerticalAlignment="Center"/></Border>
-       <TextBlock Text="MyRDP" Foreground="White" FontWeight="SemiBold" FontSize="21" Margin="0,10,0,2"/>
-       <TextBlock Text="远程桌面工具" Foreground="#A9BAD1" FontSize="11"/>
+      <StackPanel DockPanel.Dock="Top" Margin="7,0,7,28">
+       <Border Width="42" Height="42" HorizontalAlignment="Left" CornerRadius="12" Background="#3978E8"><TextBlock Text="R" FontSize="24" FontWeight="Bold" Foreground="White" TextAlignment="Center" VerticalAlignment="Center"/></Border>
+       <TextBlock Text="MyRDP" Foreground="#202938" FontWeight="SemiBold" FontSize="21" Margin="0,12,0,3"/>
+       <TextBlock Text="远程桌面控制中心" Foreground="#8A94A3" FontSize="11"/>
       </StackPanel>
-      <StackPanel DockPanel.Dock="Bottom" Margin="8,15,8,2"><Border Height="1" Background="#33445B" Margin="0,0,0,12"/><TextBlock Text="本机配置 · 管理员" Foreground="#B8C8DD" FontSize="11"/><TextBlock Text="启动不修改设置" Foreground="#93A8C3" FontSize="11" Margin="0,5,0,0"/></StackPanel>
-      <StackPanel><TextBlock Text="工作区" Foreground="#8EA4C0" FontSize="11" Margin="12,0,0,10"/><TabPanel IsItemsHost="True" KeyboardNavigation.TabIndex="1"/></StackPanel>
+      <StackPanel DockPanel.Dock="Bottom" Margin="7,14,7,2"><Border Height="1" Background="#E6E9EF" Margin="0,0,0,13"/><TextBlock Text="本机管理工具" Foreground="#6F7A8B" FontSize="11"/><TextBlock Text="配置修改需确认" Foreground="#9AA3B0" FontSize="11" Margin="0,5,0,0"/></StackPanel>
+      <StackPanel><TextBlock Text="工作区" Foreground="#9AA3B0" FontSize="11" FontWeight="SemiBold" Margin="11,0,0,10"/><TabPanel IsItemsHost="True" KeyboardNavigation.TabIndex="1"/></StackPanel>
      </DockPanel>
     </Border>
-    <ContentPresenter Grid.Column="1" x:Name="PART_SelectedContentHost" ContentSource="SelectedContent"/>
+    <Border Grid.Column="1" Background="#F2F4F7" CornerRadius="12" Padding="22,20,22,18">
+     <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent"/>
+    </Border>
    </Grid>
   </ControlTemplate></Setter.Value></Setter></Style>
  </Window.Resources>
- <Grid Margin="18">
+ <Grid Margin="10">
   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-  <Border Grid.Row="0" Style="{StaticResource Card}" Padding="17,13" Margin="0,0,0,14">
+  <Border Grid.Row="0" Background="White" BorderBrush="#E7EAF0" BorderThickness="1" CornerRadius="12" Padding="18,10" Margin="0,0,0,14">
    <DockPanel LastChildFill="True">
-    <Border DockPanel.Dock="Right" Background="#EAF1FE" CornerRadius="15" Padding="11,5" Margin="14,0,0,0" VerticalAlignment="Center"><TextBlock Text="Windows · RDP" Foreground="#2858AD" FontSize="12" FontWeight="SemiBold"/></Border>
-    <StackPanel><TextBlock x:Name="TitleText" FontSize="19" FontWeight="SemiBold"/><TextBlock x:Name="Machine" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,4,0,0"/></StackPanel>
+    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+     <Border Background="#EEF4FF" CornerRadius="13" Padding="10,5" Margin="0,0,12,0"><TextBlock Text="WINDOWS  ·  RDP" Foreground="#3568B9" FontSize="10" FontWeight="SemiBold"/></Border>
+     <Button x:Name="WinMinimize" Content="—" Width="38" Height="32" Padding="0" Margin="0,0,3,0" Background="Transparent" BorderThickness="0" FontSize="16" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
+     <Button x:Name="WinMaximize" Content="□" Width="38" Height="32" Padding="0" Margin="0,0,3,0" Background="Transparent" BorderThickness="0" FontSize="14" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
+     <Button x:Name="WinClose" Content="×" Width="40" Height="32" Padding="0" Margin="0" Background="Transparent" BorderThickness="0" FontSize="21" Foreground="#657083" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
+    </StackPanel>
+    <StackPanel VerticalAlignment="Center">
+     <TextBlock x:Name="TitleText" FontSize="16" FontWeight="SemiBold" Foreground="#202938"/>
+     <TextBlock x:Name="Machine" Foreground="#8791A0" FontSize="10" Margin="0,3,0,0"/>
+    </StackPanel>
    </DockPanel>
   </Border>
   <TabControl Grid.Row="1">
@@ -410,6 +423,16 @@ $ui.ApplyHost.Add_Click({
     if (Confirm-Action ("直接写入注册表，不创建备份；系统默认将删除对应值。"+$nl+$summary+$nl+'应用后需要重连或重启。继续？')) {
         Invoke-Ui '应用被控端设置' { foreach ($key in $hostFields.Keys) { $path = if ($key -eq 'Frame') { $stations } else { $policy }; if ((Get-RegValue $path $hostFields[$key]) -ne $ui[$key].SelectedItem.Tag) { Set-RegValue $path $hostFields[$key] $ui[$key].SelectedItem.Tag } }; Read-HostSettings; Check-Host }
     }
+})
+$ui.WinMinimize.Add_Click({ $window.WindowState = [System.Windows.WindowState]::Minimized })
+$ui.WinMaximize.Add_Click({
+    if ($window.WindowState -eq [System.Windows.WindowState]::Maximized) { $window.WindowState = [System.Windows.WindowState]::Normal }
+    else { $window.WindowState = [System.Windows.WindowState]::Maximized }
+})
+$ui.WinClose.Add_Click({ $window.Close() })
+$window.Add_StateChanged({
+    if ($window.WindowState -eq [System.Windows.WindowState]::Maximized) { $ui.WinMaximize.Content = '❐' }
+    else { $ui.WinMaximize.Content = '□' }
 })
 $ui.EnableRules.Add_Click({ if (Confirm-Action '启用本机现有 RDP TCP/UDP 入站规则（保留原范围）？') { Invoke-Ui '启用防火墙规则' { if ((Get-RdpPort) -ne 3389) { throw '当前使用自定义端口，请手动核对防火墙。' }; Enable-NetFirewallRule -Name 'RemoteDesktop-UserMode-In-TCP','RemoteDesktop-UserMode-In-UDP'; Check-Host } } })
 $ui.Settings.Add_Click({ Start-Process 'ms-settings:remotedesktop' })
