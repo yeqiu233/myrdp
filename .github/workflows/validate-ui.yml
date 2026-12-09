@@ -30,16 +30,16 @@ jobs:
           Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
           $reader = New-Object System.Xml.XmlNodeReader($document)
           $window = [Windows.Markup.XamlReader]::Load($reader)
-          foreach ($name in @('Machine','MainTabs','OverviewSummary','OverviewDetails','OverviewToggle','HostDetails','HostToggle','NetworkType','BandwidthMode','OvFrame','HostGpu','RdpGrid','ProfileNew','ProfileSave','ClientSectionDisplay','RedirectClipboard','LivePlot','NetPlot','LiveStart','LiveOverlay','NetStart','RdpRefresh','RdpConnectSelected','RdpConnectAddress','RdpDeleteSelected','RdpDeleteAll','ApplyHost','HostReport','HostNavGraphics','HostSectionGraphics','Compression','ResolutionLimit','KeepAlive','RemoteAccess','ListenPort','IdleLimit','Clipboard','Nla','PowerPlan','HostSectionCheck','ClientUdp','ExportRdp','DisplayMode','Resolution','ClientReport','SessionReport','UpdateReport')) {
+          foreach ($name in @('Machine','MainTabs','OverviewSummary','OverviewDetails','OverviewToggle','HostDetails','HostToggle','NetworkType','BandwidthMode','OvFrame','HostGpu','RdpGrid','HealthGrid','SchemeList','AppTheme','GlobalSearch','IperfStart','LiveCsv','ProfileNew','ProfileSave','ClientSectionDisplay','RedirectClipboard','LivePlot','NetPlot','LiveStart','LiveOverlay','NetStart','RdpRefresh','RdpConnectSelected','RdpConnectAddress','RdpDeleteSelected','RdpDeleteAll','ApplyHost','HostReport','HostNavGraphics','HostSectionGraphics','Compression','ResolutionLimit','KeepAlive','RemoteAccess','ListenPort','IdleLimit','Clipboard','Nla','PowerPlan','HostSectionCheck','ClientUdp','ExportRdp','DisplayMode','Resolution','ClientReport','SessionReport','UpdateReport')) {
             if ($null -eq $window.FindName($name)) { throw "Missing WPF control: $name" }
           }
           if ($window.ResizeMode -ne [System.Windows.ResizeMode]::CanResize) { throw 'Window is not resizable.' }
           if ($window.WindowStyle -ne [System.Windows.WindowStyle]::SingleBorderWindow) { throw 'Native window frame required.' }
           $tabs = $window.FindName('MainTabs')
-          if ($tabs.Items.Count -ne 6) { throw 'Expected six pages.' }
+          if ($tabs.Items.Count -ne 7) { throw 'Expected seven pages.' }
           $window.Measure((New-Object Windows.Size(760,490)))
           $window.Arrange((New-Object Windows.Rect(0,0,760,490)))
-          foreach ($i in 0..5) { $tabs.SelectedIndex = $i; $window.UpdateLayout() }
+          foreach ($i in 0..6) { $tabs.SelectedIndex = $i; $window.UpdateLayout() }
           $credentialCode = [regex]::Match($source, "(?s)Add-Type -TypeDefinition @'\r?\n(.*?)\r?\n'@ -Language CSharp")
           if (-not $credentialCode.Success) { throw 'Missing credential metadata code.' }
           Add-Type -TypeDefinition $credentialCode.Groups[1].Value -Language CSharp

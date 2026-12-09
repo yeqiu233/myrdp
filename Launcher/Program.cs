@@ -14,7 +14,7 @@ internal static class Program {
  static readonly string Script=Path.Combine(Root,Name), Previous=Path.Combine(Root,Name+".previous"), LogFile=Path.Combine(Root,"launcher.log");
  [STAThread] static int Main() {
   Directory.CreateDirectory(Root);
-  try { Seed(); Update(); Launch(); return 0; }
+  try { Seed(); Launch(); return 0; }
   catch(Exception e) { Log(e.ToString()); MessageBox.Show("MyRDP 启动失败。\r\n"+e.Message+"\r\n日志："+LogFile,"MyRDP",MessageBoxButtons.OK,MessageBoxIcon.Error); return 1; }
  }
  static void Seed() {
@@ -69,6 +69,7 @@ internal static class Program {
   using(SHA1 s=SHA1.Create()) { StringBuilder x=new StringBuilder(); foreach(byte v in s.ComputeHash(all)) x.Append(v.ToString("x2")); return x.ToString(); }
  }
  static void Launch() {
+  Log("Offline startup; panel checks updates after opening.");
   string exe=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System),@"WindowsPowerShell\v1.0\powershell.exe");
   Process.Start(new ProcessStartInfo { FileName=exe,Arguments="-NoProfile -STA -WindowStyle Hidden -ExecutionPolicy Bypass -File \""+Script+"\"",UseShellExecute=false,CreateNoWindow=true,WindowStyle=ProcessWindowStyle.Hidden,WorkingDirectory=Root });
   Log("面板已启动");
