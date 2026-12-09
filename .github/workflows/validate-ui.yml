@@ -30,7 +30,7 @@ jobs:
           Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
           $reader = New-Object System.Xml.XmlNodeReader($document)
           $window = [Windows.Markup.XamlReader]::Load($reader)
-          foreach ($name in @('Machine','MainTabs','OverviewSummary','OverviewDetails','OverviewToggle','HostDetails','HostToggle','NetworkType','BandwidthMode','OvFrame','HostGpu','ApplyHost','HostReport','ClientUdp','ExportRdp','DisplayMode','Resolution','ClientReport','SessionReport','UpdateReport')) {
+          foreach ($name in @('Machine','MainTabs','OverviewSummary','OverviewDetails','OverviewToggle','HostDetails','HostToggle','NetworkType','BandwidthMode','OvFrame','HostGpu','AccountGrid','AccountOnlyRemote','AccountRefresh','AccountDelete','AccountDeleteProfile','AccountCleanProfile','ApplyHost','HostReport','ClientUdp','ExportRdp','DisplayMode','Resolution','ClientReport','SessionReport','UpdateReport')) {
             if ($null -eq $window.FindName($name)) { throw "Missing WPF control: $name" }
           }
           if ($window.ResizeMode -ne [System.Windows.ResizeMode]::CanResize) { throw 'Window is not resizable.' }
