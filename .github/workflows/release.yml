@@ -1,0 +1,61 @@
+name: Publish MyRDP
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'RDP-Panel.ps1'
+      - 'Start-RDP-Panel.cmd'
+      - 'CHANGELOG.md'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: myrdp-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check PowerShell 5.1 and WPF
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $file = (Resolve-Path 'RDP-Panel.ps1').Path
+          $bytes = [IO.File]::ReadAllBytes($file)
+          if ($bytes.Length -lt 3 -or $bytes[0] -ne 239 -or $bytes[1] -ne 187 -or $bytes[2] -ne 191) { throw 'UTF-8 BOM required' }
+          $tokens = $null; $errors = $null
+          [void][Management.Automation.Language.Parser]::ParseFile($file,[ref]$tokens,[ref]$errors)
+          if ($errors.Count) { throw ($errors | Out-String) }
+          $code = [IO.File]::ReadAllText($file)
+          $match = [regex]::Match($code,'(?m)^\$script:AppVersion\s*=\s*''(\d+\.\d+\.\d+)''\s*$')
+          if (-not $match.Success) { throw 'Version not found' }
+          $version = $match.Groups[1].Value
+          Add-Type -AssemblyName PresentationFramework,PresentationCore,WindowsBase
+          $xml = [regex]::Match($code,'(?s)<Window\s.*?</Window>').Value
+          if (-not $xml) { throw 'XAML not found' }
+          [xml]$doc = $xml
+          $reader = New-Object System.Xml.XmlNodeReader($doc)
+          $window = [Windows.Markup.XamlReader]::Load($reader)
+          foreach ($node in $doc.SelectNodes('//*[@*[local-name()="Name"]]')) {
+            $name = $node.GetAttribute('Name','http://schemas.microsoft.com/winfx/2006/xaml')
+            if ($name -and -not $window.FindName($name)) { throw "Missing WPF control: $name" }
+          }
+          $window.Close()
+          "APP_VERSION=$version" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Package and publish
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = "v$env:APP_VERSION"
+          gh release view $tag --repo $env:GITHUB_REPOSITORY 2>$null
+          if ($LASTEXITCODE -eq 0) { Write-Host "Release $tag already exists; bump AppVersion to publish another version."; exit 0 }
+          $zip = "MyRDP-$tag.zip"
+          Compress-Archive -Path RDP-Panel.ps1,Start-RDP-Panel.cmd,README.md,CHANGELOG.md -DestinationPath $zip -Force
+          gh release create $tag RDP-Panel.ps1 $zip --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "MyRDP $tag" --notes-file CHANGELOG.md --latest
+          if ($LASTEXITCODE -ne 0) { throw 'Release publication failed' }
