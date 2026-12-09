@@ -84,7 +84,7 @@ jobs:
           if ($ui.NetCount.Text -ne '3' -or $ui.NetJitter.Text -notmatch '6') { throw 'Network sample calculation failed.' }
           $script:LiveSamples=@(); $script:OverlayText=$null
           Update-LiveSample ([pscustomobject]@{Fps=60;Input=60;ServerDrops=0;NetworkDrops=2;ClientDrops=0;TcpRtt=10;UdpRtt=$null;TcpBw=100;UdpBw=$null;Cpu=20;Memory=30;Gpu=10;Encoder=5;Decoder=0;InputDelay=1;EncodeTime=3})
-          if ($ui.LiveFps.Text -ne '60' -or $ui.LiveAdvice.Text -notmatch '网络') { throw 'Live sample display failed.' }
+          if ($ui.LiveFps.Text -ne '60' -or $ui.LiveAdvice.Text -notmatch '\u7f51\u7edc') { throw 'Live sample display failed.' }
           $script:Workers=@{}
           Start-SamplerJob 'test' { param($x) $x*2 } @(21)
           $deadline=(Get-Date).AddSeconds(15)
