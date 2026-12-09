@@ -1,5 +1,5 @@
 ﻿# MyRDP
-$script:AppVersion = '1.1.4'
+$script:AppVersion = '1.1.5'
 $ErrorActionPreference = 'Stop'
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
@@ -93,10 +93,50 @@ $nl = [Environment]::NewLine
     </StackPanel>
    </DockPanel>
   </Border>
-  <TabControl Grid.Row="1">
+  <TabControl x:Name="MainTabs" Grid.Row="1">
+   <TabItem Header="00  总览">
+    <DockPanel LastChildFill="True">
+     <StackPanel DockPanel.Dock="Top">
+      <TextBlock Style="{StaticResource PageTitle}" Text="远程桌面管理总览"/>
+      <TextBlock Style="{StaticResource SubTitle}" Text="专注 Windows 原生 RDP 设置、网络检查与会话诊断；不包含独立串流服务或视频传输引擎。"/>
+     </StackPanel>
+     <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <UniformGrid Grid.Row="0" Columns="3" Margin="0,0,0,15">
+       <Border Style="{StaticResource Metric}" Padding="17" Margin="0,0,10,0"><StackPanel><TextBlock Style="{StaticResource Hint}" Text="远程桌面服务"/><TextBlock x:Name="OverviewRdpMetric" Style="{StaticResource MetricValue}" Text="待检查"/></StackPanel></Border>
+       <Border Style="{StaticResource Metric}" Padding="17" Margin="0,0,10,0"><StackPanel><TextBlock Style="{StaticResource Hint}" Text="RDP TCP 监听"/><TextBlock x:Name="OverviewTcpMetric" Style="{StaticResource MetricValue}" Text="—"/></StackPanel></Border>
+       <Border Style="{StaticResource Metric}" Padding="17" Margin="0"><StackPanel><TextBlock Style="{StaticResource Hint}" Text="RDP UDP 绑定"/><TextBlock x:Name="OverviewUdpMetric" Style="{StaticResource MetricValue}" Text="—"/></StackPanel></Border>
+      </UniformGrid>
+      <Grid Grid.Row="1">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="0.9*"/></Grid.ColumnDefinitions>
+       <Border Style="{StaticResource Card}">
+        <DockPanel>
+         <StackPanel DockPanel.Dock="Top"><TextBlock Style="{StaticResource Heading}" Text="当前配置摘要"/><TextBlock Style="{StaticResource Hint}" Text="读取本机实际配置；此处只展示状态，不会修改系统设置。" Margin="0,0,0,12"/></StackPanel>
+         <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0"><Button x:Name="OverviewRefresh" Content="刷新总览与本机状态" Style="{StaticResource Primary}" HorizontalAlignment="Left"/></StackPanel>
+         <TextBox x:Name="OverviewSummary" Style="{StaticResource Report}"/>
+        </DockPanel>
+       </Border>
+       <Border Grid.Column="2" Style="{StaticResource Card}">
+        <DockPanel>
+         <TextBlock DockPanel.Dock="Top" Style="{StaticResource Heading}" Text="常用管理入口"/>
+         <TextBlock DockPanel="Top" Style="{StaticResource Hint}" Text="按需要进入对应配置或诊断页面。" Margin="0,0,0,15"/>
+         <StackPanel>
+          <Button x:Name="OverviewHost" Content="被控端 RDP 设置    ›" Style="{StaticResource Primary}" HorizontalContentAlignment="Left"/>
+          <Button x:Name="OverviewClient" Content="控制端 UDP 设置    ›" HorizontalContentAlignment="Left"/>
+          <Button x:Name="OverviewNetwork" Content="网络与 Tailscale 诊断    ›" HorizontalContentAlignment="Left"/>
+          <Button x:Name="OverviewSession" Content="会话与性能诊断    ›" HorizontalContentAlignment="Left"/>
+          <Button x:Name="OverviewUpdate" Content="版本与在线更新    ›" HorizontalContentAlignment="Left"/>
+         </StackPanel>
+         <Border Background="#F3F7FF" CornerRadius="9" Padding="13" Margin="0,13,0,0"><TextBlock Text="设计原则：只调整和检查 Windows 原生 RDP，不替代 mstsc，不内置串流服务。设置写入前仍会显示确认。" Foreground="#526987" FontSize="12" LineHeight="19"/></Border>
+        </DockPanel>
+       </Border>
+      </Grid>
+     </Grid>
+    </DockPanel>
+   </TabItem>
    <TabItem Header="01  被控端设置">
     <DockPanel LastChildFill="True">
-     <StackPanel DockPanel.Dock="Top"><TextBlock Style="{StaticResource PageTitle}" Text="被控端设置"/><TextBlock Style="{StaticResource SubTitle}" Text="优化远程桌面传输、显卡编码与帧率，查看本机端口状态。"/></StackPanel>
+     <StackPanel DockPanel.Dock="Top"><TextBlock Style="{StaticResource PageTitle}" Text="被控端设置"/><TextBlock Style="{StaticResource SubTitle}" Text="管理 Windows 原生 RDP 服务端参数、GPU 编码策略、帧率与防火墙状态。"/></StackPanel>
      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1.02*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="1.18*"/></Grid.ColumnDefinitions>
       <Border Style="{StaticResource Card}">
        <DockPanel LastChildFill="True">
@@ -116,7 +156,7 @@ $nl = [Environment]::NewLine
           <TextBlock Style="{StaticResource Label}" Text="AVC444 图形模式优先"/><ComboBox x:Name="Chroma"/>
           <TextBlock Style="{StaticResource Label}" Text="WDDM 图形显示驱动"/><ComboBox x:Name="Wddm"/>
           <TextBlock Style="{StaticResource Label}" Text="帧间隔 / DWMFRAMEINTERVAL"/><ComboBox x:Name="Frame"/>
-          <Border Background="#FFF8EA" CornerRadius="8" Padding="10" Margin="0,0,0,10"><TextBlock Text="120 / 144 FPS 为实验值，不保证实际输出。H.265、AV1、HDR 暂无确认开关。" FontSize="12" Foreground="#87570E" LineHeight="19"/></Border>
+          <Border Background="#FFF8EA" CornerRadius="8" Padding="10" Margin="0,0,0,10"><TextBlock Text="120 / 144 FPS 为实验值，不保证实际输出。此工具不提供 HEVC / AV1 / HDR 串流控制；相关能力由 Windows RDP 客户端与系统版本决定。" FontSize="12" Foreground="#87570E" LineHeight="19"/></Border>
           <TextBlock Style="{StaticResource Hint}" Text="不备份注册表，不自动重启，不修改 NLA 或加密。域策略可能覆盖配置。"/>
          </StackPanel>
         </ScrollViewer>
@@ -138,9 +178,9 @@ $nl = [Environment]::NewLine
      </Grid>
     </DockPanel>
    </TabItem>
-   <TabItem Header="02  控制端 / 网络">
+   <TabItem Header="02  控制端与网络">
     <DockPanel>
-     <StackPanel DockPanel.Dock="Top"><TextBlock Style="{StaticResource PageTitle}" Text="控制端与 Tailscale"/><TextBlock Style="{StaticResource SubTitle}" Text="检测远程连接、子网路由器直连或中继，以及客户端 UDP 配置。"/></StackPanel>
+     <StackPanel DockPanel.Dock="Top"><TextBlock Style="{StaticResource PageTitle}" Text="控制端与 Tailscale"/><TextBlock Style="{StaticResource SubTitle}" Text="管理 RDP 客户端 UDP 策略，并检查远程主机 TCP 连通性与 Tailscale 路径。"/></StackPanel>
      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1.02*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="1.18*"/></Grid.ColumnDefinitions>
       <Border Style="{StaticResource Card}">
        <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,5,0">
@@ -148,7 +188,7 @@ $nl = [Environment]::NewLine
         <TextBlock Style="{StaticResource Label}" Text="RDP 客户端 UDP 策略"/><ComboBox x:Name="ClientUdp"/>
         <WrapPanel><Button x:Name="ApplyClient" Content="应用客户端设置" Style="{StaticResource Primary}"/><Button x:Name="ReloadClient" Content="读取"/></WrapPanel>
         <Border Height="1" Background="{StaticResource Line}" Margin="0,9,0,15"/>
-        <TextBlock Style="{StaticResource Heading}" Text="远程桌面连接"/>
+        <TextBlock Style="{StaticResource Heading}" Text="连接测试与快捷启动"/>
         <TextBlock Style="{StaticResource Label}" Text="被控电脑 IP / 主机名"/><TextBox x:Name="Target" Text="192.168.9.15"/>
         <TextBlock Style="{StaticResource Label}" Text="RDP 端口"/><TextBox x:Name="TargetPort" Text="3389"/>
         <WrapPanel><Button x:Name="TestTcp" Content="测试 TCP"/><Button x:Name="Connect" Content="启动 RDP" Style="{StaticResource Primary}"/></WrapPanel>
@@ -163,13 +203,13 @@ $nl = [Environment]::NewLine
      </Grid>
     </DockPanel>
    </TabItem>
-   <TabItem Header="03  会话检测">
+   <TabItem Header="03  会话与性能诊断">
     <DockPanel>
-     <StackPanel DockPanel.Dock="Top"><TextBlock Style="{StaticResource PageTitle}" Text="实际会话检测"/><TextBlock Style="{StaticResource SubTitle}" Text="基于系统事件、性能计数器及显卡数据判断远程桌面实际运行情况。"/></StackPanel>
+     <StackPanel DockPanel.Dock="Top"><TextBlock Style="{StaticResource PageTitle}" Text="实际会话检测"/><TextBlock Style="{StaticResource SubTitle}" Text="读取 Windows RDP 会话事件、可用帧率计数器和 NVIDIA 编码状态；不启动或承载视频串流。"/></StackPanel>
      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="235"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
       <Border Style="{StaticResource Card}"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel>
        <TextBlock Style="{StaticResource Heading}" Text="检测工具"/>
-       <TextBlock Style="{StaticResource Hint}" Text="连接远程桌面后运行检测。" Margin="0,0,0,15"/>
+       <TextBlock Style="{StaticResource Hint}" Text="连接远程桌面后运行检测。检测只读取系统事件和性能状态，不采集或转发桌面画面。" Margin="0,0,0,15"/>
        <Button x:Name="SessionEvents" Content="UDP / AVC / 硬件编码" Style="{StaticResource Primary}" Margin="0,0,0,9"/>
        <Button x:Name="Perf" Content="采样实际帧率" Margin="0,0,0,9"/>
        <Button x:Name="Nvidia" Content="NVIDIA 编码状态" Margin="0,0,0,9"/>
@@ -182,7 +222,7 @@ $nl = [Environment]::NewLine
      </Grid>
     </DockPanel>
    </TabItem>
-   <TabItem Header="04  版本与升级">
+   <TabItem Header="04  版本与更新">
     <DockPanel>
      <StackPanel DockPanel.Dock="Top"><TextBlock Style="{StaticResource PageTitle}" Text="版本与升级"/><TextBlock Style="{StaticResource SubTitle}" Text="直接从 GitHub 仓库获取更新，不需要重新构建或安装。"/></StackPanel>
      <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
@@ -300,6 +340,49 @@ function Check-Host {
     $ui.ConnMetric.Text = [string]$est.Count
     $ui.HostReport.Text = $rows -join $nl
 }
+function Update-Overview {
+    $port = Get-RdpPort
+    $deny = Get-RegValue $ts 'fDenyTSConnections'
+    $svc = Get-Service TermService -ErrorAction SilentlyContinue
+    $tcp = @(Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue)
+    $udp = @(Get-NetUDPEndpoint -LocalPort $port -ErrorAction SilentlyContinue)
+    $clientValue = Get-RegValue $client 'fClientDisableUDP'
+    $clientText = if ($null -eq $clientValue) { '系统默认 / 自动' } elseif ([int]$clientValue -eq 0) { '允许 UDP' } else { '禁用 UDP / 仅 TCP' }
+    $rdpText = if ($deny -eq 0) { '已启用' } elseif ($deny -eq 1) { '已禁用' } else { '未确认' }
+    $serviceText = if ($svc) { [string]$svc.Status } else { '未找到服务' }
+    $ui.OverviewRdpMetric.Text = if ($deny -eq 0 -and $svc -and $svc.Status -eq 'Running') { '运行中' } else { $rdpText }
+    $ui.OverviewTcpMetric.Text = [string]$tcp.Count
+    $ui.OverviewUdpMetric.Text = [string]$udp.Count
+    $rows = @(
+        "检查时间：$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')",
+        "设备：$env:COMPUTERNAME",
+        "RDP 服务开关：$rdpText",
+        "TermService：$serviceText",
+        "监听端口：$port",
+        "TCP 监听端点：$($tcp.Count)",
+        "UDP 绑定端点：$($udp.Count)",
+        "客户端 UDP 策略：$clientText",
+        '',
+        '=== 被控端图形与传输参数 ==='
+    )
+    foreach ($key in $hostFields.Keys) {
+        $path = if ($key -eq 'Frame') { $stations } else { $policy }
+        $value = Get-RegValue $path $hostFields[$key]
+        $label = switch ($key) {
+            'Transport' { 'RDP 传输协议' }
+            'Gpu' { 'GPU 硬件渲染' }
+            'Encode' { 'H.264 硬件编码' }
+            'Chroma' { 'AVC444 优先' }
+            'Wddm' { 'WDDM 驱动' }
+            'Frame' { 'DWM 帧间隔' }
+        }
+        $display = if ($null -eq $value) { '系统默认 / 未配置' } else { [string]$value }
+        $rows += "$label：$display"
+    }
+    $rows += ''
+    $rows += '提示：监听端点数量不代表公网/局域网端到端可达；UDP 绑定也不代表当前 RDP 会话正在使用 UDP。'
+    $ui.OverviewSummary.Text = $rows -join $nl
+}
 function Read-Events($log,$ids) {
     try { @(Get-WinEvent -FilterHashtable @{LogName=$log; Id=$ids; StartTime=(Get-Date).AddHours(-24)} -MaxEvents 80) }
     catch { if ($_.FullyQualifiedErrorId -like 'NoMatchingEventsFound*') { @() } else { throw } }
@@ -413,6 +496,12 @@ function Restore-Previous {
         $window.Close()
     } finally { if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Force -ErrorAction SilentlyContinue } }
 }
+$ui.OverviewRefresh.Add_Click({ Invoke-Ui '刷新总览' { Read-HostSettings; Read-ClientSettings; Check-Host; Update-Overview } })
+$ui.OverviewHost.Add_Click({ $ui.MainTabs.SelectedIndex = 1 })
+$ui.OverviewClient.Add_Click({ $ui.MainTabs.SelectedIndex = 2 })
+$ui.OverviewNetwork.Add_Click({ $ui.MainTabs.SelectedIndex = 2 })
+$ui.OverviewSession.Add_Click({ $ui.MainTabs.SelectedIndex = 3 })
+$ui.OverviewUpdate.Add_Click({ $ui.MainTabs.SelectedIndex = 4 })
 $ui.Preset60.Add_Click({ Set-Preset 15 })
 $ui.Preset120.Add_Click({ Set-Preset 8 })
 $ui.Defaults.Add_Click({ foreach ($key in $hostFields.Keys) { Select-Value $ui[$key] $null }; $ui.Status.Text = '已选中系统默认，尚未写入。' })
@@ -476,8 +565,10 @@ $os = Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue
 $ui.TitleText.Text = "MyRDP 控制中心 | v$script:AppVersion"
 $ui.Machine.Text = "$env:COMPUTERNAME | $($os.Caption) | Build $($os.BuildNumber) | 管理员模式"
 $ui.VersionInfo.Text = "当前版本 v$script:AppVersion | $repo"
+$ui.OverviewSummary.Text = '正在读取本机 RDP 配置…'
 $ui.UpdateReport.Text = '点击检查更新，直接读取 GitHub main 分支。无需等待打包；不会自动安装。'
 Read-HostSettings; Read-ClientSettings
+try { Check-Host; Update-Overview } catch { $ui.OverviewSummary.Text = '首次读取本机状态失败：' + $_.Exception.Message }
 $ui.HostReport.Text = '点击检查本机；修改下拉框不会自动保存。'
 $ui.ClientReport.Text = '请选择测试 TCP、Tailscale 或读取客户端日志。被控 IP 为示例。'
 $ui.SessionReport.Text = '请选择会话检测项目；导出会保存当前三个页面的诊断结果。'
