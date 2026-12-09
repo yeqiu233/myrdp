@@ -1,41 +1,35 @@
 # MyRDP · RDP 控制中心
 
-Windows 11 图形化 RDP 调优与诊断面板，基于系统自带 Windows PowerShell 5.1 / WPF，无需额外安装运行库。
+Windows 11 图形化 RDP 调优与诊断面板，基于系统自带 Windows PowerShell 5.1 / WPF，无需额外运行库。
 
 ## 安装
 
-1. 打开 [Releases](https://github.com/yeqiu233/myrdp/releases/latest)，下载 `MyRDP-v版本号.zip`。
-2. 解压到本机独立目录（建议管理员控制的 NTFS 目录，不能直接在 ZIP 中运行）。
-3. 双击 `Start-RDP-Panel.cmd`，确认 UAC。控制端和被控端可以使用同一套程序。
-4. 首次从 v1.0 迁移必须手动下载 v1.1.0 或更新版本；旧版没有升级入口。
-
-如果首个 Release 尚未生成，可以从 [main 源码 ZIP](https://github.com/yeqiu233/myrdp/archive/refs/heads/main.zip) 手动获取当前源码，注意源码未经正式发布检查时不宜用于生产环境。
+- 首次使用：下载 [main 源码 ZIP](https://github.com/yeqiu233/myrdp/archive/refs/heads/main.zip)，或下载 [Releases](https://github.com/yeqiu233/myrdp/releases) 中按需发布的完整 MyRDP ZIP。源码 ZIP 包含最新主程序，但不一定经过 Windows 构建测试。
+- 解压到本机独立、管理员控制的 NTFS 目录，双击 Start-RDP-Panel.cmd，确认 UAC。控制端和被控端可使用同一程序。
+- v1.0 无升级入口，需手动替换。v1.1.0 使用旧 Release 升级器，可通过 v1.1.1 过渡 Release 更新一次；之后不再依赖 Release。
 
 ## 功能
 
 - 被控端：TCP/UDP、GPU、H.264 硬件编码、AVC444、WDDM、帧间隔预设、端口监听、防火墙规则与显卡状态。
 - 控制端：UDP 客户端策略、TCP 连通性、启动 mstsc、Tailscale ping/status/netcheck。
-- 会话检测：RDP 历史日志、RemoteFX Graphics 实际帧率采样（如系统支持）、NVIDIA 编解码利用率及 TXT 诊断导出。
-- 版本与升级：用户点击检查更新，比较正式 Release 版本；用户确认后下载并替换单个程序文件。
+- 会话检测：RDP 历史日志、RemoteFX Graphics 帧率采样（如支持）、NVIDIA 编解码利用率、TXT 诊断导出。
 
-## 升级与回退
+## 日常升级（v1.1.1 起）
 
-进入「版本与升级」→「检查更新」→「下载升级」。下载地址固定在本仓库，校验 GitHub API 提供的 SHA-256 摘要、长度、版本、UTF-8 BOM 和 PowerShell 语法；缺少摘要或校验失败则拒绝安装。升级完成后重新启动面板，无需重启 Windows。
+「版本与升级」→「检查更新」→「下载升级」。通过 GitHub Contents API 直接读取 main 分支 RDP-Panel.ps1，比对文件内 AppVersion。获取的同一份文件快照会校验 Git blob 哈希（SHA-1）、长度、UTF-8 BOM、版本及 PowerShell 语法，用户确认后才原子替换本地脚本；不需要 GitHub Actions、Release 或 ZIP 包。哈希验证是文件一致性检查，不是数字签名；必须信任 main 分支维护者。网络或校验失败则不安装。
 
-升级只替换 RDP-Panel.ps1，保留 RDP-Panel.ps1.previous。可通过「回退上一版程序」回退；若新版本无法启动，关闭面板后手动把 .previous 文件复制回 RDP-Panel.ps1。升级和回退不修改或备份注册表，也不撤销已有的 RDP 设置。
+升级保留 RDP-Panel.ps1.previous，重新打开面板生效，无须重启 Windows。可使用面板回退，或关闭程序后手动复制 .previous 覆盖主程序。不修改、备份或撤销注册表配置。旧版回退后更新渠道可能随旧版变化。
 
-注意：哈希只能核验发布文件一致性，不代表数字签名或代码安全审计。程序以管理员身份执行；请信任并保护仓库维护权限，避免在其他用户可修改的共享目录运行。
+## 版本及发布规则
 
-## 开发与发布
-
-- 修改 RDP-Panel.ps1 中的功能与 `$script:AppVersion`（如 1.1.0 → 1.1.1），保留 UTF-8 BOM。
-- 更新 CHANGELOG.md，将代码提交到 main。GitHub Actions 的 Publish MyRDP 工作流会使用 Windows PowerShell 5.1 检查语法、加载 WPF 界面，然后打包并发布同名版本的 ZIP 和独立 RDP-Panel.ps1。
-- 同一个版本不会被覆盖。修复问题后应提高版本号；没有提高版本号的提交不会生成新 Release。
-- 可在 Actions 页面手动运行工作流。发布依赖仓库 Actions 启用及 contents: write 权限。
-- 当前升级协议仅更新单个 PS1；未来新增必须同步更新的文件时，应先扩展升级器，或要求重新安装完整 ZIP。
+- **每次功能更新或修复只递增补丁版本号 1**：1.1.0 → 1.1.1 → 1.1.2 → 1.1.3；除非用户明确要求，不擅自修改主版本号或次版本号。
+- 在同一提交中修改 RDP-Panel.ps1 的功能、AppVersion 和 CHANGELOG.md，保留 UTF-8 BOM；提交到 main 即可供面板更新。避免同版本覆盖及多次分散发布。日常功能更新无需构建包。
+- 只有需要专门完整 ZIP 时，在 [Actions](https://github.com/yeqiu233/myrdp/actions) 手动运行 Package MyRDP (on demand) 工作流（main 分支）。工作流检查 Windows PowerShell 5.1 语法、WPF 加载，生成 ZIP 与 Release。已存在同版本脚本的 Release 可以补充 ZIP，不能覆盖不同内容。
+- 主程序直接升级协议只替换 RDP-Panel.ps1。如果后续增加必要依赖或改为 EXE，应先迁移升级机制或按需提供完整包。
+- 日常更新绕过 Windows 构建流程，因此要在提交前验证变更，真实环境测试与签名不能由语法/哈希校验代替。
 
 ## 注意事项
 
-启动仅读取配置，不自动修改；应用设置需确认，不备份注册表、不自动重启，不修改 NLA 或加密。恢复默认会删除管理的自定义值，而非恢复曾经的值。域策略可能覆盖配置。120/144 FPS 为实验参数，不能保证真实帧率；H.265、AV1、HDR 不提供未经确认的开关。端口监听及历史日志不等于当前会话 UDP 正在传输；建议使用 mstsc 连接信息或抓包复核。TCP 测试不验证 UDP。首次发布前仍需在真实 Win11 环境完成端到端测试。
+启动只读取配置；应用设置需确认，不备份注册表、不自动重启、不修改 NLA 或加密。恢复默认会删除对应自定义值，而非还原先前值。域策略可能覆盖设置。120/144 FPS 为实验参数；H.265、AV1、HDR 不提供未确认的开关。端口监听及历史日志不能证明当前会话 UDP 正在传输；可用 mstsc 连接信息或抓包复核。TCP 测试不验证 UDP。
 
 [微软 RDP 策略文档](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-terminalserver) · [60 FPS 配置](https://learn.microsoft.com/en-us/troubleshoot/windows-server/remote/frame-rate-limited-to-30-fps)

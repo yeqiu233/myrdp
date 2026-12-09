@@ -1,5 +1,5 @@
 ﻿# MyRDP
-$script:AppVersion = '1.1.0'
+$script:AppVersion = '1.1.1'
 $ErrorActionPreference = 'Stop'
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
@@ -73,9 +73,9 @@ $nl = [Environment]::NewLine
    </TabItem>
    <TabItem Header="  04  版本与升级  ">
     <DockPanel Margin="17">
-     <TextBlock DockPanel.Dock="Top" Style="{StaticResource Heading}" Text="GitHub Releases · 正式版更新"/>
+     <TextBlock DockPanel.Dock="Top" Style="{StaticResource Heading}" Text="GitHub main · 直接更新"/>
      <TextBlock DockPanel.Dock="Top" x:Name="VersionInfo" Margin="0,0,0,10"/>
-     <TextBlock DockPanel.Dock="Top" Text="从 yeqiu233/myrdp 获取正式发布；校验 SHA-256、版本号及脚本语法。确认后替换程序，保留上一版程序文件。不备份或改变注册表，重开面板生效。" Foreground="#687B92" Margin="0,0,0,12"/>
+     <TextBlock DockPanel.Dock="Top" Text="从 yeqiu233/myrdp 的 main 分支直接获取主程序，无需构建或 Release；校验 Git 文件哈希、版本与语法。确认后替换程序，保留上一版。不会改变注册表。" Foreground="#687B92" Margin="0,0,0,12"/>
      <WrapPanel DockPanel.Dock="Top"><Button x:Name="CheckUpdate" Content="检查更新" Background="#DCEBFF"/><Button x:Name="InstallUpdate" Content="下载升级" IsEnabled="False"/><Button x:Name="Rollback" Content="回退上一版程序…"/><Button x:Name="OpenRepo" Content="打开 GitHub 仓库"/></WrapPanel>
      <TextBox x:Name="UpdateReport" Style="{StaticResource Report}"/>
     </DockPanel>
@@ -233,34 +233,45 @@ function Get-PanelVersion($path) {
     if ($errors.Count -gt 0) { throw "脚本语法校验失败：$($errors[0].Message)" }
     return [version]$m.Groups[1].Value
 }
+function Get-GitBlobSha([byte[]]$bytes) {
+    [byte[]]$objectBytes = [Text.Encoding]::ASCII.GetBytes("blob $($bytes.Length)" + [char]0) + $bytes
+    $hasher = [Security.Cryptography.SHA1]::Create()
+    try { [BitConverter]::ToString($hasher.ComputeHash($objectBytes)).Replace('-','').ToLowerInvariant() }
+    finally { $hasher.Dispose() }
+}
 function Find-Update {
     $script:Release = $null; $ui.InstallUpdate.IsEnabled = $false
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-    $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases/latest" -Headers @{'User-Agent'='MyRDP';Accept='application/vnd.github+json'} -TimeoutSec 25
-    if ($release.draft -or $release.prerelease -or $release.tag_name -notmatch '^v(\d+\.\d+\.\d+)$') { throw '没有可识别的正式版本。' }
-    $remote = [version]($release.tag_name.Substring(1))
-    $ui.UpdateReport.Text = @("当前版本：$script:AppVersion","最新版本：$remote","发布时间：$($release.published_at)",'',$release.body) -join $nl
-    if ($remote -le [version]$script:AppVersion) { $ui.UpdateReport.AppendText($nl+'当前已是最新版本。'); return }
-    $asset = @($release.assets | Where-Object { $_.name -eq 'RDP-Panel.ps1' })
-    if ($asset.Count -ne 1 -or $asset[0].digest -notmatch '^sha256:[0-9a-fA-F]{64}$') { throw '正式发布缺少唯一脚本或 GitHub SHA-256 摘要，拒绝升级。' }
-    $expectedUrl = "https://github.com/$repo/releases/download/$($release.tag_name)/RDP-Panel.ps1"
-    if ($asset[0].browser_download_url -cne $expectedUrl -or $asset[0].size -le 0 -or $asset[0].size -gt 5242880) { throw '下载地址或文件大小异常。' }
-    $script:Release = @{Version=$remote; Url=$expectedUrl; Hash=$asset[0].digest.Substring(7); Size=$asset[0].size}
+    $snapshot = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/contents/RDP-Panel.ps1?ref=main" -Headers @{'User-Agent'='MyRDP';Accept='application/vnd.github+json';'Cache-Control'='no-cache'} -TimeoutSec 25
+    if ($snapshot.type -ne 'file' -or $snapshot.path -cne 'RDP-Panel.ps1' -or $snapshot.encoding -ne 'base64' -or $snapshot.sha -notmatch '^[0-9a-fA-F]{40}$' -or $snapshot.size -lt 3 -or $snapshot.size -gt 900000) { throw '仓库文件元数据异常，拒绝升级。' }
+    [byte[]]$bytes = [Convert]::FromBase64String($snapshot.content)
+    if ($bytes.Length -ne $snapshot.size -or (Get-GitBlobSha $bytes) -ine $snapshot.sha) { throw 'Git 文件完整性校验失败。' }
+    if ($bytes[0] -ne 239 -or $bytes[1] -ne 187 -or $bytes[2] -ne 191) { throw '缺少 UTF-8 BOM。' }
+    $source = [Text.Encoding]::UTF8.GetString($bytes,3,$bytes.Length-3)
+    $match = [regex]::Match($source,'(?m)^\$script:AppVersion\s*=\s*''(\d+\.\d+\.\d+)''\s*$')
+    if (-not $match.Success) { throw '无法识别仓库版本号。' }
+    $remote = [version]$match.Groups[1].Value
+    $ui.UpdateReport.Text = @("当前版本：$script:AppVersion","仓库版本：$remote","更新渠道：$repo / main","Git blob：$($snapshot.sha)") -join $nl
+    if ($remote -le [version]$script:AppVersion) { $ui.UpdateReport.AppendText($nl+'未发现更高版本。'); return }
+    $tokens = $null; $errors = $null
+    [void][Management.Automation.Language.Parser]::ParseInput($source,[ref]$tokens,[ref]$errors)
+    if ($errors.Count -gt 0) { throw "仓库脚本语法校验失败：$($errors[0].Message)" }
+    $script:Release = @{Version=$remote; Bytes=$bytes; BlobSha=$snapshot.sha; Size=$bytes.Length}
     $ui.InstallUpdate.IsEnabled = $true
-    $ui.UpdateReport.AppendText($nl+'发现可升级版本。请确认后点击下载升级。')
+    $ui.UpdateReport.AppendText($nl+'发现新版本。已获取并校验仓库文件快照，点击下载升级后才会替换本地程序。')
 }
 function Install-Update {
     if (-not $script:Release) { throw '请先检查更新。' }
     $pending = $script:Release
-    if (-not (Confirm-Action "从 $repo 安装 v$($pending.Version)？程序以管理员权限运行，请确认信任该仓库的正式发布。不会修改注册表。")) { return }
+    if (-not (Confirm-Action "从 $repo 安装 v$($pending.Version)？程序以管理员权限运行，请确认信任该仓库 main 分支的代码。不会修改注册表。")) { return }
     if ((Get-Item -LiteralPath $script:AppPath).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw '不支持链接文件；请解压到本地独立目录。' }
     if ((Get-PanelVersion $script:AppPath) -ne [version]$script:AppVersion) { throw '磁盘版本已变化，请重新打开面板。' }
     $temp = Join-Path (Split-Path -Parent $script:AppPath) ('.myrdp-' + [guid]::NewGuid().ToString('N') + '.tmp')
     $previous = "$script:AppPath.previous"
     try {
-        Invoke-WebRequest -UseBasicParsing -Uri $pending.Url -OutFile $temp -TimeoutSec 60
+        [IO.File]::WriteAllBytes($temp,[byte[]]$pending.Bytes)
         if ((Get-Item -LiteralPath $temp).Length -ne $pending.Size) { throw '文件长度不匹配。' }
-        if ((Get-FileHash -LiteralPath $temp -Algorithm SHA256).Hash -ine $pending.Hash) { throw 'SHA-256 校验失败，未安装。' }
+        if ((Get-GitBlobSha ([IO.File]::ReadAllBytes($temp))) -ine $pending.BlobSha) { throw 'Git 文件完整性校验失败，未安装。' }
         if ((Get-PanelVersion $temp) -ne $pending.Version) { throw '版本校验失败，未安装。' }
         $bytes = [IO.File]::ReadAllBytes($temp)
         if ($bytes.Length -lt 3 -or $bytes[0] -ne 239 -or $bytes[1] -ne 187 -or $bytes[2] -ne 191) { throw '缺少 UTF-8 BOM，拒绝安装。' }
@@ -335,7 +346,7 @@ $os = Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue
 $ui.TitleText.Text = "MyRDP 控制中心 | v$script:AppVersion"
 $ui.Machine.Text = "$env:COMPUTERNAME | $($os.Caption) | Build $($os.BuildNumber) | 管理员模式"
 $ui.VersionInfo.Text = "当前版本 v$script:AppVersion | $repo"
-$ui.UpdateReport.Text = '点击检查更新。仅在用户点击时访问 GitHub；不会自动安装。'
+$ui.UpdateReport.Text = '点击检查更新，直接读取 GitHub main 分支。无需等待打包；不会自动安装。'
 Read-HostSettings; Read-ClientSettings
 $ui.HostReport.Text = '点击检查本机；修改下拉框不会自动保存。'
 $ui.ClientReport.Text = '请选择测试 TCP、Tailscale 或读取客户端日志。被控 IP 为示例。'
