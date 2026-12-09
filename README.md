@@ -3,6 +3,10 @@
 MyRDP.exe 是 Windows GUI 启动器，主面板继续使用 Windows PowerShell 5.1 + WPF。
 
 ## 使用
+
+当前界面版本：v1.1.4。采用可拖动、可缩放的 Windows 自定义窗口框架，左侧浅色导航和卡片式工作区。已有 MyRDP.exe 启动器会在启动时拉取最新主面板源码，无需重建 EXE。
+
+## 使用
 1. 从 [Releases](https://github.com/yeqiu233/myrdp/releases) 下载 MyRDP-x.y.z.exe，双击运行。
 2. 首次启动将 EXE 内嵌的面板源码初始化到 %LocalAppData%\MyRDP。
 3. 启动时尝试从 GitHub main 获取新版源码；离线时继续运行本地缓存。
