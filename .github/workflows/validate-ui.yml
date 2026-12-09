@@ -1,0 +1,37 @@
+name: Validate MyRDP UI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'RDP-Panel.ps1'
+      - '.github/workflows/validate-ui.yml'
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse PowerShell and load WPF window
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $path = (Resolve-Path 'RDP-Panel.ps1').Path
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile($path, [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count -gt 0) {
+            $errors | Format-List | Out-String | Write-Error
+          }
+          $source = Get-Content -LiteralPath $path -Raw
+          $match = [regex]::Match($source, "(?s)\[xml\]\$xaml\s*=\s*@'\r?\n(.*?)\r?\n'@")
+          if (-not $match.Success) { throw 'Could not extract the WPF XAML here-string.' }
+          [xml]$document = $match.Groups[1].Value
+          Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
+          $reader = New-Object System.Xml.XmlNodeReader($document)
+          $window = [Windows.Markup.XamlReader]::Load($reader)
+          foreach ($name in @('WinMinimize','WinMaximize','WinClose','TitleText','Machine','ApplyHost','HostReport','ClientReport','SessionReport','UpdateReport')) {
+            if ($null -eq $window.FindName($name)) { throw "Missing WPF control: $name" }
+          }
+          if ($window.ResizeMode -ne [System.Windows.ResizeMode]::CanResize) { throw 'Window is not resizable.' }
+          $window.Close()
+          Write-Host 'PowerShell syntax and WPF XAML validation passed.'
