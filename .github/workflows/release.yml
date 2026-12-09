@@ -1,9 +1,5 @@
 name: Package MyRDP (on demand)
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/release.yml'
   workflow_dispatch:
 permissions:
   contents: write
@@ -44,7 +40,7 @@ jobs:
           }
           $window.Close()
           "APP_VERSION=$version" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
-      - name: Publish transition script or requested package
+      - name: Publish requested package
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -59,12 +55,6 @@ jobs:
             $asset = @($release.assets | Where-Object name -eq 'RDP-Panel.ps1')
             $digest = 'sha256:' + (Get-FileHash RDP-Panel.ps1 -Algorithm SHA256).Hash.ToLowerInvariant()
             if ($asset.Count -ne 1 -or $asset[0].digest -ne $digest) { throw 'Existing release script differs; bump patch version rather than overwrite.' }
-          }
-          if ($env:GITHUB_EVENT_NAME -eq 'push') {
-            if ($exists) { exit 0 }
-            gh release create $tag RDP-Panel.ps1 --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "MyRDP $tag (transition)" --notes-file CHANGELOG.md --latest
-            if ($LASTEXITCODE -ne 0) { throw 'Transition publication failed' }
-            exit 0
           }
           $zip = "MyRDP-$tag.zip"
           if ($exists -and @($release.assets | Where-Object name -eq $zip).Count -gt 0) { Write-Host 'Package already exists.'; exit 0 }
