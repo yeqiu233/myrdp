@@ -30,9 +30,15 @@ jobs:
           Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
           $reader = New-Object System.Xml.XmlNodeReader($document)
           $window = [Windows.Markup.XamlReader]::Load($reader)
-          foreach ($name in @('WinMinimize','WinMaximize','WinClose','TitleText','Machine','MainTabs','OverviewRdpMetric','OverviewTcpMetric','OverviewUdpMetric','OverviewSummary','OverviewRefresh','OverviewHost','OverviewClient','OverviewNetwork','OverviewSession','OverviewUpdate','ApplyHost','HostReport','ClientReport','SessionReport','UpdateReport')) {
+          foreach ($name in @('Machine','MainTabs','OverviewSummary','ApplyHost','HostReport','ClientUdp','ExportRdp','DisplayMode','Resolution','ClientReport','SessionReport','UpdateReport')) {
             if ($null -eq $window.FindName($name)) { throw "Missing WPF control: $name" }
           }
           if ($window.ResizeMode -ne [System.Windows.ResizeMode]::CanResize) { throw 'Window is not resizable.' }
+          if ($window.WindowStyle -ne [System.Windows.WindowStyle]::SingleBorderWindow) { throw 'Native window frame required.' }
+          $tabs = $window.FindName('MainTabs')
+          if ($tabs.Items.Count -ne 6) { throw 'Expected six pages.' }
+          $window.Measure((New-Object Windows.Size(760,490)))
+          $window.Arrange((New-Object Windows.Rect(0,0,760,490)))
+          foreach ($i in 0..5) { $tabs.SelectedIndex = $i; $window.UpdateLayout() }
           $window.Close()
           Write-Host 'PowerShell syntax and WPF XAML validation passed.'
