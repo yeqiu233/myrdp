@@ -29,7 +29,7 @@ internal static class Program {
    if(!File.Exists(Script)) {
     Validate(temp,embedded); File.Move(temp,Script); Log("Initialized embedded panel"); File.WriteAllText(marker,"ok"); return;
    }
-   if(File.Exists(marker)) return; // Do not undo a subsequent rollback.
+   bool initialized=File.Exists(marker);
    Version current;
    try { current=ReadVersion(Script); }
    catch {
@@ -39,10 +39,10 @@ internal static class Program {
      Validate(temp,embedded); File.Replace(temp,Script,Previous); File.WriteAllText(marker,"ok"); return;
     }
    }
-   if(current<embedded && MessageBox.Show("Install the panel bundled with this launcher ("+embedded+")? Your saved settings are kept.","MyRDP",MessageBoxButtons.YesNo,MessageBoxIcon.Question)==DialogResult.Yes) {
+   if(!initialized && current<embedded && MessageBox.Show("Install the panel bundled with this launcher ("+embedded+")? Your saved settings are kept.","MyRDP",MessageBoxButtons.YesNo,MessageBoxIcon.Question)==DialogResult.Yes) {
     Validate(temp,embedded); File.Replace(temp,Script,Previous); Log("Installed bundled panel "+embedded);
    }
-   File.WriteAllText(marker,"ok");
+   if(!initialized) File.WriteAllText(marker,"ok");
   } finally { if(File.Exists(temp)) File.Delete(temp); }
  }
  static void Validate(string path,Version expected) {
@@ -56,8 +56,10 @@ internal static class Program {
   using(Process x=Process.Start(p)) { if(!x.WaitForExit(20000)){try{x.Kill();}catch{} throw new Exception("PowerShell 语法检查超时");} if(x.ExitCode!=0) throw new Exception("PowerShell 语法检查失败"); }
  }
  static Version ReadVersion(string path) {
-  Match m=Regex.Match(File.ReadAllText(path,Encoding.UTF8),@"(?m)^\$script:AppVersion\s*=\s*'(\d+\.\d+\.\d+)'\s*$");
-  if(!m.Success) throw new Exception("本地源码版本无效"); return new Version(m.Groups[1].Value);
+  byte[] b=File.ReadAllBytes(path);
+  if(b.Length<3 || b.Length>900000 || b[0]!=239 || b[1]!=187 || b[2]!=191) throw new Exception("Invalid local panel encoding or size");
+  Match m=Regex.Match(Encoding.UTF8.GetString(b,3,b.Length-3),@"(?m)^\$script:AppVersion\s*=\s*'(\d+\.\d+\.\d+)'\s*$");
+  if(!m.Success) throw new Exception("Invalid local panel version"); return new Version(m.Groups[1].Value);
  }
  static string GitSha(byte[] b) {
   byte[] h=Encoding.ASCII.GetBytes("blob "+b.Length+"\0"), all=new byte[h.Length+b.Length]; Buffer.BlockCopy(h,0,all,0,h.Length); Buffer.BlockCopy(b,0,all,h.Length,b.Length);

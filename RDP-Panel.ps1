@@ -1304,7 +1304,7 @@ public static class MyRdpSessionDisplay {
         }
         p=IntPtr.Zero; n=0;
         if (proto=="RDP" && WTSQuerySessionInformationW(IntPtr.Zero,id,15,out p,out n)) {
-            try { if(n>=12) { int w=Marshal.ReadInt32(p,0),h=Marshal.ReadInt32(p,4),b=Marshal.ReadInt32(p,8); if(w>0&&h>0)return proto+" "+w+" x "+h+" px / "+b+" bpp"; } } finally { WTSFreeMemory(p); }
+            try { if(n>=12) { int w=Marshal.ReadInt32(p,0),h=Marshal.ReadInt32(p,4),b=Marshal.ReadInt32(p,8); int depth=b==1?4:b==2?8:b==4?16:b==8?24:b==16?15:b==24?24:b==32?32:0; if(w>0&&h>0)return proto+" "+w+" x "+h+" px"+(depth>0?" / "+depth+" bpp":" / depth code "+b); } } finally { WTSFreeMemory(p); }
         }
         return proto;
     }
