@@ -1,5 +1,5 @@
 ﻿# MyRDP
-$script:AppVersion = '1.1.1'
+$script:AppVersion = '1.1.2'
 $ErrorActionPreference = 'Stop'
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
@@ -16,72 +16,176 @@ $stations = 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations'
 $ts = 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server'
 $nl = [Environment]::NewLine
 [xml]$xaml = @'
-<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="MyRDP 控制中心" Width="1080" Height="790" MinWidth="800" MinHeight="570" WindowStartupLocation="CenterScreen" Background="#F2F5F9" FontFamily="Microsoft YaHei UI" FontSize="13">
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="MyRDP · 远程桌面控制中心" Width="1240" Height="820" MinWidth="900" MinHeight="620" WindowStartupLocation="CenterScreen" Background="#F4F6FA" FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="13" Foreground="#192436" UseLayoutRounding="True" SnapsToDevicePixels="True">
  <Window.Resources>
-  <Style TargetType="Button"><Setter Property="Padding" Value="13,7"/><Setter Property="Margin" Value="0,0,8,8"/><Setter Property="Cursor" Value="Hand"/><Setter Property="MinHeight" Value="32"/></Style>
-  <Style TargetType="ComboBox"><Setter Property="MinHeight" Value="32"/><Setter Property="Margin" Value="0,0,0,9"/></Style>
+  <SolidColorBrush x:Key="Ink" Color="#192436"/>
+  <SolidColorBrush x:Key="Muted" Color="#64748B"/>
+  <SolidColorBrush x:Key="Line" Color="#E1E7F0"/>
+  <SolidColorBrush x:Key="Accent" Color="#2563EB"/>
   <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
-  <Style x:Key="Heading" TargetType="TextBlock"><Setter Property="FontSize" Value="18"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,0,0,13"/></Style>
-  <Style x:Key="Report" TargetType="TextBox"><Setter Property="IsReadOnly" Value="True"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="VerticalScrollBarVisibility" Value="Auto"/><Setter Property="Background" Value="#F8FAFC"/><Setter Property="Padding" Value="12"/><Setter Property="FontFamily" Value="Consolas, Microsoft YaHei UI"/></Style>
+  <Style x:Key="PageTitle" TargetType="TextBlock"><Setter Property="FontSize" Value="25"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="Margin" Value="0,0,0,4"/></Style>
+  <Style x:Key="SubTitle" TargetType="TextBlock"><Setter Property="Foreground" Value="{StaticResource Muted}"/><Setter Property="FontSize" Value="12"/><Setter Property="Margin" Value="0,0,0,17"/></Style>
+  <Style x:Key="Heading" TargetType="TextBlock"><Setter Property="FontSize" Value="16"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="Margin" Value="0,0,0,12"/></Style>
+  <Style x:Key="Label" TargetType="TextBlock"><Setter Property="Foreground" Value="#34445B"/><Setter Property="FontWeight" Value="Medium"/><Setter Property="Margin" Value="0,0,0,5"/></Style>
+  <Style x:Key="Hint" TargetType="TextBlock"><Setter Property="Foreground" Value="{StaticResource Muted}"/><Setter Property="FontSize" Value="12"/><Setter Property="LineHeight" Value="19"/></Style>
+  <Style x:Key="Card" TargetType="Border"><Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="12"/><Setter Property="Padding" Value="17"/></Style>
+  <Style x:Key="Metric" TargetType="Border"><Setter Property="Background" Value="#F5F8FC"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="9"/><Setter Property="Padding" Value="11"/><Setter Property="Margin" Value="0,0,8,0"/></Style>
+  <Style x:Key="MetricValue" TargetType="TextBlock"><Setter Property="FontSize" Value="22"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#334155"/><Setter Property="Margin" Value="0,6,0,0"/></Style>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="White"/><Setter Property="Foreground" Value="#334155"/><Setter Property="BorderBrush" Value="#D6DFEA"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="13,8"/><Setter Property="MinHeight" Value="36"/><Setter Property="Margin" Value="0,0,8,8"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontWeight" Value="Medium"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+     <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ButtonBorder" Property="BorderBrush" Value="#6290E9"/><Setter TargetName="ButtonBorder" Property="Opacity" Value="0.86"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="ButtonBorder" Property="Opacity" Value="0.72"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="ButtonBorder" Property="BorderBrush" Value="#60A5FA"/><Setter TargetName="ButtonBorder" Property="BorderThickness" Value="2"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="ButtonBorder" Property="Opacity" Value="0.46"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="#2563EB"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="#2563EB"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style x:Key="Danger" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="#FFF7F5"/><Setter Property="BorderBrush" Value="#F2D7D0"/><Setter Property="Foreground" Value="#B9382B"/></Style>
+  <Style TargetType="ComboBox"><Setter Property="MinHeight" Value="35"/><Setter Property="Margin" Value="0,0,0,11"/><Setter Property="Padding" Value="8,5"/><Setter Property="Foreground" Value="#243349"/><Setter Property="Background" Value="#F8FAFC"/><Setter Property="BorderBrush" Value="#D6DFEA"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
+  <Style TargetType="TextBox"><Setter Property="MinHeight" Value="35"/><Setter Property="Margin" Value="0,0,0,11"/><Setter Property="Padding" Value="9,6"/><Setter Property="Foreground" Value="#243349"/><Setter Property="Background" Value="#F8FAFC"/><Setter Property="BorderBrush" Value="#D6DFEA"/><Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox"><Border x:Name="InputBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7"><ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" Focusable="False"/></Border><ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="InputBorder" Property="BorderBrush" Value="#2563EB"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="InputBorder" Property="Opacity" Value="0.5"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Report" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}"><Setter Property="IsReadOnly" Value="True"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="VerticalScrollBarVisibility" Value="Auto"/><Setter Property="HorizontalScrollBarVisibility" Value="Disabled"/><Setter Property="Background" Value="#F8FAFC"/><Setter Property="Padding" Value="13"/><Setter Property="Margin" Value="0"/><Setter Property="FontFamily" Value="Consolas, Microsoft YaHei UI"/><Setter Property="FontSize" Value="12"/><Setter Property="MinHeight" Value="110"/></Style>
+  <Style TargetType="TabItem"><Setter Property="Foreground" Value="#BBC8DC"/><Setter Property="Background" Value="Transparent"/><Setter Property="FontSize" Value="13"/><Setter Property="FontWeight" Value="Medium"/><Setter Property="Margin" Value="0,0,0,5"/><Setter Property="Padding" Value="12,12"/><Setter Property="HorizontalContentAlignment" Value="Left"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabItem"><Border x:Name="NavBorder" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="4"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border x:Name="NavMark" Background="Transparent" CornerRadius="2" Margin="0,1,0,1"/><ContentPresenter Grid.Column="1" Margin="8,0,0,0" ContentSource="Header" HorizontalAlignment="Left" VerticalAlignment="Center"/></Grid></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="NavBorder" Property="Background" Value="#25364D"/><Setter Property="Foreground" Value="White"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="NavBorder" Property="Background" Value="#234578"/><Setter TargetName="NavMark" Property="Background" Value="#71A8FF"/><Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="NavMark" Property="Background" Value="#B0CEFF"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="TabControl"><Setter Property="TabStripPlacement" Value="Left"/><Setter Property="Background" Value="Transparent"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabControl">
+   <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="190"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Border Background="#142238" CornerRadius="13" Padding="12,18" Margin="0,0,17,0">
+     <DockPanel LastChildFill="True">
+      <StackPanel DockPanel.Dock="Top" Margin="8,2,8,24">
+       <Border Width="40" Height="40" HorizontalAlignment="Left" CornerRadius="10" Background="#2563EB"><TextBlock Text="R" FontSize="23" FontWeight="Bold" Foreground="White" TextAlignment="Center" VerticalAlignment="Center"/></Border>
+       <TextBlock Text="MyRDP" Foreground="White" FontWeight="SemiBold" FontSize="21" Margin="0,10,0,2"/>
+       <TextBlock Text="远程桌面工具" Foreground="#A9BAD1" FontSize="11"/>
+      </StackPanel>
+      <StackPanel DockPanel.Dock="Bottom" Margin="8,15,8,2"><Border Height="1" Background="#33445B" Margin="0,0,0,12"/><TextBlock Text="本机配置 · 管理员" Foreground="#B8C8DD" FontSize="11"/><TextBlock Text="启动不修改设置" Foreground="#93A8C3" FontSize="11" Margin="0,5,0,0"/></StackPanel>
+      <StackPanel><TextBlock Text="工作区" Foreground="#8EA4C0" FontSize="11" Margin="12,0,0,10"/><TabPanel IsItemsHost="True" KeyboardNavigation.TabIndex="1"/></StackPanel>
+     </DockPanel>
+    </Border>
+    <ContentPresenter Grid.Column="1" x:Name="PART_SelectedContentHost" ContentSource="SelectedContent"/>
+   </Grid>
+  </ControlTemplate></Setter.Value></Setter></Style>
  </Window.Resources>
- <DockPanel Margin="18">
-  <Border DockPanel.Dock="Top" Background="#142B49" CornerRadius="9" Padding="18,15" Margin="0,0,0,13"><StackPanel><TextBlock x:Name="TitleText" Foreground="White" FontSize="25" FontWeight="SemiBold"/><TextBlock x:Name="Machine" Foreground="#D1E2F8" Margin="0,5,0,0"/></StackPanel></Border>
-  <Border DockPanel.Dock="Bottom" Padding="8,7,8,0"><TextBlock x:Name="Status" Foreground="#42556E" Text="就绪 | 启动不修改配置"/></Border>
-  <TabControl Background="White">
-   <TabItem Header="  01  被控端设置  ">
-    <Grid Margin="17"><Grid.ColumnDefinitions><ColumnDefinition Width="390"/><ColumnDefinition Width="15"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-     <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,8,0">
-      <TextBlock Style="{StaticResource Heading}" Text="远程桌面 · 图形与传输"/>
-      <TextBlock Text="RDP 传输协议"/><ComboBox x:Name="Transport"/>
-      <TextBlock Text="GPU 硬件渲染"/><ComboBox x:Name="Gpu"/>
-      <TextBlock Text="H.264 / AVC 硬件编码"/><ComboBox x:Name="Encode"/>
-      <TextBlock Text="AVC444 图形模式优先"/><ComboBox x:Name="Chroma"/>
-      <TextBlock Text="WDDM 图形显示驱动"/><ComboBox x:Name="Wddm"/>
-      <TextBlock Text="帧间隔 / DWMFRAMEINTERVAL"/><ComboBox x:Name="Frame"/>
-      <TextBlock Text="120/144 FPS 为实验值，不保证实际输出；H.265、AV1、HDR 不提供未确认开关。" Foreground="#687B92" Margin="0,0,0,12"/>
-      <WrapPanel><Button x:Name="Preset60" Content="推荐 60 FPS"/><Button x:Name="Preset120" Content="实验 120 FPS"/><Button x:Name="Defaults" Content="选中系统默认"/></WrapPanel>
-      <WrapPanel><Button x:Name="ApplyHost" Content="应用被控端设置" Background="#DCEBFF"/><Button x:Name="ReloadHost" Content="重新读取"/></WrapPanel>
-      <WrapPanel><Button x:Name="EnableRules" Content="启用 RDP 防火墙规则"/><Button x:Name="Restart" Content="重启电脑…"/></WrapPanel>
-      <TextBlock Text="不备份注册表、不自动重启、不修改 NLA 或加密。域策略可能覆盖配置。" Foreground="#687B92"/>
-     </StackPanel></ScrollViewer>
-     <DockPanel Grid.Column="2"><TextBlock DockPanel.Dock="Top" Style="{StaticResource Heading}" Text="本机状态与端口检查"/><WrapPanel DockPanel.Dock="Top"><Button x:Name="RefreshHost" Content="检查本机"/><Button x:Name="Settings" Content="系统远程桌面设置"/></WrapPanel><TextBox x:Name="HostReport" Style="{StaticResource Report}"/></DockPanel>
-    </Grid>
-   </TabItem>
-   <TabItem Header="  02  控制端 / Tailscale  ">
-    <Grid Margin="17"><Grid.ColumnDefinitions><ColumnDefinition Width="330"/><ColumnDefinition Width="15"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-     <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,8,0">
-      <TextBlock Style="{StaticResource Heading}" Text="客户端 · 网络检测"/>
-      <TextBlock Text="RDP 客户端 UDP 策略"/><ComboBox x:Name="ClientUdp"/>
-      <WrapPanel><Button x:Name="ApplyClient" Content="应用客户端设置" Background="#DCEBFF"/><Button x:Name="ReloadClient" Content="读取"/></WrapPanel>
-      <TextBlock Text="被控电脑 IP / 主机名" Margin="0,10,0,4"/><TextBox x:Name="Target" Text="192.168.9.15" Padding="7" Margin="0,0,0,9"/>
-      <TextBlock Text="RDP 端口"/><TextBox x:Name="TargetPort" Text="3389" Padding="7" Margin="0,0,0,9"/>
-      <WrapPanel><Button x:Name="TestTcp" Content="测试 TCP"/><Button x:Name="Connect" Content="启动 RDP"/></WrapPanel>
-      <TextBlock Text="子网路由器 Tailscale IP / 名称" Margin="0,13,0,4"/><TextBox x:Name="Peer" Padding="7" Margin="0,0,0,9"/>
-      <WrapPanel><Button x:Name="TsPing" Content="检测直连 / 中继"/><Button x:Name="TsStatus" Content="Tailscale 状态"/><Button x:Name="TsNetcheck" Content="网络环境"/></WrapPanel>
-      <TextBlock Text="打洞检测对象是子网路由器，而非被控电脑 LAN IP。TCP 测试不能证明 UDP 已连通。" Foreground="#687B92"/>
-     </StackPanel></ScrollViewer>
-     <DockPanel Grid.Column="2"><TextBlock DockPanel.Dock="Top" Style="{StaticResource Heading}" Text="网络与客户端诊断"/><Button DockPanel.Dock="Top" x:Name="ClientEvents" Content="读取最近客户端连接日志" HorizontalAlignment="Left"/><TextBox x:Name="ClientReport" Style="{StaticResource Report}"/></DockPanel>
-    </Grid>
-   </TabItem>
-   <TabItem Header="  03  实际会话检测  ">
-    <DockPanel Margin="17">
-     <TextBlock DockPanel.Dock="Top" Style="{StaticResource Heading}" Text="运行证据 · 编码、UDP、实际帧率"/>
-     <TextBlock DockPanel.Dock="Top" Text="事件属于历史证据，可能来自其他会话。帧率采样时请持续滚动网页或播放视频。" Foreground="#687B92" Margin="0,0,0,12"/>
-     <WrapPanel DockPanel.Dock="Top"><Button x:Name="SessionEvents" Content="检测 UDP / AVC444 / 硬件编码"/><Button x:Name="Perf" Content="采样实际帧率"/><Button x:Name="Nvidia" Content="NVIDIA 编码状态"/><Button x:Name="Perfmon" Content="打开性能监视器"/><Button x:Name="SaveReport" Content="导出诊断 TXT"/></WrapPanel>
-     <TextBox x:Name="SessionReport" Style="{StaticResource Report}"/>
+ <Grid Margin="18">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <Border Grid.Row="0" Style="{StaticResource Card}" Padding="17,13" Margin="0,0,0,14">
+   <DockPanel LastChildFill="True">
+    <Border DockPanel.Dock="Right" Background="#EAF1FE" CornerRadius="15" Padding="11,5" Margin="14,0,0,0" VerticalAlignment="Center"><TextBlock Text="Windows · RDP" Foreground="#2858AD" FontSize="12" FontWeight="SemiBold"/></Border>
+    <StackPanel><TextBlock x:Name="TitleText" FontSize="19" FontWeight="SemiBold"/><TextBlock x:Name="Machine" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,4,0,0"/></StackPanel>
+   </DockPanel>
+  </Border>
+  <TabControl Grid.Row="1">
+   <TabItem Header="01  被控端设置">
+    <DockPanel LastChildFill="True">
+     <StackPanel DockPanel.Dock="Top"><TextBlock Style="{StaticResource PageTitle}" Text="被控端设置"/><TextBlock Style="{StaticResource SubTitle}" Text="优化远程桌面传输、显卡编码与帧率，查看本机端口状态。"/></StackPanel>
+     <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1.02*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="1.18*"/></Grid.ColumnDefinitions>
+      <Border Style="{StaticResource Card}">
+       <DockPanel LastChildFill="True">
+        <StackPanel DockPanel.Dock="Top"><TextBlock Style="{StaticResource Heading}" Text="图形与连接配置"/><TextBlock Style="{StaticResource Hint}" Text="选择预设或单独调整，应用前不会写入注册表。" Margin="0,0,0,12"/></StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+         <Border Height="1" Background="{StaticResource Line}" Margin="0,0,0,12"/>
+         <WrapPanel><Button x:Name="ApplyHost" Content="应用设置" Style="{StaticResource Primary}"/><Button x:Name="ReloadHost" Content="重新读取"/></WrapPanel>
+         <WrapPanel><Button x:Name="EnableRules" Content="启用防火墙规则"/><Button x:Name="Restart" Content="重启电脑…" Style="{StaticResource Danger}"/></WrapPanel>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+         <StackPanel Margin="0,0,5,0">
+          <TextBlock Style="{StaticResource Label}" Text="快速预设"/>
+          <WrapPanel Margin="0,0,0,6"><Button x:Name="Preset60" Content="60 FPS 推荐"/><Button x:Name="Preset120" Content="120 FPS 实验"/><Button x:Name="Defaults" Content="系统默认"/></WrapPanel>
+          <TextBlock Style="{StaticResource Label}" Text="RDP 传输协议"/><ComboBox x:Name="Transport"/>
+          <TextBlock Style="{StaticResource Label}" Text="GPU 硬件渲染"/><ComboBox x:Name="Gpu"/>
+          <TextBlock Style="{StaticResource Label}" Text="H.264 / AVC 硬件编码"/><ComboBox x:Name="Encode"/>
+          <TextBlock Style="{StaticResource Label}" Text="AVC444 图形模式优先"/><ComboBox x:Name="Chroma"/>
+          <TextBlock Style="{StaticResource Label}" Text="WDDM 图形显示驱动"/><ComboBox x:Name="Wddm"/>
+          <TextBlock Style="{StaticResource Label}" Text="帧间隔 / DWMFRAMEINTERVAL"/><ComboBox x:Name="Frame"/>
+          <Border Background="#FFF8EA" CornerRadius="8" Padding="10" Margin="0,0,0,10"><TextBlock Text="120 / 144 FPS 为实验值，不保证实际输出。H.265、AV1、HDR 暂无确认开关。" FontSize="12" Foreground="#87570E" LineHeight="19"/></Border>
+          <TextBlock Style="{StaticResource Hint}" Text="不备份注册表，不自动重启，不修改 NLA 或加密。域策略可能覆盖配置。"/>
+         </StackPanel>
+        </ScrollViewer>
+       </DockPanel>
+      </Border>
+      <Border Grid.Column="2" Style="{StaticResource Card}">
+       <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Style="{StaticResource Heading}" Text="本机状态与端口检查"/>
+        <WrapPanel DockPanel.Dock="Top"><Button x:Name="RefreshHost" Content="检查本机" Style="{StaticResource Primary}"/><Button x:Name="Settings" Content="系统设置"/></WrapPanel>
+        <UniformGrid DockPanel.Dock="Top" Columns="3" Margin="0,4,0,14">
+         <Border Style="{StaticResource Metric}"><StackPanel><TextBlock Style="{StaticResource Hint}" Text="TCP 监听"/><TextBlock x:Name="TcpMetric" Style="{StaticResource MetricValue}" Text="—"/></StackPanel></Border>
+         <Border Style="{StaticResource Metric}"><StackPanel><TextBlock Style="{StaticResource Hint}" Text="UDP 绑定"/><TextBlock x:Name="UdpMetric" Style="{StaticResource MetricValue}" Text="—"/></StackPanel></Border>
+         <Border Style="{StaticResource Metric}" Margin="0"><StackPanel><TextBlock Style="{StaticResource Hint}" Text="TCP 已连接"/><TextBlock x:Name="ConnMetric" Style="{StaticResource MetricValue}" Text="—"/></StackPanel></Border>
+        </UniformGrid>
+        <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Text="数字为本机端口数量；不是 UDP 实际传输状态。" Margin="0,0,0,10"/>
+        <TextBox x:Name="HostReport" Style="{StaticResource Report}"/>
+       </DockPanel>
+      </Border>
+     </Grid>
     </DockPanel>
    </TabItem>
-   <TabItem Header="  04  版本与升级  ">
-    <DockPanel Margin="17">
-     <TextBlock DockPanel.Dock="Top" Style="{StaticResource Heading}" Text="GitHub main · 直接更新"/>
-     <TextBlock DockPanel.Dock="Top" x:Name="VersionInfo" Margin="0,0,0,10"/>
-     <TextBlock DockPanel.Dock="Top" Text="从 yeqiu233/myrdp 的 main 分支直接获取主程序，无需构建或 Release；校验 Git 文件哈希、版本与语法。确认后替换程序，保留上一版。不会改变注册表。" Foreground="#687B92" Margin="0,0,0,12"/>
-     <WrapPanel DockPanel.Dock="Top"><Button x:Name="CheckUpdate" Content="检查更新" Background="#DCEBFF"/><Button x:Name="InstallUpdate" Content="下载升级" IsEnabled="False"/><Button x:Name="Rollback" Content="回退上一版程序…"/><Button x:Name="OpenRepo" Content="打开 GitHub 仓库"/></WrapPanel>
-     <TextBox x:Name="UpdateReport" Style="{StaticResource Report}"/>
+   <TabItem Header="02  控制端 / 网络">
+    <DockPanel>
+     <StackPanel DockPanel.Dock="Top"><TextBlock Style="{StaticResource PageTitle}" Text="控制端与 Tailscale"/><TextBlock Style="{StaticResource SubTitle}" Text="检测远程连接、子网路由器直连或中继，以及客户端 UDP 配置。"/></StackPanel>
+     <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1.02*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="1.18*"/></Grid.ColumnDefinitions>
+      <Border Style="{StaticResource Card}">
+       <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,5,0">
+        <TextBlock Style="{StaticResource Heading}" Text="客户端配置"/>
+        <TextBlock Style="{StaticResource Label}" Text="RDP 客户端 UDP 策略"/><ComboBox x:Name="ClientUdp"/>
+        <WrapPanel><Button x:Name="ApplyClient" Content="应用客户端设置" Style="{StaticResource Primary}"/><Button x:Name="ReloadClient" Content="读取"/></WrapPanel>
+        <Border Height="1" Background="{StaticResource Line}" Margin="0,9,0,15"/>
+        <TextBlock Style="{StaticResource Heading}" Text="远程桌面连接"/>
+        <TextBlock Style="{StaticResource Label}" Text="被控电脑 IP / 主机名"/><TextBox x:Name="Target" Text="192.168.9.15"/>
+        <TextBlock Style="{StaticResource Label}" Text="RDP 端口"/><TextBox x:Name="TargetPort" Text="3389"/>
+        <WrapPanel><Button x:Name="TestTcp" Content="测试 TCP"/><Button x:Name="Connect" Content="启动 RDP" Style="{StaticResource Primary}"/></WrapPanel>
+        <Border Height="1" Background="{StaticResource Line}" Margin="0,9,0,15"/>
+        <TextBlock Style="{StaticResource Heading}" Text="Tailscale 子网路由"/>
+        <TextBlock Style="{StaticResource Label}" Text="子网路由器 Tailscale IP / 名称"/><TextBox x:Name="Peer"/>
+        <WrapPanel><Button x:Name="TsPing" Content="直连 / 中继"/><Button x:Name="TsStatus" Content="连接状态"/><Button x:Name="TsNetcheck" Content="网络环境"/></WrapPanel>
+        <TextBlock Style="{StaticResource Hint}" Text="打洞检测对象是子网路由器，而非被控电脑 LAN IP。TCP 测试不能证明 UDP 已连通。"/>
+       </StackPanel></ScrollViewer>
+      </Border>
+      <Border Grid.Column="2" Style="{StaticResource Card}"><DockPanel><TextBlock DockPanel.Dock="Top" Style="{StaticResource Heading}" Text="网络与客户端诊断"/><Button DockPanel.Dock="Top" x:Name="ClientEvents" Content="读取最近连接日志" HorizontalAlignment="Left"/><TextBox x:Name="ClientReport" Style="{StaticResource Report}"/></DockPanel></Border>
+     </Grid>
+    </DockPanel>
+   </TabItem>
+   <TabItem Header="03  会话检测">
+    <DockPanel>
+     <StackPanel DockPanel.Dock="Top"><TextBlock Style="{StaticResource PageTitle}" Text="实际会话检测"/><TextBlock Style="{StaticResource SubTitle}" Text="基于系统事件、性能计数器及显卡数据判断远程桌面实际运行情况。"/></StackPanel>
+     <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="235"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Border Style="{StaticResource Card}"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel>
+       <TextBlock Style="{StaticResource Heading}" Text="检测工具"/>
+       <TextBlock Style="{StaticResource Hint}" Text="连接远程桌面后运行检测。" Margin="0,0,0,15"/>
+       <Button x:Name="SessionEvents" Content="UDP / AVC / 硬件编码" Style="{StaticResource Primary}" Margin="0,0,0,9"/>
+       <Button x:Name="Perf" Content="采样实际帧率" Margin="0,0,0,9"/>
+       <Button x:Name="Nvidia" Content="NVIDIA 编码状态" Margin="0,0,0,9"/>
+       <Button x:Name="Perfmon" Content="打开性能监视器" Margin="0,0,0,9"/>
+       <Border Height="1" Background="{StaticResource Line}" Margin="0,8,0,14"/>
+       <Button x:Name="SaveReport" Content="导出诊断 TXT" Margin="0,0,0,10"/>
+       <TextBlock Style="{StaticResource Hint}" Text="历史事件可能来自其他会话。帧率采样时请持续滚动网页或播放视频。"/>
+      </StackPanel></ScrollViewer></Border>
+      <Border Grid.Column="2" Style="{StaticResource Card}"><DockPanel><TextBlock DockPanel.Dock="Top" Style="{StaticResource Heading}" Text="运行检测结果"/><TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Text="每项检测会替换当前结果，报告可选中复制。" Margin="0,0,0,12"/><TextBox x:Name="SessionReport" Style="{StaticResource Report}"/></DockPanel></Border>
+     </Grid>
+    </DockPanel>
+   </TabItem>
+   <TabItem Header="04  版本与升级">
+    <DockPanel>
+     <StackPanel DockPanel.Dock="Top"><TextBlock Style="{StaticResource PageTitle}" Text="版本与升级"/><TextBlock Style="{StaticResource SubTitle}" Text="直接从 GitHub 仓库获取更新，不需要重新构建或安装。"/></StackPanel>
+     <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <Border Style="{StaticResource Card}" Margin="0,0,0,14"><StackPanel>
+       <TextBlock Style="{StaticResource Heading}" Text="GitHub main · 直接更新"/>
+       <Border Background="#EAF1FE" CornerRadius="9" Padding="13" Margin="0,0,0,12"><TextBlock x:Name="VersionInfo" FontSize="16" FontWeight="SemiBold" Foreground="#2554A6"/></Border>
+       <TextBlock Style="{StaticResource Hint}" Text="校验 Git 文件哈希、版本与语法，确认后替换程序，保留上一版。不备份或改变注册表。" Margin="0,0,0,12"/>
+       <WrapPanel><Button x:Name="CheckUpdate" Content="检查更新" Style="{StaticResource Primary}"/><Button x:Name="InstallUpdate" Content="下载升级" IsEnabled="False" Style="{StaticResource Primary}"/><Button x:Name="Rollback" Content="回退上一版…"/><Button x:Name="OpenRepo" Content="GitHub 仓库"/></WrapPanel>
+      </StackPanel></Border>
+      <Border Grid.Row="1" Style="{StaticResource Card}"><DockPanel><TextBlock DockPanel.Dock="Top" Style="{StaticResource Heading}" Text="更新状态"/><TextBox x:Name="UpdateReport" Style="{StaticResource Report}"/></DockPanel></Border>
+     </Grid>
     </DockPanel>
    </TabItem>
   </TabControl>
- </DockPanel>
+  <Border Grid.Row="2" Padding="2,11,2,0"><DockPanel><TextBlock DockPanel.Dock="Right" Text="MyRDP  /  Windows PowerShell" FontSize="11" Foreground="#8491A6" Margin="10,0,0,0"/><TextBlock x:Name="Status" Foreground="#52647C" FontSize="12" Text="就绪 | 启动不修改配置"/></DockPanel></Border>
+ </Grid>
 </Window>
 '@
 $reader = New-Object System.Xml.XmlNodeReader($xaml)
@@ -178,6 +282,9 @@ function Check-Host {
     $rows += '=== 显卡 ==='
     $rows += To-Report (Get-CimInstance Win32_VideoController | Select-Object Name,DriverVersion | Format-Table -AutoSize)
     $rows += '监听和 Allow 规则不等于端到端可达。'
+    $ui.TcpMetric.Text = [string]$tcp.Count
+    $ui.UdpMetric.Text = [string]$udp.Count
+    $ui.ConnMetric.Text = [string]$est.Count
     $ui.HostReport.Text = $rows -join $nl
 }
 function Read-Events($log,$ids) {
