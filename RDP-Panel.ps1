@@ -119,7 +119,7 @@ $nl = [Environment]::NewLine
        <Border Grid.Column="2" Style="{StaticResource Card}">
         <DockPanel>
          <TextBlock DockPanel.Dock="Top" Style="{StaticResource Heading}" Text="常用管理入口"/>
-         <TextBlock DockPanel="Top" Style="{StaticResource Hint}" Text="按需要进入对应配置或诊断页面。" Margin="0,0,0,15"/>
+         <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Text="按需要进入对应配置或诊断页面。" Margin="0,0,0,15"/>
          <StackPanel>
           <Button x:Name="OverviewHost" Content="被控端 RDP 设置    ›" Style="{StaticResource Primary}" HorizontalContentAlignment="Left"/>
           <Button x:Name="OverviewClient" Content="控制端 UDP 设置    ›" HorizontalContentAlignment="Left"/>
