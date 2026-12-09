@@ -1,24 +1,46 @@
-# MyRDP · RDP 控制中心
+# MyRDP · Windows 原生 RDP 设置与诊断中心
 
-MyRDP.exe 是 Windows GUI 启动器，主面板继续使用 Windows PowerShell 5.1 + WPF。
+MyRDP 是一个 Windows 桌面管理工具，专注于配置和诊断 Windows 自带的远程桌面（RDP）。它不是远程串流软件，不实现视频采集、编码传输或远程画面接收，也不替代 Windows 自带的 mstsc。
+
+## 功能范围
+
+- **总览**：查看远程桌面服务、RDP TCP 监听、UDP 绑定，以及当前被控端/控制端配置摘要。
+- **被控端设置**：管理 RDP 传输策略、GPU 硬件渲染、H.264 硬件编码、AVC444、WDDM、帧间隔/FPS 相关设置；检查 TermService、端口监听和防火墙规则。
+- **控制端设置**：管理本机 RDP 客户端 UDP 策略，提供目标主机 TCP 测试和 mstsc 快捷启动。
+- **网络诊断**：检查 TCP 连通性，调用 Tailscale CLI 查看 ping 直连/中继、连接状态和 netcheck。
+- **会话与性能诊断**：读取 RDP 事件日志、可用的帧率性能计数器及 NVIDIA 编码/解码利用率，支持导出诊断文本。
+- **版本更新**：通过 GitHub main 更新 PowerShell 面板源码，支持校验、离线启动和上一版源码回退。
+
+## 明确不做的事情
+
+- 不集成 Sunshine、Moonlight、Parsec 或 RustDesk 串流引擎。
+- 不采集、编码、转发或接收远程桌面视频画面。
+- 不承诺通过修改注册表就能强制实现某个实际 FPS、HDR、HEVC、AV1 或 4:4:4 输出；实际能力由 Windows 版本、客户端、GPU、驱动和连接路径共同决定。
+- 不自动开启远程访问、不自动开放公网端口、不创建后台远控服务。
 
 ## 使用
 
-当前界面版本：v1.1.4。采用可拖动、可缩放的 Windows 自定义窗口框架，左侧浅色导航和卡片式工作区。已有 MyRDP.exe 启动器会在启动时拉取最新主面板源码，无需重建 EXE。
+1. 从 [GitHub Releases](https://github.com/yeqiu233/myrdp/releases) 下载 `MyRDP-x.y.z.exe`。
+2. 双击运行。启动器会把内置面板源码初始化到 `%LocalAppData%\MyRDP`。
+3. 启动时尝试从 GitHub main 获取新版源码；网络不可用时使用本地缓存。
+4. 面板需要管理员权限时会显示 Windows UAC 提示。
+5. 修改系统配置前会显示确认；默认不备份注册表、不自动重启 Windows。
 
-## 使用
-1. 从 [Releases](https://github.com/yeqiu233/myrdp/releases) 下载 MyRDP-x.y.z.exe，双击运行。
-2. 首次启动将 EXE 内嵌的面板源码初始化到 %LocalAppData%\MyRDP。
-3. 启动时尝试从 GitHub main 获取新版源码；离线时继续运行本地缓存。
-4. 需要管理员权限时，面板自身显示 UAC 提示。启动器本身不需要管理员权限。
-5. 普通功能更新只更新仓库根目录 RDP-Panel.ps1、版本号和 CHANGELOG.md，无需重新构建 EXE。
+## 版本与更新规则
 
-启动器验证 GitHub Contents API 返回的文件长度、Git blob SHA-1、UTF-8 BOM、版本号和 PowerShell 语法。校验通过才替换源码，旧版保留为 RDP-Panel.ps1.previous。日志：%LocalAppData%\MyRDP\launcher.log。网络或更新失败不会阻止离线启动。
+当前版本：**v1.1.5**。
 
-Git blob 哈希不是发布者数字签名；EXE 当前未签名，请仅从本仓库 Releases 下载。后续建议添加 Authenticode 签名。
+- 每次功能更新或修复只递增补丁版本，例如 `1.1.5 → 1.1.6`。
+- 普通面板功能、界面和检测逻辑更新，只需更新根目录 `RDP-Panel.ps1`、版本号和 `CHANGELOG.md`，不需要重建 EXE。
+- 只有 `Launcher/` 启动器本身或启动器构建流程变化时，才需要重新构建 EXE。
+- 源码更新会校验 Git blob SHA-1、文件长度、UTF-8 BOM、版本和 PowerShell 语法；校验通过才替换本地缓存。
+- 源码缓存和日志位于 `%LocalAppData%\MyRDP`；更新失败时继续使用本地源码，上一版源码保留为 `RDP-Panel.ps1.previous`。
 
-## 开发规则
-- 每次功能更新只增加补丁版本：1.1.3 → 1.1.4 → 1.1.5。
-- 普通面板改动不重建 EXE。只有 Launcher/ 启动器本身或构建配置改变才需重建。
-- Launcher 工作流仅在 Launcher/、内置脚本或 workflow 变更时自动构建，也可手动运行。
-- 面板仍需 Windows PowerShell 5.1、WPF 和 .NET Framework 4.8。启动器不做常驻后台服务，不开启网络监听。
+> Git blob 哈希用于校验下载内容与 GitHub 仓库对象一致，不等于发布者数字签名。EXE 当前未签名，请仅从本仓库 Releases 下载。
+
+## 运行要求
+
+- Windows 10/11。
+- Windows PowerShell 5.1、WPF、.NET Framework 4.8。
+- 部分系统配置操作需要管理员权限。
+- Tailscale 与 NVIDIA 诊断分别要求对应 CLI/驱动工具已安装；未安装时对应检查不可用，不影响 RDP 基础设置。
