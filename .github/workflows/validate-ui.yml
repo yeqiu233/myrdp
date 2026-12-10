@@ -30,15 +30,22 @@ jobs:
           Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
           $reader = New-Object System.Xml.XmlNodeReader($document)
           $window = [Windows.Markup.XamlReader]::Load($reader)
-          foreach ($name in @('Machine','MainTabs','OverviewSummary','OverviewDetails','OverviewToggle','HostDetails','HostToggle','NetworkType','BandwidthMode','OvFrame','HostGpu','RdpGrid','HealthGrid','SchemeList','SchemeCompare','ProfileUserName','PageTitle','PageSubtitle','RdpCredentialHint','SaveDiagBundle','DiagRedact','AppTheme','GlobalSearch','IperfStart','LiveCsv','ProfileNew','ProfileSave','ClientSectionDisplay','RedirectClipboard','LivePlot','NetPlot','LiveStart','LiveOverlay','NetStart','RdpRefresh','RdpConnectSelected','RdpConnectAddress','RdpDeleteSelected','RdpDeleteAll','ApplyHost','HostReport','HostNavGraphics','HostSectionGraphics','Compression','ResolutionLimit','KeepAlive','RemoteAccess','ListenPort','IdleLimit','Clipboard','Nla','PowerPlan','HostSectionCheck','ClientUdp','ExportRdp','DisplayMode','Resolution','ClientReport','SessionReport','UpdateReport')) {
+          foreach ($name in @('Machine','MainTabs','OverviewSummary','OverviewDetails','OverviewToggle','HostDetails','HostToggle','NetworkType','BandwidthMode','OvFrame','HostGpu','RdpGrid','HealthGrid','SchemeList','SchemeCompare','ProfileUserName','PageTitle','PageSubtitle','WindowBrandIcon','SearchToggle','WindowMinimize','WindowMaximize','WindowMaximizeGlyph','WindowClose','RdpCredentialHint','SaveDiagBundle','DiagRedact','AppTheme','GlobalSearch','IperfStart','LiveCsv','ProfileNew','ProfileSave','ClientSectionDisplay','RedirectClipboard','LivePlot','NetPlot','LiveStart','LiveOverlay','NetStart','RdpRefresh','RdpConnectSelected','RdpConnectAddress','RdpDeleteSelected','RdpDeleteAll','ApplyHost','HostReport','HostNavGraphics','HostSectionGraphics','Compression','ResolutionLimit','KeepAlive','RemoteAccess','ListenPort','IdleLimit','Clipboard','Nla','PowerPlan','HostSectionCheck','ClientUdp','ExportRdp','DisplayMode','Resolution','ClientReport','SessionReport','UpdateReport')) {
             if ($null -eq $window.FindName($name)) { throw "Missing WPF control: $name" }
           }
           if ($window.ResizeMode -ne [System.Windows.ResizeMode]::CanResize) { throw 'Window is not resizable.' }
           if ($window.Width -lt 1300 -or $window.MinWidth -lt 1050) { throw 'Modern desktop workspace dimensions were not applied.' }
           if ([string]::IsNullOrWhiteSpace($window.FindName('PageTitle').Text)) { throw 'Default page title was not initialized.' }
-          if ($window.WindowStyle -ne [System.Windows.WindowStyle]::SingleBorderWindow) { throw 'Native window frame required.' }
+          if ($window.WindowStyle -ne [System.Windows.WindowStyle]::None) { throw 'Custom window frame required.' }
+          $chrome = [System.Windows.Shell.WindowChrome]::GetWindowChrome($window)
+          if ($null -eq $chrome -or $chrome.CaptionHeight -lt 40 -or $chrome.ResizeBorderThickness.Left -lt 5) { throw 'Custom title bar must preserve dragging and resizing.' }
+          if ($window.FindName('PageTitle').Visibility -ne [System.Windows.Visibility]::Collapsed) { throw 'Content page title should not be visible.' }
+          if ($source -match 'Text="智能优化中心"|Text="快速操作"|Text="v1\.1\.15"|AppBrandIcon|远程桌面优化与诊断') { throw 'Obsolete overview/sidebar UI remains.' }
+          $searchAt = $source.IndexOf('x:Name="SearchToggle"'); $minAt = $source.IndexOf('x:Name="WindowMinimize"'); $maxAt = $source.IndexOf('x:Name="WindowMaximize"'); $closeAt = $source.IndexOf('x:Name="WindowClose"')
+          if ($searchAt -lt 0 -or -not ($searchAt -lt $minAt -and $minAt -lt $maxAt -and $maxAt -lt $closeAt)) { throw 'Search button must precede window controls.' }
           $tabs = $window.FindName('MainTabs')
           if ($tabs.Items.Count -ne 7) { throw 'Expected seven pages.' }
+          if ($source -match 'OverviewHost|OverviewClient|OverviewNetwork|OverviewSession') { throw 'Overview quick-action controls should be removed.' }
           $window.Measure((New-Object Windows.Size(760,490)))
           $window.Arrange((New-Object Windows.Rect(0,0,760,490)))
           foreach ($i in 0..6) { $tabs.SelectedIndex = $i; $window.UpdateLayout() }
@@ -114,6 +121,6 @@ jobs:
           Apply-Theme 'light'
           $display=Read-CurrentSessionDisplay
           if(-not $display){throw 'WTS display query returned no status.'}
-          $ui.DiagRedact.IsChecked=$true;$sample=Protect-DiagnosticText 'username: admin; address 192.168.1.20';if($sample -match 'admin' -or $sample.Contains('192.168.1.20')){throw 'Diagnostic redaction failed.'};$ui.DiagRedact.IsChecked=$false;$schemeLine=Get-ConnectionProfileLines;if($schemeLine -notcontains 'username:s:test-user'){throw 'Profile username export failed.'};$firstTitle=[string]$ui.PageTitle.Text;$ui.MainTabs.SelectedIndex=3;Update-PageHeader;if([string]::IsNullOrWhiteSpace($ui.PageTitle.Text) -or $ui.PageTitle.Text -eq $firstTitle){throw 'Page header did not follow navigation.'};$ui.MainTabs.SelectedIndex=0;Update-PageHeader;Write-Host 'Scheme whitelist, dirty state, theme, WTS, username, diagnostic redaction and dynamic page header passed.'
+          $ui.DiagRedact.IsChecked=$true;$sample=Protect-DiagnosticText 'username: admin; address 192.168.1.20';if($sample -match 'admin' -or $sample.Contains('192.168.1.20')){throw 'Diagnostic redaction failed.'};$ui.DiagRedact.IsChecked=$false;$schemeLine=Get-ConnectionProfileLines;if($schemeLine -notcontains 'username:s:test-user'){throw 'Profile username export failed.'};$firstTitle=[string]$ui.PageTitle.Text;$ui.MainTabs.SelectedIndex=3;Update-PageHeader;if([string]::IsNullOrWhiteSpace($ui.PageTitle.Text) -or $ui.PageTitle.Text -eq $firstTitle){throw 'Page header did not follow navigation.'};$ui.MainTabs.SelectedIndex=0;Update-PageHeader;Write-Host 'Scheme whitelist, dirty state, theme, WTS, username, diagnostic redaction and dynamic page title binding passed.'
           $window.Close()
           Write-Host 'PowerShell syntax and WPF XAML validation passed.'
