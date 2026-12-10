@@ -1,5 +1,5 @@
 ﻿# MyRDP
-$script:AppVersion = '1.1.24'
+$script:AppVersion = '1.1.25'
 $script:AppIconPngBase64 = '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'
 $ErrorActionPreference = 'Stop'
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
@@ -450,6 +450,57 @@ function Find-Update {
     $ui.InstallUpdate.IsEnabled = $true
     $ui.UpdateReport.AppendText($nl+'发现新版本，点击“安装更新”后才会替换本地程序。')
 }
+function Replace-LocalFile($source,$destination,$backup=$null) {
+    if ([string]::IsNullOrWhiteSpace([string]$source) -or [string]::IsNullOrWhiteSpace([string]$destination)) { throw '文件替换路径不能为空。' }
+    $sourcePath=[IO.Path]::GetFullPath([string]$source)
+    $destinationPath=[IO.Path]::GetFullPath([string]$destination)
+    if ([string]::Equals($sourcePath,$destinationPath,[StringComparison]::OrdinalIgnoreCase)) { throw '源文件与目标文件不能相同。' }
+    if (-not [IO.File]::Exists($sourcePath)) { throw '待替换的临时文件不存在。' }
+    $directory=[IO.Path]::GetDirectoryName($destinationPath)
+    $sourceDirectory=[IO.Path]::GetDirectoryName($sourcePath)
+    if (-not [string]::Equals($sourceDirectory,$directory,[StringComparison]::OrdinalIgnoreCase)) { throw '临时文件与目标文件必须位于同一目录。' }
+    if (-not [IO.Directory]::Exists($directory)) { throw '目标文件目录不存在。' }
+    if (-not [IO.File]::Exists($destinationPath)) { [IO.File]::Move($sourcePath,$destinationPath); return }
+    $keepBackup=-not [string]::IsNullOrWhiteSpace([string]$backup)
+    if ($keepBackup) {
+        $backupPath=[IO.Path]::GetFullPath([string]$backup)
+        if (-not [string]::Equals([IO.Path]::GetDirectoryName($backupPath),$directory,[StringComparison]::OrdinalIgnoreCase)) { throw '备份文件必须与目标文件位于同一目录。' }
+        if ([string]::Equals($backupPath,$sourcePath,[StringComparison]::OrdinalIgnoreCase) -or [string]::Equals($backupPath,$destinationPath,[StringComparison]::OrdinalIgnoreCase)) { throw '备份路径不能与源文件或目标文件相同。' }
+        if ([IO.Directory]::Exists($backupPath)) { throw '备份路径指向一个目录。' }
+    } else {
+        $backupPath=Join-Path $directory ('.myrdp-rollback-'+[guid]::NewGuid().ToString('N')+'.tmp')
+    }
+    $priorBackup=$null
+    if ([IO.File]::Exists($backupPath)) {
+        $priorBackup=Join-Path $directory ('.myrdp-prior-'+[guid]::NewGuid().ToString('N')+'.tmp')
+        [IO.File]::Move($backupPath,$priorBackup)
+    }
+    try {
+        [IO.File]::Move($destinationPath,$backupPath)
+    } catch {
+        if ($priorBackup -and [IO.File]::Exists($priorBackup) -and -not [IO.File]::Exists($backupPath)) { [IO.File]::Move($priorBackup,$backupPath) }
+        throw
+    }
+    try {
+        [IO.File]::Move($sourcePath,$destinationPath)
+    } catch {
+        $installError=$_.Exception.Message
+        try {
+            if (-not [IO.File]::Exists($destinationPath) -and [IO.File]::Exists($backupPath)) { [IO.File]::Move($backupPath,$destinationPath) }
+        } catch {
+            throw "替换文件失败，恢复原文件也失败。旧文件保留在：$backupPath。替换错误：$installError；恢复错误：$($_.Exception.Message)"
+        }
+        if ($priorBackup -and [IO.File]::Exists($priorBackup) -and -not [IO.File]::Exists($backupPath)) {
+            try { [IO.File]::Move($priorBackup,$backupPath) } catch { throw "原文件已恢复，但旧备份未能还原，备份暂存位置：$priorBackup。原因：$($_.Exception.Message)" }
+        }
+        throw
+    }
+    if ($keepBackup) {
+        if ($priorBackup -and [IO.File]::Exists($priorBackup)) { try { [IO.File]::Delete($priorBackup) } catch {} }
+    } else {
+        try { [IO.File]::Delete($backupPath) } catch {}
+    }
+}
 function Install-Update {
     if (-not $script:Release) { throw '请先检查更新。' }
     $pending = $script:Release
@@ -465,7 +516,7 @@ function Install-Update {
         if ((Get-PanelVersion $temp) -ne $pending.Version) { throw '版本校验失败，未安装。' }
         $bytes = [IO.File]::ReadAllBytes($temp)
         if ($bytes.Length -lt 3 -or $bytes[0] -ne 239 -or $bytes[1] -ne 187 -or $bytes[2] -ne 191) { throw '缺少 UTF-8 BOM，拒绝安装。' }
-        [IO.File]::Replace($temp,$script:AppPath,$previous)
+        Replace-LocalFile $temp $script:AppPath $previous
         [void][Windows.MessageBox]::Show($window,'升级成功，请重新打开面板。无需重启 Windows。','MyRDP')
         $window.Close()
     } finally { if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Force -ErrorAction SilentlyContinue } }
@@ -1132,8 +1183,7 @@ function Write-Profiles {
     try {
         $json=ConvertTo-Json -InputObject @($script:Profiles) -Depth 4
         [IO.File]::WriteAllText($temp,$json,(New-Object Text.UTF8Encoding($true)))
-        if (Test-Path -LiteralPath $script:ProfileStore) { [IO.File]::Replace($temp,$script:ProfileStore,$null) }
-        else { [IO.File]::Move($temp,$script:ProfileStore) }
+        Replace-LocalFile $temp $script:ProfileStore $null
     } finally { if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Force } }
 }
 function Get-SavedProfile([string]$address) { $script:Profiles | Where-Object ProfileAddress -eq $address | Select-Object -First 1 }
@@ -1653,7 +1703,7 @@ function Write-LocalJson($path,$value) {
     $temp=Join-Path $script:AppDataDir ([guid]::NewGuid().ToString('N')+'.tmp')
     try {
         [IO.File]::WriteAllText($temp,(ConvertTo-Json -InputObject $value -Depth 8),(New-Object Text.UTF8Encoding($true)))
-        if (Test-Path -LiteralPath $path) { [IO.File]::Replace($temp,$path,$null) } else {[IO.File]::Move($temp,$path)}
+        Replace-LocalFile $temp $path $null
     } finally { if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Force } }
 }
 function Read-LocalJson($path) {
