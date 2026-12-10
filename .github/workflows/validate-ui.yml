@@ -48,7 +48,8 @@ jobs:
           if (-not ($settingsStart -lt $settingsUpdate -and $settingsUpdate -lt $settingsProgram -and $settingsProgram -lt $settingsAbout)) { throw 'Settings modules must follow the intended visual hierarchy.' }
           $settingsMarkup=$source.Substring($settingsStart,$source.IndexOf('</ScrollViewer></TabItem>',$settingsStart)-$settingsStart)
           if ($settingsMarkup -notmatch '(?s)x:Name="SettingsUpdateModule".*Grid.Column="0".*x:Name="SettingsProgramModule".*Grid.Column="1"') { throw 'Update and program modules must share one aligned two-column row.' }
-          if ($settingsMarkup -notmatch '(?s)Text="诊断边界".*Text="权限提示"') { throw 'About and diagnostic notes must use the compact three-part information strip.' }
+          $aboutMarkup=$source.Substring($settingsAbout,$source.IndexOf('</StackPanel></ScrollViewer></TabItem>',$settingsAbout)-$settingsAbout)
+          if (-not ($aboutMarkup.Contains('Grid.Column="1"') -and $aboutMarkup.Contains('Grid.Column="2"'))) { throw 'About and diagnostic notes must use the compact three-column information strip.' }
           foreach ($name in @('AppTheme','AppZoom','RememberWindow','AutoCheck','PauseUpdate','SaveAppPrefs','CheckUpdate','InstallUpdate','OpenDataDir','OpenAppLog','UpdateReport')) { if ($null -eq $window.FindName($name)) { throw "Missing settings control: $name" } }
           $graphicsMarkup=$source.Substring($source.IndexOf('x:Name="GraphicsModule"'),$source.IndexOf('x:Name="HostSectionConnection"')-$source.IndexOf('x:Name="GraphicsModule"'))
           foreach ($name in @('Gpu','Encode','Chroma','Wddm','Frame','Compression','ImageQuality','VisualExperience','ColorLimit','MonitorLimit','ResolutionLimit','Preset60','Preset120','PresetQuality','PresetLow','PresetTail','ReloadHost','ApplyHost','DefaultGraphics','ReadGraphics','ApplyGraphics')) { if ($graphicsMarkup -notmatch ('x:Name="' + $name + '"')) { throw "Graphics feature missing from its module: $name" } }
