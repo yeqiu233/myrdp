@@ -112,6 +112,6 @@ jobs:
           Apply-Theme 'light'
           $display=Read-CurrentSessionDisplay
           if(-not $display){throw 'WTS display query returned no status.'}
-          $ui.DiagRedact.IsChecked=$true;$sample=Protect-DiagnosticText 'user: admin; address 192.168.1.20';if($sample -match 'admin' -or $sample -match '192\.168\.1\.20'){throw 'Diagnostic redaction failed.'};$ui.DiagRedact.IsChecked=$false;$schemeLine=Get-ConnectionProfileLines;if($schemeLine -notcontains 'username:s:test-user'){throw 'Profile username export failed.'};Write-Host 'Scheme whitelist, dirty state, theme, WTS, username and diagnostic redaction passed.'
+          $ui.DiagRedact.IsChecked=$true;$sample=Protect-DiagnosticText 'user: admin; address 192.168.1.20';if($sample -match 'admin' -or $sample.Contains('192.168.1.20')){throw 'Diagnostic redaction failed.'};$ui.DiagRedact.IsChecked=$false;$schemeLine=Get-ConnectionProfileLines;if($schemeLine -notcontains 'username:s:test-user'){throw 'Profile username export failed.'};Write-Host 'Scheme whitelist, dirty state, theme, WTS, username and diagnostic redaction passed.'
           $window.Close()
           Write-Host 'PowerShell syntax and WPF XAML validation passed.'
