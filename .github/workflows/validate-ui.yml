@@ -30,7 +30,7 @@ jobs:
           Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
           $reader = New-Object System.Xml.XmlNodeReader($document)
           $window = [Windows.Markup.XamlReader]::Load($reader)
-          foreach ($name in @('Machine','MainTabs','OverviewSummary','OverviewDetails','OverviewToggle','HostDetails','HostToggle','NetworkType','BandwidthMode','OvFrame','HostGpu','RdpGrid','HealthGrid','SchemeList','AppTheme','GlobalSearch','IperfStart','LiveCsv','ProfileNew','ProfileSave','ClientSectionDisplay','RedirectClipboard','LivePlot','NetPlot','LiveStart','LiveOverlay','NetStart','RdpRefresh','RdpConnectSelected','RdpConnectAddress','RdpDeleteSelected','RdpDeleteAll','ApplyHost','HostReport','HostNavGraphics','HostSectionGraphics','Compression','ResolutionLimit','KeepAlive','RemoteAccess','ListenPort','IdleLimit','Clipboard','Nla','PowerPlan','HostSectionCheck','ClientUdp','ExportRdp','DisplayMode','Resolution','ClientReport','SessionReport','UpdateReport')) {
+          foreach ($name in @('Machine','MainTabs','OverviewSummary','OverviewDetails','OverviewToggle','HostDetails','HostToggle','NetworkType','BandwidthMode','OvFrame','HostGpu','RdpGrid','HealthGrid','SchemeList','SchemeCompare','ProfileUserName','RdpCredentialHint','SaveDiagBundle','DiagRedact','AppTheme','GlobalSearch','IperfStart','LiveCsv','ProfileNew','ProfileSave','ClientSectionDisplay','RedirectClipboard','LivePlot','NetPlot','LiveStart','LiveOverlay','NetStart','RdpRefresh','RdpConnectSelected','RdpConnectAddress','RdpDeleteSelected','RdpDeleteAll','ApplyHost','HostReport','HostNavGraphics','HostSectionGraphics','Compression','ResolutionLimit','KeepAlive','RemoteAccess','ListenPort','IdleLimit','Clipboard','Nla','PowerPlan','HostSectionCheck','ClientUdp','ExportRdp','DisplayMode','Resolution','ClientReport','SessionReport','UpdateReport')) {
             if ($null -eq $window.FindName($name)) { throw "Missing WPF control: $name" }
           }
           if ($window.ResizeMode -ne [System.Windows.ResizeMode]::CanResize) { throw 'Window is not resizable.' }
@@ -46,7 +46,7 @@ jobs:
           if ($source -match 'Remove-LocalUser|Remove-CimInstance|Disable-LocalUser') { throw 'Unexpected local account management operation.' }
           # Non-destructive smoke tests: execute only whitelisted UI/formatting functions.
           $ast = [System.Management.Automation.Language.Parser]::ParseFile($path,[ref]$tokens,[ref]$errors)
-          $wanted = @('Add-Options','Select-Value','Test-RdpAddress','Initialize-Profile','Initialize-ProfileExtras','Get-ProfileDefaults','Set-ProfileEditor','Get-ConnectionProfileLines','Draw-Trend','Start-SamplerJob','Read-SamplerJob','Show-Metric','Update-NetSample','Update-LiveSample','Get-SchemeValues','Preview-Scheme','Get-EditablePolicyValues','Get-DirtyCount','Apply-Theme','Read-CurrentSessionDisplay')
+          $wanted = @('Add-Options','Select-Value','Test-RdpAddress','Initialize-Profile','Initialize-ProfileExtras','Get-ProfileDefaults','Set-ProfileEditor','Get-ConnectionProfileLines','Draw-Trend','Start-SamplerJob','Read-SamplerJob','Show-Metric','Update-NetSample','Update-LiveSample','Get-SchemeValues','Preview-Scheme','Get-EditablePolicyValues','Get-DirtyCount','Apply-Theme','Read-CurrentSessionDisplay','Protect-DiagnosticText','Get-DiagnosticReportText','Test-RdpAddress','Get-ConnectionProfileLines')
           foreach ($fn in $ast.FindAll({param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst]},$true)) {
             if ($wanted -contains $fn.Name) { . ([scriptblock]::Create($fn.Extent.Text)) }
           }
@@ -66,7 +66,7 @@ jobs:
           Initialize-Profile
           Initialize-ProfileExtras
           $script:ProfileDefaults=Get-ProfileDefaults
-          $ui.ProfileAddress.Text='192.0.2.10:3389'
+          $ui.ProfileAddress.Text='192.0.2.10:3389';$ui.ProfileUserName.Text='test-user'
           $ui.ProfileAlias.Text='Test profile'
           Select-Value $ui.Resolution '2560x1440'
           $ui.RedirectDrive.IsChecked=$false
@@ -74,7 +74,7 @@ jobs:
           Set-ProfileEditor $script:ProfileDefaults
           Set-ProfileEditor $saved
           $lines=@(Get-ConnectionProfileLines)
-          foreach ($expected in @('full address:s:192.0.2.10:3389','desktopwidth:i:2560','desktopheight:i:1440','authentication level:i:2','drivestoredirect:s:','redirectclipboard:i:1')) { if ($lines -notcontains $expected) { throw "Missing profile output $expected" } }
+          foreach ($expected in @('full address:s:192.0.2.10:3389','desktopwidth:i:2560','desktopheight:i:1440','authentication level:i:2','drivestoredirect:s:','redirectclipboard:i:1','username:s:test-user')) { if ($lines -notcontains $expected) { throw "Missing profile output $expected" } }
           if ($lines -match '(?i)^password') { throw 'Profile unexpectedly includes a password.' }
           if (Test-RdpAddress "test /admin") { throw 'Invalid target accepted.' }
           $script:NetTarget='test'; $script:NetSamples=@()
@@ -112,6 +112,6 @@ jobs:
           Apply-Theme 'light'
           $display=Read-CurrentSessionDisplay
           if(-not $display){throw 'WTS display query returned no status.'}
-          Write-Host 'Scheme whitelist, dirty state, theme and WTS query passed.'
+          $ui.DiagRedact.IsChecked=$true;$sample=Protect-DiagnosticText 'user: admin; address 192.168.1.20';if($sample -notmatch '\[已脱敏\]' -or $sample -notmatch '\[内网IP\]'){throw 'Diagnostic redaction failed.'};$ui.DiagRedact.IsChecked=$false;$schemeLine=Get-ConnectionProfileLines;if($schemeLine -notcontains 'username:s:test-user'){throw 'Profile username export failed.'};Write-Host 'Scheme whitelist, dirty state, theme, WTS, username and diagnostic redaction passed.'
           $window.Close()
           Write-Host 'PowerShell syntax and WPF XAML validation passed.'
