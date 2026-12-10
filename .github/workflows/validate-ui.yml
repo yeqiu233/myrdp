@@ -38,9 +38,18 @@ jobs:
           if ($source -match '\$ui\.(Rollback|OpenRepo|VersionInfo)') { throw 'Removed update controls are still referenced by code.' }
           $updateModule=$window.FindName('SettingsUpdateModule')
           $updateReport=$window.FindName('UpdateReport')
-          if ($updateReport.Height -ne 112 -or $updateReport.MaxHeight -gt 130) { throw 'Update status panel must remain compact.' }
+          if ($updateReport.Height -ne 82 -or $updateReport.MaxHeight -gt 90) { throw 'Update status panel must remain compact.' }
           $updateMarkup=$source.Substring($source.IndexOf('x:Name="SettingsUpdateModule"'),$source.IndexOf('x:Name="SettingsAboutModule"')-$source.IndexOf('x:Name="SettingsUpdateModule"'))
           if ($updateMarkup -notmatch 'x:Name="CheckUpdate"' -or $updateMarkup -notmatch 'x:Name="InstallUpdate"' -or $updateMarkup -match 'Rollback|OpenRepo|VersionInfo|GitHub') { throw 'Update module must expose only check and install actions without repository branding.' }
+          $settingsStart=$source.IndexOf('x:Name="SettingsAppearanceModule"')
+          $settingsUpdate=$source.IndexOf('x:Name="SettingsUpdateModule"')
+          $settingsProgram=$source.IndexOf('x:Name="SettingsProgramModule"')
+          $settingsAbout=$source.IndexOf('x:Name="SettingsAboutModule"')
+          if (-not ($settingsStart -lt $settingsUpdate -and $settingsUpdate -lt $settingsProgram -and $settingsProgram -lt $settingsAbout)) { throw 'Settings modules must follow the intended visual hierarchy.' }
+          $settingsMarkup=$source.Substring($settingsStart,$source.IndexOf('</ScrollViewer></TabItem>',$settingsStart)-$settingsStart)
+          if ($settingsMarkup -notmatch '(?s)x:Name="SettingsUpdateModule".*Grid.Column="0".*x:Name="SettingsProgramModule".*Grid.Column="1"') { throw 'Update and program modules must share one aligned two-column row.' }
+          if ($settingsMarkup -notmatch 'Text="诊断边界".*Text="权限提示"') { throw 'About and diagnostic notes must use the compact three-part information strip.' }
+          foreach ($name in @('AppTheme','AppZoom','RememberWindow','AutoCheck','PauseUpdate','SaveAppPrefs','CheckUpdate','InstallUpdate','OpenDataDir','OpenAppLog','UpdateReport')) { if ($null -eq $window.FindName($name)) { throw "Missing settings control: $name" } }
           $graphicsMarkup=$source.Substring($source.IndexOf('x:Name="GraphicsModule"'),$source.IndexOf('x:Name="HostSectionConnection"')-$source.IndexOf('x:Name="GraphicsModule"'))
           foreach ($name in @('Gpu','Encode','Chroma','Wddm','Frame','Compression','ImageQuality','VisualExperience','ColorLimit','MonitorLimit','ResolutionLimit','Preset60','Preset120','PresetQuality','PresetLow','PresetTail','ReloadHost','ApplyHost','DefaultGraphics','ReadGraphics','ApplyGraphics')) { if ($graphicsMarkup -notmatch ('x:Name="' + $name + '"')) { throw "Graphics feature missing from its module: $name" } }
           if ($graphicsMarkup -match 'StaticResource SettingRow') { throw 'Related graphics settings must be grouped inside one module, not separate cards.' }
