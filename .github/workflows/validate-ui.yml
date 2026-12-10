@@ -49,8 +49,15 @@ jobs:
           if ($tabs.Items.Count -ne 7) { throw 'Expected seven stable page slots.' }
           if ($tabs.Items[4].Visibility -ne [System.Windows.Visibility]::Collapsed -or $tabs.Items[5].Visibility -ne [System.Windows.Visibility]::Collapsed) { throw 'Session diagnostics and configuration plans must remain hidden.' }
           if ($source -match "@\('配置方案','SchemeBuiltins'|@\('性能监控','LiveStart'") { throw 'Deferred features must not appear in global search.' }
-          foreach ($name in @('NetAvg','NetJitter','NetLoss','NetMin','NetMax','NetCount','NetPlot','NetSummary','NetAdvice','NetStart','NetStop','NetDns','NetTrace','NetAdapters','NetMtu','NetExport','NetCsv','NetworkQualityPanel','Peer','TsPing','TsStatus','TsNetcheck','ClientReport','ClientEvents','Target','TargetPort','TestTcp','PingHost','RdpGrid','RdpRecordsStatus','RdpSelection','RdpCredentialHint','RdpConnectSelected','RdpUseAddress','RdpDeleteSelected','RdpDeleteAll')) { if ($null -eq $window.FindName($name)) { throw "Missing redesigned page control: $name" } }
+          foreach ($name in @('NetAvg','NetJitter','NetLoss','NetMin','NetMax','NetCount','NetPlot','NetSummary','NetAdvice','NetStart','NetStop','NetDns','NetTrace','NetAdapters','NetMtu','NetExport','NetCsv','NetworkQualityPanel','Peer','TsPing','TsStatus','TsNetcheck','ClientReport','ClientEvents','Target','TargetPort','TestTcp','PingHost','RdpGrid','RdpRecordsStatus','RdpSelection','RdpCredentialHint','ClientRecordsLayout','ClientRecordsLeft','ClientRecordsRight','ClientUdpLayout','ClientRecordsHelp','RdpConnectSelected','RdpUseAddress','RdpDeleteSelected','RdpDeleteAll')) { if ($null -eq $window.FindName($name)) { throw "Missing redesigned page control: $name" } }
           if ($source -match 'OverviewHost|OverviewClient|OverviewNetwork|OverviewSession') { throw 'Overview quick-action controls should be removed.' }
+          $records=$window.FindName('ClientRecordsLayout')
+          $rdpGrid=$window.FindName('RdpGrid')
+          $udpLayout=$window.FindName('ClientUdpLayout')
+          if ($records.ColumnDefinitions.Count -ne 2 -or $records.ColumnDefinitions[0].Width.Value -ne 1.1 -or $records.ColumnDefinitions[1].Width.Value -ne 1) { throw 'Connection records columns must reserve more width for device details.' }
+          if (-not [double]::IsNaN($rdpGrid.Height) -or $rdpGrid.MinHeight -lt 300 -or $rdpGrid.VerticalAlignment -ne [Windows.VerticalAlignment]::Stretch) { throw 'Connection list must use the flexible star row instead of a fixed height.' }
+          if ($udpLayout.ColumnDefinitions[1].Width.GridUnitType -ne [Windows.GridUnitType]::Auto -or $window.FindName('ClientUdp').MinWidth -lt 140) { throw 'UDP selector must have an auto-sized column and readable minimum width.' }
+          foreach ($name in @('RdpSelection','RdpCredentialHint','ClientRecordsHelp')) { if ($window.FindName($name).TextWrapping -ne [Windows.TextWrapping]::Wrap) { throw "Long right-side text must wrap: $name" } }
           foreach ($name in @('HostScroll','ClientScroll','NetworkScroll')) {
             $scroll=$window.FindName($name)
             if ($null -eq $scroll -or $scroll.Padding.Right -lt 12) { throw "Right-side scroll spacing missing: $name" }
@@ -67,6 +74,20 @@ jobs:
           $health.ItemsSource = @([pscustomobject]@{Title='Test';State='Normal';Advice='A long diagnostic result must wrap rather than be clipped.';Target='Gpu'})
           $health.SelectedIndex=0
           if ($health.SelectedItem.Target -ne 'Gpu') { throw 'Health item selection failed.' }
+          $tabs.SelectedIndex=2
+          $window.Measure((New-Object Windows.Size(1198,1000)))
+          $window.Arrange((New-Object Windows.Rect(0,0,1198,1000)))
+          $window.UpdateLayout()
+          $records=$window.FindName('ClientRecordsLayout')
+          $rdpGrid=$window.FindName('RdpGrid')
+          $left=$window.FindName('ClientRecordsLeft')
+          $right=$window.FindName('ClientRecordsRight')
+          if ($records.ColumnDefinitions[1].ActualWidth -lt ($records.ActualWidth * 0.47)) { throw 'Right-side connection details column is too narrow.' }
+          if ($rdpGrid.ActualHeight -lt 350) { throw "Connection list did not expand to fill the available panel height: $($rdpGrid.ActualHeight)" }
+          if ([Math]::Abs($left.ActualHeight-$right.ActualHeight) -gt 3) { throw 'Left connection card must stretch to match the right information column.' }
+          $udp=$window.FindName('ClientUdp')
+          $udpRect=$udp.TransformToAncestor($right).TransformBounds((New-Object Windows.Rect(0,0,$udp.ActualWidth,$udp.ActualHeight)))
+          if ($udpRect.Right -gt ($right.ActualWidth+1)) { throw 'UDP selector extends beyond the right information card.' }
           foreach ($size in @(@(1050,640),@(1600,900))) {
             $tabs.SelectedIndex=0
             $window.Measure((New-Object Windows.Size($size[0],$size[1])))
