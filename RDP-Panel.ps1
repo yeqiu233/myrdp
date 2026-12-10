@@ -134,6 +134,10 @@ foreach ($node in $xaml.SelectNodes('//*[@*[local-name()="Name"]]')) {
     $name = $node.GetAttribute('Name','http://schemas.microsoft.com/winfx/2006/xaml')
     if ($name) { $ui[$name] = $window.FindName($name) }
 }
+$ui.MainTabs.ApplyTemplate()
+$script:SidebarSettingsButton=$ui.MainTabs.Template.FindName('SidebarSettingsButton',$ui.MainTabs)
+$script:BrandIcon=$ui.MainTabs.Template.FindName('AppBrandIcon',$ui.MainTabs)
+if($script:SidebarSettingsButton){$script:SidebarSettingsButton.Add_Click({$ui.MainTabs.SelectedIndex=6})}
 function Get-RegValue($path,$name) {
     try { (Get-ItemProperty -LiteralPath $path -Name $name -ErrorAction Stop).$name } catch { $null }
 }
@@ -919,8 +923,9 @@ function Show-HostSection($section) {
     foreach ($g in $script:HostGroups) {
         $ui[('HostSection'+$g)].Visibility=if ($g -eq $section) {'Visible'} else {'Collapsed'}
         $button=$ui[('HostNav'+$g)]
-        $button.SetResourceReference([Windows.Controls.Control]::BackgroundProperty,$(if($g -eq $section){'ThemeAccent'}else{'ThemeSurface'}))
-        $button.SetResourceReference([Windows.Controls.Control]::ForegroundProperty,$(if($g -eq $section){'ThemeLightText'}else{'ThemeText'}))
+        $button.SetResourceReference([Windows.Controls.Control]::BackgroundProperty,'ThemePage')
+        $button.SetResourceReference([Windows.Controls.Control]::ForegroundProperty,$(if($g -eq $section){'ThemeAccent'}else{'ThemeSecondary'}))
+        $button.SetResourceReference([Windows.Controls.Control]::BorderBrushProperty,$(if($g -eq $section){'ThemeAccent'}else{'ThemePage'}))
     }
     if ($section -eq 'Power' -and -not $script:PowerReadGuid) { try { Read-PowerSettings } catch { $ui.PowerStatus.Text='读取失败：'+$_.Exception.Message } }
 }
@@ -1104,8 +1109,10 @@ function Get-SavedProfile([string]$address) { $script:Profiles | Where-Object Pr
 function Show-ClientSection($section) {
     foreach ($n in $script:ClientSections) {
         $ui[('ClientSection'+$n)].Visibility=if ($section -eq $n) {'Visible'} else {'Collapsed'}
-        $ui[('ClientNav'+$n)].SetResourceReference([Windows.Controls.Control]::BackgroundProperty,$(if($section -eq $n){'ThemeAccent'}else{'ThemeSurface'}))
-        $ui[('ClientNav'+$n)].SetResourceReference([Windows.Controls.Control]::ForegroundProperty,$(if($section -eq $n){'ThemeLightText'}else{'ThemeText'}))
+        $button=$ui[('ClientNav'+$n)]
+        $button.SetResourceReference([Windows.Controls.Control]::BackgroundProperty,'ThemePage')
+        $button.SetResourceReference([Windows.Controls.Control]::ForegroundProperty,$(if($section -eq $n){'ThemeAccent'}else{'ThemeSecondary'}))
+        $button.SetResourceReference([Windows.Controls.Control]::BorderBrushProperty,$(if($section -eq $n){'ThemeAccent'}else{'ThemePage'}))
     }
     $ui.ClientProfileFooter.Visibility=if ($section -eq 'Records') {'Collapsed'} else {'Visible'}
     $ui.ClientScroll.ScrollToTop()
@@ -1632,14 +1639,17 @@ function Apply-Theme($mode) {
     }
     foreach ($g in $script:HostGroups) {
         $b=$ui['HostNav'+$g]; $active=$ui['HostSection'+$g].Visibility -eq 'Visible'
-        $b.SetResourceReference([Windows.Controls.Control]::BackgroundProperty,$(if($active){'ThemeAccent'}else{'ThemeSurface'}))
-        $b.SetResourceReference([Windows.Controls.Control]::ForegroundProperty,$(if($active){'ThemeLightText'}else{'ThemeText'}))
+        $b.SetResourceReference([Windows.Controls.Control]::BackgroundProperty,'ThemePage')
+        $b.SetResourceReference([Windows.Controls.Control]::ForegroundProperty,$(if($active){'ThemeAccent'}else{'ThemeSecondary'}))
+        $b.SetResourceReference([Windows.Controls.Control]::BorderBrushProperty,$(if($active){'ThemeAccent'}else{'ThemePage'}))
     }
     foreach ($g in @('Records','Display','Performance','Resources','Security')) {
         $b=$ui['ClientNav'+$g];$active=$ui['ClientSection'+$g].Visibility -eq 'Visible'
-        $b.SetResourceReference([Windows.Controls.Control]::BackgroundProperty,$(if($active){'ThemeAccent'}else{'ThemeSurface'}))
-        $b.SetResourceReference([Windows.Controls.Control]::ForegroundProperty,$(if($active){'ThemeLightText'}else{'ThemeText'}))
+        $b.SetResourceReference([Windows.Controls.Control]::BackgroundProperty,'ThemePage')
+        $b.SetResourceReference([Windows.Controls.Control]::ForegroundProperty,$(if($active){'ThemeAccent'}else{'ThemeSecondary'}))
+        $b.SetResourceReference([Windows.Controls.Control]::BorderBrushProperty,$(if($active){'ThemeAccent'}else{'ThemePage'}))
     }
+    if($script:SidebarSettingsButton){$active=$ui.MainTabs.SelectedIndex -eq 6;$script:SidebarSettingsButton.SetResourceReference([Windows.Controls.Control]::BackgroundProperty,$(if($active){'ThemeSelection'}else{'ThemeSurface'}));$script:SidebarSettingsButton.SetResourceReference([Windows.Controls.Control]::ForegroundProperty,$(if($active){'ThemeSelectionText'}else{'ThemeNavText'}))}
 }
 function Save-Preferences {
     $script:Preferences.Theme=[string]$ui.AppTheme.SelectedItem.Tag
@@ -1887,17 +1897,11 @@ $ui.SchemeExport.Add_Click({Invoke-Ui '导出方案' {Export-Scheme}})
 $ui.SchemeStage.Add_Click({Invoke-Ui '载入方案' {Stage-Scheme}})
 $ui.SchemeCompare.Add_Click({Invoke-Ui '比较方案' {$item=$ui.SchemeList.SelectedItem;if(-not $item){throw '请选择方案。'};$saved=Get-SchemeValues $item.Values;$current=Get-EditablePolicyValues;$diff=@('方案与当前编辑值差异：');foreach($key in $saved.Keys){if([string]$saved[$key] -cne [string]$current[$key]){$diff+=($key+': 当前 '+$current[$key]+' → 方案 '+$saved[$key])}};if($diff.Count -eq 1){$diff+='没有差异。'};$ui.SchemeReport.Text=$diff -join $nl}})
 function Update-PageHeader {
-    $pages=@(
-        @{Title='智能优化中心';Subtitle='查看本机远程桌面状态与优化建议'},
-        @{Title='被控端';Subtitle='管理 RDP 服务、图形策略、会话、安全与电源设置'},
-        @{Title='控制端';Subtitle='管理远程电脑、连接配置和本机 RDP 客户端'},
-        @{Title='网络诊断';Subtitle='检查 TCP 可达性、网络质量、路由与 Tailscale 链路'},
-        @{Title='会话诊断';Subtitle='监控当前 RDP 会话的帧率、延迟与系统资源'},
-        @{Title='配置方案';Subtitle='管理预设和自定义方案，比较参数后再应用'},
-        @{Title='软件设置';Subtitle='管理外观、自动更新、本地数据与诊断日志'}
-    )
+    $titles=@('智能优化中心','被控端设置','控制端设置','网络诊断','会话诊断','配置方案','设置')
     $index=[int]$ui.MainTabs.SelectedIndex
-    if($index -ge 0 -and $index -lt $pages.Count){$ui.PageTitle.Text=$pages[$index].Title;$ui.PageSubtitle.Text=$pages[$index].Subtitle}
+    if($index -ge 0 -and $index -lt $titles.Count){$ui.PageTitle.Text=$titles[$index]}
+    if($script:SidebarSettingsButton){$active=$index -eq 6;$script:SidebarSettingsButton.SetResourceReference([Windows.Controls.Control]::BackgroundProperty,$(if($active){'ThemeSelection'}else{'ThemeSurface'}));$script:SidebarSettingsButton.SetResourceReference([Windows.Controls.Control]::ForegroundProperty,$(if($active){'ThemeSelectionText'}else{'ThemeNavText'}))}
+    if($ui.SearchPanel){$ui.SearchPanel.Visibility='Collapsed'}
 }
 $ui.MainTabs.Add_SelectionChanged({
     param($sender,$e)
@@ -1905,7 +1909,20 @@ $ui.MainTabs.Add_SelectionChanged({
     Update-PageHeader
 })
 Update-PageHeader
-$ui.GlobalFind.Add_Click({Invoke-Ui '定位设置' {Find-Setting}})
+$ui.SearchToggle.Add_Click({
+    if($ui.SearchPanel.Visibility -eq 'Visible'){$ui.SearchPanel.Visibility='Collapsed'}
+    else{$ui.SearchPanel.Visibility='Visible';$window.Dispatcher.BeginInvoke([Action]{$ui.GlobalSearch.Focus()})|Out-Null}
+})
+$ui.GlobalFind.Add_Click({Invoke-Ui '定位设置' {Find-Setting;$ui.SearchPanel.Visibility='Collapsed'}})
+$ui.GlobalSearch.Add_PreviewKeyDown({
+    if($_.Key -eq [Windows.Input.Key]::Return){$_.Handled=$true;Invoke-Ui '定位设置' {Find-Setting;$ui.SearchPanel.Visibility='Collapsed'}}
+    elseif($_.Key -eq [Windows.Input.Key]::Escape){$ui.SearchPanel.Visibility='Collapsed';$_.Handled=$true}
+})
+$window.Add_PreviewKeyDown({
+    if($_.Key -eq [Windows.Input.Key]::K -and ([Windows.Input.Keyboard]::Modifiers -band [Windows.Input.ModifierKeys]::Control)){
+        $ui.SearchPanel.Visibility='Visible';$window.Dispatcher.BeginInvoke([Action]{$ui.GlobalSearch.Focus()})|Out-Null;$_.Handled=$true
+    }elseif($_.Key -eq [Windows.Input.Key]::Escape -and $ui.SearchPanel.Visibility -eq 'Visible'){$ui.SearchPanel.Visibility='Collapsed';$_.Handled=$true}
+})
 $ui.SaveAppPrefs.Add_Click({Invoke-Ui '保存软件设置' {Save-Preferences;Apply-Theme $script:Preferences.Theme;$window.FontSize=13*$script:Preferences.Zoom/100}})
 $ui.OpenDataDir.Add_Click({if(Test-Path -LiteralPath $script:AppDataDir){Start-Process explorer.exe -ArgumentList ('"'+$script:AppDataDir+'"')}})
 $ui.OpenAppLog.Add_Click({$logs=@((Join-Path $env:LOCALAPPDATA 'MyRDP\myrdp.log'),(Join-Path $env:LOCALAPPDATA 'MyRDP\launcher.log'))|Where-Object {Test-Path -LiteralPath $_};if($logs.Count){Start-Process notepad.exe -ArgumentList $logs}else{[void][Windows.MessageBox]::Show('尚无运行日志。')}})
