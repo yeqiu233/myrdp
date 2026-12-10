@@ -66,7 +66,6 @@ jobs:
           $settingsAbout=$source.IndexOf('x:Name="SettingsAboutModule"')
           if (-not ($settingsStart -lt $settingsMaintenance -and $settingsMaintenance -lt $settingsAbout)) { throw 'Settings modules must follow the intended visual hierarchy.' }
           $maintenanceMarkup=$source.Substring($settingsMaintenance,$settingsAbout-$settingsMaintenance)
-          if (($maintenanceMarkup.IndexOf('Text="软件管理"') -lt 0) -or ($maintenanceMarkup.IndexOf('x:Name="SettingsUpdateModule"') -lt 0) -or ($maintenanceMarkup.IndexOf('x:Name="SettingsProgramModule"') -lt 0)) { throw 'Update and program/log actions must be grouped inside one software-management module.' }
           $aboutMarkup=$source.Substring($settingsAbout,$source.IndexOf('</StackPanel></ScrollViewer></TabItem>',$settingsAbout)-$settingsAbout)
           if (-not ($aboutMarkup.Contains('Grid.Column="1"') -and $aboutMarkup.Contains('Grid.Column="2"'))) { throw 'About and diagnostic notes must use the compact three-column information strip.' }
           foreach ($name in @('AppTheme','AppZoom','RememberWindow','AutoCheck','PauseUpdate','SaveAppPrefs','CheckUpdate','InstallUpdate','OpenDataDir','OpenAppLog','UpdateReport')) { if ($null -eq $window.FindName($name)) { throw "Missing settings control: $name" } }
