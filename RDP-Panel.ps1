@@ -1934,38 +1934,112 @@ $ui.CheckUpdate.Add_Click({ Invoke-Ui '检查更新' { Begin-UpdateCheck } })
 $ui.InstallUpdate.Add_Click({ Invoke-Ui '下载升级' { Install-Update } })
 $ui.Rollback.Add_Click({ Invoke-Ui '回退程序' { Restore-Previous } })
 $ui.OpenRepo.Add_Click({ Start-Process "https://github.com/$repo" })
-$os = Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue
-$ui.Machine.Text = "$env:COMPUTERNAME · $($os.Caption) · 管理员"
+$ui.Machine.Text = "$env:COMPUTERNAME"
 $ui.VersionInfo.Text = "当前版本 v$script:AppVersion | $repo"
-$ui.OverviewSummary.Text = '正在读取本机 RDP 配置…'
+$ui.OverviewSummary.Text = '正在准备本机配置…'
 $ui.UpdateReport.Text = '点击检查更新，直接读取 GitHub main 分支。无需等待打包；不会自动安装。'
-Read-HostSettings; Read-ClientSettings; Initialize-Profile; Initialize-ProfileExtras
-$script:ProfileDefaults=Get-ProfileDefaults
-$script:ProfileEditBaseline=ConvertTo-Json -InputObject $script:ProfileDefaults -Compress
-Show-ClientSection 'Records'
-try { Initialize-Advanced; Show-HostSection 'Graphics' } catch { $ui.Status.Text='高级设置读取失败：'+$_.Exception.Message }
-try { Refresh-RdpRecords } catch { }
-try { Update-Overview } catch { $ui.OverviewChecked.Text = '读取失败，请刷新。'; $ui.OverviewSummary.Text = $_.Exception.Message }
-try { Check-Host } catch { $ui.HostNotice.Text = '检查失败，请重新检查。'; $ui.HostReport.Text = $_.Exception.Message }
-if (-not $ui.HostReport.Text) { $ui.HostReport.Text = '点击检查本机。' }
-$ui.ClientReport.Text = '请选择测试 TCP、Tailscale 或读取客户端日志。请输入实际目标地址。'
-$ui.SessionReport.Text = '请选择会话检测项目；导出会保存当前三个页面的诊断结果。'
-try {
-    Init-Preferences
-    $script:DirtyBaseline=Get-EditablePolicyValues
-    $ui.SchemeBuiltins.ItemsSource=$script:Builtins;$ui.SchemeBuiltins.SelectedIndex=1
-    Refresh-Schemes
-    foreach($key in $script:Advanced.Keys){$d=$script:Advanced[$key];$exists=$false;foreach($entry in $script:SearchEntries){if($entry[1] -eq $key){$exists=$true}};if(-not $exists){$script:SearchEntries+=,@($d.Label,$key,1,$d.Group)}}
-    foreach($entry in $script:SearchEntries){[void]$ui.GlobalSearch.Items.Add($entry[0])}
-    $ui.GlobalSearch.Text=''
-    $ui.IperfPort.Text='5201';Add-Options $ui.IperfDirection @(, @('控制端 → 服务端',0); , @('服务端 → 控制端',1))
-    Refresh-Health
-} catch {$ui.Status.Text='初始化部分功能失败：'+$_.Exception.Message}
+$ui.OverviewHealth.Text = '尚未检测'
+$ui.HealthTime.Text = '点击“重新检测”分析本机 RDP 状态。'
+$ui.HostReport.Text = '尚未执行本机检查。'
+$ui.HostNotice.Text = '点击“检查”读取端口、防火墙和显卡状态。'
+$ui.ClientReport.Text = '连接记录正在准备…'
+$ui.SessionReport.Text = '进入会话诊断后再启动采样。'
+$ui.IperfPort.Text='5201'
+try { Init-Preferences } catch { $ui.Status.Text='软件偏好读取失败：'+$_.Exception.Message }
+$script:StartupStage=0
+$script:StartupReady=$false
+$script:StartupScheduled=$false
 $script:ProductTimer=New-Object Windows.Threading.DispatcherTimer
 $script:ProductTimer.Interval=[timespan]::FromSeconds(1)
-$script:ProductTimer.Add_Tick({try{Update-DirtyBadge}catch{}})
-$script:ProductTimer.Start()
-$window.Add_ContentRendered({if($script:Preferences.AutoCheck -and -not $script:Preferences.Pause -and -not $script:DidAutoCheck){$script:DidAutoCheck=$true;try{Begin-UpdateCheck}catch{}}})
-$window.Add_Closing({param($sender,$e);if(((Get-DirtyCount) -gt 0 -or ($script:ProfileEditBaseline -and (ConvertTo-Json -InputObject (Get-ProfileDefaults) -Compress) -cne $script:ProfileEditBaseline)) -and -not (Confirm-Action '有未应用的策略或未保存的连接配置，仍要关闭？')){$e.Cancel=$true;return};try{Save-Preferences}catch{}})
-$window.Add_Closed({$script:ProductTimer.Stop()})
+$script:ProductTimer.Add_Tick({if($script:StartupReady){try{Update-DirtyBadge}catch{}}})
+$window.Add_ContentRendered({
+    if($script:StartupScheduled){return}
+    $script:StartupScheduled=$true
+    $script:StartupTimer=New-Object Windows.Threading.DispatcherTimer
+    $script:StartupTimer.Interval=[timespan]::FromMilliseconds(120)
+    $script:StartupTimer.Add_Tick({
+        $script:StartupTimer.Stop()
+        try {
+            switch($script:StartupStage){
+                0 {
+                    Read-HostSettings
+                    Read-ClientSettings
+                    Initialize-Profile
+                    Initialize-ProfileExtras
+                    $script:ProfileDefaults=Get-ProfileDefaults
+                    $script:ProfileEditBaseline=ConvertTo-Json -InputObject $script:ProfileDefaults -Compress
+                    Show-ClientSection 'Records'
+                    Add-Options $ui.IperfDirection @(, @('控制端 → 服务端',0); , @('服务端 → 控制端',1))
+                    $script:StartupStage=1
+                    $ui.Status.Text='正在读取系统策略…'
+                }
+                1 {
+                    try { Initialize-Advanced; Show-HostSection 'Graphics' } catch { $ui.Status.Text='部分高级策略暂不可用：'+$_.Exception.Message }
+                    $script:StartupStage=2
+                    $ui.Status.Text='正在读取连接记录…'
+                }
+                2 {
+                    try { Refresh-RdpRecords } catch { $ui.ClientReport.Text='连接记录读取失败：'+$_.Exception.Message }
+                    $script:StartupStage=3
+                    $ui.Status.Text='正在读取当前配置…'
+                }
+                3 {
+                    try { Update-Overview } catch { $ui.OverviewChecked.Text='读取失败，请手动刷新。';$ui.OverviewSummary.Text=$_.Exception.Message }
+                    $ui.OverviewHealth.Text='尚未检测'
+                    $ui.HealthTime.Text='点击“重新检测”分析本机 RDP 状态。'
+                    $script:StartupStage=4
+                    $ui.Status.Text='正在准备方案与搜索…'
+                }
+                4 {
+                    try { $script:DirtyBaseline=Get-EditablePolicyValues } catch { $script:DirtyBaseline=@{} }
+                    $ui.SchemeBuiltins.ItemsSource=$script:Builtins
+                    if($ui.SchemeBuiltins.Items.Count -gt 1){$ui.SchemeBuiltins.SelectedIndex=1}
+                    try { Refresh-Schemes } catch { $ui.SchemeReport.Text='方案列表读取失败：'+$_.Exception.Message }
+                    foreach($key in $script:Advanced.Keys){
+                        $d=$script:Advanced[$key];$exists=$false
+                        foreach($entry in $script:SearchEntries){if($entry[1] -eq $key){$exists=$true;break}}
+                        if(-not $exists){$script:SearchEntries+=,@($d.Label,$key,1,$d.Group)}
+                    }
+                    foreach($entry in $script:SearchEntries){[void]$ui.GlobalSearch.Items.Add($entry[0])}
+                    $ui.GlobalSearch.Text=''
+                    $script:StartupReady=$true
+                    $ui.Status.Text='就绪'
+                    $ui.DirtyIndicator.Text='无待应用修改'
+                    $script:ProductTimer.Start()
+                    if($script:Preferences.AutoCheck -and -not $script:Preferences.Pause -and -not $script:DidAutoCheck){
+                        $script:UpdateDelayTimer=New-Object Windows.Threading.DispatcherTimer
+                        $script:UpdateDelayTimer.Interval=[timespan]::FromSeconds(8)
+                        $script:UpdateDelayTimer.Add_Tick({
+                            $script:UpdateDelayTimer.Stop()
+                            if($script:Preferences.AutoCheck -and -not $script:Preferences.Pause -and -not $script:DidAutoCheck){$script:DidAutoCheck=$true;try{Begin-UpdateCheck}catch{}}
+                        })
+                        $script:UpdateDelayTimer.Start()
+                    }
+                    return
+                }
+            }
+            if($script:StartupStage -lt 4){$script:StartupTimer.Interval=[timespan]::FromMilliseconds(90);$script:StartupTimer.Start()}
+        } catch {
+            $ui.Status.Text='初始化部分功能失败：'+$_.Exception.Message
+            $script:StartupReady=$true
+            try { if(-not $script:DirtyBaseline.Count){$script:DirtyBaseline=Get-EditablePolicyValues} } catch {}
+            $script:ProductTimer.Start()
+        }
+    })
+    $script:StartupTimer.Start()
+})
+$window.Add_Closing({
+    param($sender,$e)
+    if($script:StartupReady){
+        $dirty=$false
+        try{$dirty=(Get-DirtyCount) -gt 0 -or ($script:ProfileEditBaseline -and (ConvertTo-Json -InputObject (Get-ProfileDefaults) -Compress) -cne $script:ProfileEditBaseline)}catch{}
+        if($dirty -and -not (Confirm-Action '有未应用的策略或未保存的连接配置，仍要关闭？')){$e.Cancel=$true;return}
+    }
+    try{Save-Preferences}catch{}
+})
+$window.Add_Closed({
+    try{$script:ProductTimer.Stop()}catch{}
+    try{$script:StartupTimer.Stop()}catch{}
+    try{$script:UpdateDelayTimer.Stop()}catch{}
+})
 try { [void]$window.ShowDialog() } finally { try{$script:PanelMutex.ReleaseMutex()}catch{};$script:PanelMutex.Dispose() }
