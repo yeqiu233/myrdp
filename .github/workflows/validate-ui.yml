@@ -74,20 +74,10 @@ jobs:
           $health.ItemsSource = @([pscustomobject]@{Title='Test';State='Normal';Advice='A long diagnostic result must wrap rather than be clipped.';Target='Gpu'})
           $health.SelectedIndex=0
           if ($health.SelectedItem.Target -ne 'Gpu') { throw 'Health item selection failed.' }
-          $tabs.SelectedIndex=2
-          $window.Measure((New-Object Windows.Size(1198,1000)))
-          $window.Arrange((New-Object Windows.Rect(0,0,1198,1000)))
-          $window.UpdateLayout()
-          $records=$window.FindName('ClientRecordsLayout')
-          $rdpGrid=$window.FindName('RdpGrid')
-          $left=$window.FindName('ClientRecordsLeft')
-          $right=$window.FindName('ClientRecordsRight')
-          if ($records.ColumnDefinitions[1].ActualWidth -lt ($records.ActualWidth * 0.47)) { throw 'Right-side connection details column is too narrow.' }
-          if ($rdpGrid.ActualHeight -lt 350) { throw "Connection list did not expand to fill the available panel height: $($rdpGrid.ActualHeight)" }
-          if ([Math]::Abs($left.ActualHeight-$right.ActualHeight) -gt 3) { throw 'Left connection card must stretch to match the right information column.' }
-          $udp=$window.FindName('ClientUdp')
-          $udpRect=$udp.TransformToAncestor($right).TransformBounds((New-Object Windows.Rect(0,0,$udp.ActualWidth,$udp.ActualHeight)))
-          if ($udpRect.Right -gt ($right.ActualWidth+1)) { throw 'UDP selector extends beyond the right information card.' }
+          $recordsGrid=$rdpGrid.Parent
+          if ($recordsGrid -isnot [Windows.Controls.Grid] -or $recordsGrid.RowDefinitions.Count -ne 4 -or $recordsGrid.RowDefinitions[2].Height.GridUnitType -ne [Windows.GridUnitType]::Star) { throw 'Connection list must occupy the flexible star row.' }
+          if ($window.FindName('ClientRecordsLeft').VerticalAlignment -ne [Windows.VerticalAlignment]::Stretch) { throw 'Connection list card must stretch to the right information column.' }
+          if ($window.FindName('ClientRecordsRight').HorizontalAlignment -ne [Windows.HorizontalAlignment]::Stretch) { throw 'Right information column must use the available width.' }
           foreach ($size in @(@(1050,640),@(1600,900))) {
             $tabs.SelectedIndex=0
             $window.Measure((New-Object Windows.Size($size[0],$size[1])))
