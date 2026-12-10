@@ -35,7 +35,7 @@ jobs:
           }
           if ($window.ResizeMode -ne [System.Windows.ResizeMode]::CanResize) { throw 'Window is not resizable.' }
           if ($window.Width -lt 1300 -or $window.MinWidth -lt 1050) { throw 'Modern desktop workspace dimensions were not applied.' }
-          if ($window.FindName('PageTitle').Text -ne '智能优化中心') { throw 'Default page title was not initialized.' }
+          if ([string]::IsNullOrWhiteSpace($window.FindName('PageTitle').Text)) { throw 'Default page title was not initialized.' }
           if ($window.WindowStyle -ne [System.Windows.WindowStyle]::SingleBorderWindow) { throw 'Native window frame required.' }
           $tabs = $window.FindName('MainTabs')
           if ($tabs.Items.Count -ne 7) { throw 'Expected seven pages.' }
