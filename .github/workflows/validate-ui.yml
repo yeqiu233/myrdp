@@ -30,10 +30,30 @@ jobs:
           Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
           $reader = New-Object System.Xml.XmlNodeReader($document)
           $window = [Windows.Markup.XamlReader]::Load($reader)
-          foreach ($name in @('Machine','MainTabs','OverviewSummary','OverviewDetails','OverviewToggle','HostDetails','HostToggle','NetworkType','BandwidthMode','OvFrame','HostGpu','RdpGrid','HealthGrid','SchemeList','SchemeCompare','ProfileUserName','PageTitle','PageSubtitle','WindowBrandIcon','SearchToggle','HostNavGraphics','ClientNavRecords','WindowMinimize','WindowMaximize','WindowMaximizeGlyph','WindowClose','RdpCredentialHint','SaveDiagBundle','DiagRedact','AppTheme','GlobalSearch','OverviewLayout','HostScroll','ClientScroll','NetworkScroll','NetworkLayout','NetworkToolsPanel','NetworkTailscalePanel','NetworkReportPanel','LiveCsv','ProfileNew','ProfileSave','ClientSectionDisplay','RedirectClipboard','LivePlot','NetPlot','LiveStart','LiveOverlay','NetStart','RdpRefresh','RdpConnectSelected','RdpConnectAddress','RdpDeleteSelected','RdpDeleteAll','ApplyHost','HostReport','HostNavGraphics','HostSectionGraphics','Compression','ResolutionLimit','KeepAlive','RemoteAccess','ListenPort','IdleLimit','Clipboard','Nla','PowerPlan','HostSectionCheck','ClientUdp','ExportRdp','DisplayMode','Resolution','ClientReport','SessionReport','UpdateReport','CheckUpdate','InstallUpdate','GraphicsModule','SettingsAppearanceModule','SettingsProgramModule','SettingsUpdateModule','SettingsAboutModule')) {
+          foreach ($name in @('Machine','MainTabs','OverviewSummary','OverviewDetails','OverviewToggle','HostDetails','HostToggle','NetworkType','BandwidthMode','OvFrame','HostGpu','RdpGrid','HealthGrid','SchemeList','SchemeCompare','ProfileUserName','PageTitle','PageSubtitle','WindowBrandIcon','SearchToggle','HostNavGraphics','ClientNavRecords','WindowMinimize','WindowMaximize','WindowMaximizeGlyph','WindowClose','RdpCredentialHint','SaveDiagBundle','DiagRedact','AppTheme','GlobalSearch','OverviewLayout','HostScroll','ClientScroll','NetworkScroll','NetworkLayout','NetworkToolsPanel','NetworkTailscalePanel','NetworkReportPanel','HostSystemOperationsModule','ClientRecordsModule','SessionToolsModule','SchemeModule','SettingsMaintenanceModule','LiveCsv','ProfileNew','ProfileSave','ClientSectionDisplay','RedirectClipboard','LivePlot','NetPlot','LiveStart','LiveOverlay','NetStart','RdpRefresh','RdpConnectSelected','RdpConnectAddress','RdpDeleteSelected','RdpDeleteAll','ApplyHost','HostReport','HostNavGraphics','HostSectionGraphics','Compression','ResolutionLimit','KeepAlive','RemoteAccess','ListenPort','IdleLimit','Clipboard','Nla','PowerPlan','HostSectionCheck','ClientUdp','ExportRdp','DisplayMode','Resolution','ClientReport','SessionReport','UpdateReport','CheckUpdate','InstallUpdate','GraphicsModule','SettingsAppearanceModule','SettingsProgramModule','SettingsUpdateModule','SettingsAboutModule')) {
             if ($null -eq $window.FindName($name)) { throw "Missing WPF control: $name" }
           }
           if ($window.ResizeMode -ne [System.Windows.ResizeMode]::CanResize) { throw 'Window is not resizable.' }
+          $hostOpsAt=$source.IndexOf('x:Name="HostSystemOperationsModule"')
+          $hostOpsEnd=$source.IndexOf('x:Name="HostSectionSession"',$hostOpsAt)
+          $hostOpsMarkup=$source.Substring($hostOpsAt,$hostOpsEnd-$hostOpsAt)
+          foreach ($name in @('EnableRules','Settings','Restart')) { if ($hostOpsMarkup -notmatch ('x:Name="' + $name + '"')) { throw "System operation $name is outside the unified module." } }
+          $recordsAt=$source.IndexOf('x:Name="ClientRecordsModule"')
+          $recordsEnd=$source.IndexOf('x:Name="ClientSectionDisplay"',$recordsAt)
+          $recordsMarkup=$source.Substring($recordsAt,$recordsEnd-$recordsAt)
+          foreach ($name in @('RdpGrid','RdpSelection','RdpDeleteSelected','RdpDeleteAll','ClientUdp')) { if ($recordsMarkup -notmatch ('x:Name="' + $name + '"')) { throw "Connection record feature $name is outside the unified module." } }
+          $networkAt=$source.IndexOf('x:Name="NetworkToolsPanel"')
+          $networkEnd=$source.IndexOf('x:Name="NetworkReportPanel"',$networkAt)
+          $networkMarkup=$source.Substring($networkAt,$networkEnd-$networkAt)
+          foreach ($name in @('NetworkTailscalePanel','NetDns','NetTrace','TsPing','TsStatus','TsNetcheck')) { if ($networkMarkup -notmatch ('x:Name="' + $name + '"')) { throw "Network diagnostic feature $name is outside the unified tools module." } }
+          $sessionAt=$source.IndexOf('x:Name="SessionToolsModule"')
+          $sessionEnd=$source.IndexOf('</Grid></ScrollViewer></TabItem>',$sessionAt)
+          $sessionMarkup=$source.Substring($sessionAt,$sessionEnd-$sessionAt)
+          foreach ($name in @('LiveStart','SessionEvents','SessionReport','SaveDiagBundle')) { if ($sessionMarkup -notmatch ('x:Name="' + $name + '"')) { throw "Session diagnostic feature $name is outside the unified module." } }
+          $schemeAt=$source.IndexOf('x:Name="SchemeModule"')
+          $schemeEnd=$source.IndexOf('</ScrollViewer></TabItem>',$schemeAt)
+          $schemeMarkup=$source.Substring($schemeAt,$schemeEnd-$schemeAt)
+          foreach ($name in @('SchemeBuiltins','SchemeList','SchemeReport','SchemeStage')) { if ($schemeMarkup -notmatch ('x:Name="' + $name + '"')) { throw "Configuration-plan feature $name is outside the unified module." } }
           if ($source -match 'x:Name="(VersionInfo|Rollback|OpenRepo)"') { throw 'Removed update identity and navigation controls remain.' }
           if ($source -match '\$ui\.(Rollback|OpenRepo|VersionInfo)') { throw 'Removed update controls are still referenced by code.' }
           $updateModule=$window.FindName('SettingsUpdateModule')
@@ -42,26 +62,25 @@ jobs:
           $updateMarkup=$source.Substring($source.IndexOf('x:Name="SettingsUpdateModule"'),$source.IndexOf('x:Name="SettingsAboutModule"')-$source.IndexOf('x:Name="SettingsUpdateModule"'))
           if ($updateMarkup -notmatch 'x:Name="CheckUpdate"' -or $updateMarkup -notmatch 'x:Name="InstallUpdate"' -or $updateMarkup -match 'Rollback|OpenRepo|VersionInfo|GitHub') { throw 'Update module must expose only check and install actions without repository branding.' }
           $settingsStart=$source.IndexOf('x:Name="SettingsAppearanceModule"')
-          $settingsUpdate=$source.IndexOf('x:Name="SettingsUpdateModule"')
-          $settingsProgram=$source.IndexOf('x:Name="SettingsProgramModule"')
+          $settingsMaintenance=$source.IndexOf('x:Name="SettingsMaintenanceModule"')
           $settingsAbout=$source.IndexOf('x:Name="SettingsAboutModule"')
-          if (-not ($settingsStart -lt $settingsUpdate -and $settingsUpdate -lt $settingsProgram -and $settingsProgram -lt $settingsAbout)) { throw 'Settings modules must follow the intended visual hierarchy.' }
-          $settingsMarkup=$source.Substring($settingsStart,$source.IndexOf('</ScrollViewer></TabItem>',$settingsStart)-$settingsStart)
-          if ($settingsMarkup -notmatch '(?s)x:Name="SettingsUpdateModule".*Grid.Column="0".*x:Name="SettingsProgramModule".*Grid.Column="1"') { throw 'Update and program modules must share one aligned two-column row.' }
+          if (-not ($settingsStart -lt $settingsMaintenance -and $settingsMaintenance -lt $settingsAbout)) { throw 'Settings modules must follow the intended visual hierarchy.' }
+          $maintenanceMarkup=$source.Substring($settingsMaintenance,$settingsAbout-$settingsMaintenance)
+          if ($maintenanceMarkup -notmatch '(?s)Text="软件管理".*x:Name="SettingsUpdateModule".*Grid.Column="0".*x:Name="SettingsProgramModule".*Grid.Column="1"') { throw 'Update and program/log actions must be grouped inside one software-management module.' }
           $aboutMarkup=$source.Substring($settingsAbout,$source.IndexOf('</StackPanel></ScrollViewer></TabItem>',$settingsAbout)-$settingsAbout)
           if (-not ($aboutMarkup.Contains('Grid.Column="1"') -and $aboutMarkup.Contains('Grid.Column="2"'))) { throw 'About and diagnostic notes must use the compact three-column information strip.' }
           foreach ($name in @('AppTheme','AppZoom','RememberWindow','AutoCheck','PauseUpdate','SaveAppPrefs','CheckUpdate','InstallUpdate','OpenDataDir','OpenAppLog','UpdateReport')) { if ($null -eq $window.FindName($name)) { throw "Missing settings control: $name" } }
           $graphicsMarkup=$source.Substring($source.IndexOf('x:Name="GraphicsModule"'),$source.IndexOf('x:Name="HostSectionConnection"')-$source.IndexOf('x:Name="GraphicsModule"'))
           foreach ($name in @('Gpu','Encode','Chroma','Wddm','Frame','Compression','ImageQuality','VisualExperience','ColorLimit','MonitorLimit','ResolutionLimit','Preset60','Preset120','PresetQuality','PresetLow','PresetTail','ReloadHost','ApplyHost','DefaultGraphics','ReadGraphics','ApplyGraphics')) { if ($graphicsMarkup -notmatch ('x:Name="' + $name + '"')) { throw "Graphics feature missing from its module: $name" } }
           if ($graphicsMarkup -match 'StaticResource SettingRow') { throw 'Related graphics settings must be grouped inside one module, not separate cards.' }
-          foreach ($name in @('SettingsAppearanceModule','SettingsProgramModule','SettingsUpdateModule')) { if ($null -eq $window.FindName($name)) { throw "Missing grouped settings module: $name" } }
+          foreach ($name in @('SettingsAppearanceModule','SettingsMaintenanceModule','SettingsProgramModule','SettingsUpdateModule')) { if ($null -eq $window.FindName($name)) { throw "Missing grouped settings module: $name" } }
           if ($window.Width -lt 1300 -or $window.MinWidth -lt 1050) { throw 'Modern desktop workspace dimensions were not applied.' }
           if ([string]::IsNullOrWhiteSpace($window.FindName('PageTitle').Text)) { throw 'Default page title was not initialized.' }
           if ($window.WindowStyle -ne [System.Windows.WindowStyle]::None) { throw 'Custom window frame required.' }
           $chrome = [System.Windows.Shell.WindowChrome]::GetWindowChrome($window)
           if ($null -eq $chrome -or $chrome.CaptionHeight -lt 40 -or $chrome.ResizeBorderThickness.Left -lt 5) { throw 'Custom title bar must preserve dragging and resizing.' }
           if ($window.FindName('PageTitle').Visibility -ne [System.Windows.Visibility]::Collapsed) { throw 'Content page title should not be visible.' }
-          if ($source -notmatch 'x:Key="SectionTab".*SectionIndicator' -or $source -notmatch 'x:Key="SettingRow".*CornerRadius.*Padding.*Style.Triggers' -or $source -notmatch 'x:Key="SidebarButton".*SidebarIndicator') { throw 'Modern tab, setting card, and sidebar navigation styles are required.' }
+          if ($source -notmatch 'x:Key="SectionTab".*SectionIndicator' -or $source -notmatch 'x:Key="SettingGroup".*ThemeSurface.*CornerRadius.*Padding' -or $source -notmatch 'x:Key="SettingRow".*BorderThickness.*0,0,0,1.*Style.Triggers' -or $source -notmatch 'x:Key="SidebarButton".*SidebarIndicator') { throw 'Unified setting modules, divided rows, and modern navigation styles are required.' }
           if ($source -match 'Width="30" Height="30" CornerRadius="8" Background="\{DynamicResource ThemeSelection\}" VerticalAlignment="Center" Margin="0,0,12,0"') { throw 'Old blue setting icon tiles remain.' }
           if ($source -match 'Text="智能优化中心"|Text="快速操作"|Text="v1\.1\.15"|AppBrandIcon|远程桌面优化与诊断') { throw 'Obsolete overview/sidebar UI remains.' }
           $searchAt = $source.IndexOf('x:Name="SearchToggle"'); $minAt = $source.IndexOf('x:Name="WindowMinimize"'); $maxAt = $source.IndexOf('x:Name="WindowMaximize"'); $closeAt = $source.IndexOf('x:Name="WindowClose"')
