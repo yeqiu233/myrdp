@@ -115,8 +115,8 @@ function Set-Preset($value) {
 function Confirm-Action($msg) { ([Windows.MessageBox]::Show($window,$msg,'MyRDP',[Windows.MessageBoxButton]::YesNo,[Windows.MessageBoxImage]::Warning) -eq [Windows.MessageBoxResult]::Yes) }
 function Invoke-Ui($label,[scriptblock]$work) {
     $ui.Status.Text = "$label …"; $window.Cursor = [Windows.Input.Cursors]::Wait
-    try { & $work; $ui.Status.Text = "$label 完成 | $(Get-Date -Format 'HH:mm:ss')" }
-    catch { $ui.Status.Text = "$label 失败"; [void][Windows.MessageBox]::Show($window,$_.Exception.Message,'操作失败') }
+    try { & $work; $ui.Status.Text = "$label 完成 | $(Get-Date -Format 'HH:mm:ss')"; if(Get-Command Write-AppLog -ErrorAction SilentlyContinue){Write-AppLog '操作' ($label+' 完成')} }
+    catch { $ui.Status.Text = "$label 失败"; if(Get-Command Write-AppLog -ErrorAction SilentlyContinue){Write-AppLog '错误' ($label+'：'+$_.Exception.Message)}; [void][Windows.MessageBox]::Show($window,$_.Exception.Message,'操作失败') }
     finally { $window.Cursor = [Windows.Input.Cursors]::Arrow }
 }
 function To-Report($value) { ($value | Out-String -Width 125).Trim() }
@@ -507,7 +507,7 @@ function Get-RdpRecordSnapshot {
         $row | Add-Member NoteProperty Favorite ([bool]($p -and $p.ProfileFavorite))
         $row | Add-Member NoteProperty ProfileState $(if ($p) {'已保存'} else {'系统默认'})
         $names = @($row.Credentials | ForEach-Object { $_.UserName } | Where-Object { $_ } | Select-Object -Unique)
-        $row.UserName = if ($names.Count) { $names -join ' / ' } elseif ($row.Hint) { $row.Hint } else { '未记录' }
+        $row.UserName = if ($names.Count) { $names -join ' / ' } elseif ($row.Hint) { $row.Hint } elseif ($p -and $p.ProfileUserName) { [string]$p.ProfileUserName } else { '未记录' }
         $row.CredentialState = if ($row.Credentials.Count) { '已保存' } else { '未保存' }
         $row.HistoryState = if ($row.MruNames.Count -or $row.ServerNames.Count -or $row.HasDefault) { '有记录' } else { '无' }
     }
@@ -1710,6 +1710,8 @@ function Get-HealthRows {
     $rows+=[pscustomobject]@{Title='NLA 安全策略';State=$(if($v -eq 1){'正常'}elseif($v -eq 0){'建议检查'}else{'未确认'});Advice='建议要求网络级身份验证；系统默认需核实。';Target='Nla'}
     $os=Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue;$edition=(Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' -ErrorAction SilentlyContinue).EditionID;$home=($edition -match 'Core|Home')
     $rows+=[pscustomobject]@{Title='Windows 远程主机版本';State=$(if($home){'建议检查'}elseif($os){'正常'}else{'未确认'});Advice=$(if($home){'此 Windows 版本通常不能作为内置 RDP 主机；请核对版本能力。'}elseif($os){$os.Caption+' / '+$edition}else{'无法读取系统版本。'});Target='RemoteAccess'}
+    $cpu=Get-CimInstance Win32_Processor -ErrorAction SilentlyContinue|Select-Object -First 1;$memory=Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue;$gpu=@(Get-CimInstance Win32_VideoController -ErrorAction SilentlyContinue|Select-Object -ExpandProperty Name)
+    $rows+=[pscustomobject]@{Title='硬件环境';State=$(if($cpu -and $memory){'正常'}else{'未确认'});Advice="CPU：$($cpu.Name)（逻辑处理器 $($cpu.NumberOfLogicalProcessors)）；内存：$([math]::Round($memory.TotalVisibleMemorySize/1MB,1)) GB；GPU：$(if($gpu.Count){$gpu -join ' / '}else{'未读取到'})。仅用于方案参考，不代表编码器能力。";Target='Graphics'}
     $rows
 }
 function Refresh-Health {
@@ -1789,10 +1791,15 @@ function Begin-UpdateCheck {
 $ui.HealthRefresh.Add_Click({Invoke-Ui '智能检查' {Refresh-Health;Update-Overview}})
 $ui.HealthLocate.Add_Click({$r=$ui.HealthGrid.SelectedItem;if($r){$e=$null;foreach($entry in $script:SearchEntries){if($entry[1] -eq $r.Target){$e=$entry;break}};Locate-Setting $e}})
 $ui.HealthPreset.Add_Click({
-    $valid=@($script:NetSamples|Where-Object {$null -ne $_.Ms});$idx=5
-    if($valid.Count -ge 5 -and (($valid|Measure-Object Ms -Average).Average -gt 100 -or $valid.Count -lt $script:NetSamples.Count)){$idx=4}
+    $valid=@($script:NetSamples|Where-Object {$null -ne $_.Ms});$idx=5;$reason='没有足够网络样本，先使用通用办公方案。'
+    if($script:NetSamples.Count -ge 5 -and ($valid.Count -lt $script:NetSamples.Count -or ($valid.Count -and ($valid|Measure-Object Ms -Average).Average -gt 100))){$idx=4;$reason='近期 ICMP 延迟偏高或存在未响应；建议先试低带宽方案，但 ICMP 不等同 RDP 丢包。'}
+    else{
+        $cpu=Get-CimInstance Win32_Processor -ErrorAction SilentlyContinue|Select-Object -First 1;$os=Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue
+        $ram=if($os){$os.TotalVisibleMemorySize/1MB}else{0};$gpu=@(Get-CimInstance Win32_VideoController -ErrorAction SilentlyContinue)
+        if($cpu.NumberOfLogicalProcessors -ge 8 -and $ram -ge 16 -and $gpu.Count){$idx=2;$reason='CPU、内存和 GPU 基础条件较充足，可试用 120 FPS 实验方案；实际帧率仍取决于编码器、驱动、客户端及网络。'}else{$idx=1;$reason='硬件信息不足以支持高帧率推荐，先用 60 FPS 均衡方案。'}
+    }
     $ui.MainTabs.SelectedIndex=5;$ui.SchemeBuiltins.SelectedIndex=$idx;Preview-Scheme $script:Builtins[$idx].Label $script:Builtins[$idx].Values
-    $ui.SchemeReport.AppendText($nl+'推荐依据：'+$(if($idx -eq 4){'最近 ICMP 延迟较高或存在未响应；仅作为低带宽试用方案。'}else{'暂无足够异常证据，推荐办公通用方案；实际效果需测试。'}))
+    $ui.SchemeReport.AppendText($nl+'推荐依据：'+$reason)
 })
 $ui.SchemePreview.Add_Click({Invoke-Ui '预览方案' {$item=$ui.SchemeBuiltins.SelectedItem;if($item){Preview-Scheme $item.Label $item.Values}}})
 $ui.SchemeSave.Add_Click({Invoke-Ui '保存方案' {Save-Scheme}})
@@ -1805,7 +1812,7 @@ $ui.SchemeCompare.Add_Click({Invoke-Ui '比较方案' {$item=$ui.SchemeList.Sele
 $ui.GlobalFind.Add_Click({Invoke-Ui '定位设置' {Find-Setting}})
 $ui.SaveAppPrefs.Add_Click({Invoke-Ui '保存软件设置' {Save-Preferences;Apply-Theme $script:Preferences.Theme;$window.FontSize=13*$script:Preferences.Zoom/100}})
 $ui.OpenDataDir.Add_Click({if(Test-Path -LiteralPath $script:AppDataDir){Start-Process explorer.exe -ArgumentList ('"'+$script:AppDataDir+'"')}})
-$ui.OpenAppLog.Add_Click({$log=Join-Path $script:AppDataDir 'launcher.log';if(Test-Path -LiteralPath $log){Start-Process notepad.exe -ArgumentList ('"'+$log+'"')}else{[void][Windows.MessageBox]::Show('尚无启动器日志。')}})
+$ui.OpenAppLog.Add_Click({$logs=@((Join-Path $env:LOCALAPPDATA 'MyRDP\myrdp.log'),(Join-Path $env:LOCALAPPDATA 'MyRDP\launcher.log'))|Where-Object {Test-Path -LiteralPath $_};if($logs.Count){Start-Process notepad.exe -ArgumentList $logs}else{[void][Windows.MessageBox]::Show('尚无运行日志。')}})
 $ui.NetCsv.Add_Click({Invoke-Ui '导出网络采样' {Save-SamplesCsv $script:NetSamples 'MyRDP-Network.csv'}})
 $ui.LiveCsv.Add_Click({Invoke-Ui '导出会话采样' {Save-SamplesCsv $script:LiveSamples 'MyRDP-Session.csv'}})
 $ui.IperfStart.Add_Click({Invoke-Ui '带宽检测' {Start-Iperf}})
