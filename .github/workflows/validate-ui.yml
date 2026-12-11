@@ -41,7 +41,7 @@ jobs:
           $recordsAt=$source.IndexOf('x:Name="ClientRecordsModule"')
           $recordsEnd=$source.IndexOf('x:Name="ClientSectionDisplay"',$recordsAt)
           $recordsMarkup=$source.Substring($recordsAt,$recordsEnd-$recordsAt)
-          foreach ($name in @('RdpGrid','RdpSelection','RdpDeleteSelected','RdpDeleteAll','ClientUdp')) { if ($recordsMarkup -notmatch ('x:Name="' + $name + '"')) { throw "Connection record feature $name is outside the unified module." } }
+          foreach ($name in @('RdpGrid','RdpSelection','RdpDetailAddress','RdpDetailUserName','RdpDetailCredential','RdpDetailProfile','RdpDetailHistory','RdpDeleteSelected','RdpDeleteAll','ClientUdp','ClientUdpCard','ClientCleanupCard')) { if ($recordsMarkup -notmatch ('x:Name="' + $name + '"')) { throw "Connection record feature $name is outside the unified module." } }
           $networkAt=$source.IndexOf('x:Name="NetworkToolsPanel"')
           $networkEnd=$source.IndexOf('x:Name="NetworkReportPanel"',$networkAt)
           $networkMarkup=$source.Substring($networkAt,$networkEnd-$networkAt)
@@ -102,15 +102,21 @@ jobs:
           if ($tabs.Items.Count -ne 7) { throw 'Expected seven stable page slots.' }
           if ($tabs.Items[4].Visibility -ne [System.Windows.Visibility]::Collapsed -or $tabs.Items[5].Visibility -ne [System.Windows.Visibility]::Collapsed) { throw 'Session diagnostics and configuration plans must remain hidden.' }
           if ($source -match "@\('配置方案','SchemeBuiltins'|@\('性能监控','LiveStart'") { throw 'Deferred features must not appear in global search.' }
-          foreach ($name in @('NetAvg','NetJitter','NetLoss','NetMin','NetMax','NetCount','NetPlot','NetSummary','NetAdvice','NetStart','NetStop','NetDns','NetTrace','NetAdapters','NetMtu','NetExport','NetCsv','NetworkQualityPanel','NetworkAdvancedTools','ClientReportSummary','ClientReportDetails','Peer','TsPing','TsStatus','TsNetcheck','ClientReport','ClientEvents','Target','TargetPort','TestTcp','PingHost','RdpGrid','RdpRecordsStatus','RdpSelection','RdpCredentialHint','ClientRecordsLayout','ClientRecordsLeft','ClientRecordsRight','ClientUdpLayout','ClientRecordsHelp','RdpConnectSelected','RdpUseAddress','RdpDeleteSelected','RdpDeleteAll')) { if ($null -eq $window.FindName($name)) { throw "Missing redesigned page control: $name" } }
+          foreach ($name in @('NetAvg','NetJitter','NetLoss','NetMin','NetMax','NetCount','NetPlot','NetSummary','NetAdvice','NetStart','NetStop','NetDns','NetTrace','NetAdapters','NetMtu','NetExport','NetCsv','NetworkQualityPanel','NetworkAdvancedTools','ClientReportSummary','ClientReportDetails','Peer','TsPing','TsStatus','TsNetcheck','ClientReport','ClientEvents','Target','TargetPort','TestTcp','PingHost','RdpGrid','RdpRecordsStatus','RdpSelection','RdpCredentialHint','ClientRecordsLayout','ClientRecordsMain','ClientRecordsLeft','ClientRecordsRight','ClientRecordsTools','ClientUdpCard','ClientCleanupCard','ClientUdpLayout','ClientRecordsHelp','RdpEmptyState','RdpEmptyStateTitle','RdpEmptyStateHint','RdpDetailAddress','RdpDetailUserName','RdpDetailCredential','RdpDetailProfile','RdpDetailHistory','RdpDetailConnectHint','RdpConnectSelected','RdpUseAddress','RdpDeleteSelected','RdpDeleteAll')) { if ($null -eq $window.FindName($name)) { throw "Missing redesigned page control: $name" } }
           if ($source -match 'OverviewHost|OverviewClient|OverviewNetwork|OverviewSession') { throw 'Overview quick-action controls should be removed.' }
           $records=$window.FindName('ClientRecordsLayout')
+          $recordsMain=$window.FindName('ClientRecordsMain')
+          $recordsTools=$window.FindName('ClientRecordsTools')
           $rdpGrid=$window.FindName('RdpGrid')
           $udpLayout=$window.FindName('ClientUdpLayout')
-          if ($records.ColumnDefinitions.Count -ne 2 -or $records.ColumnDefinitions[0].Width.Value -ne 1.1 -or $records.ColumnDefinitions[1].Width.Value -ne 1) { throw 'Connection records columns must reserve more width for device details.' }
-          if (-not [double]::IsNaN($rdpGrid.Height) -or $rdpGrid.MinHeight -lt 300 -or $rdpGrid.VerticalAlignment -ne [Windows.VerticalAlignment]::Stretch) { throw 'Connection list must use the flexible star row instead of a fixed height.' }
+          if ($records.RowDefinitions.Count -ne 3 -or $recordsMain.ColumnDefinitions.Count -ne 3) { throw 'Connection management must use a main two-column area and a separate bottom tools row.' }
+          if ([Math]::Abs($recordsMain.ColumnDefinitions[0].Width.Value-1.2) -gt 0.01 -or [Math]::Abs($recordsMain.ColumnDefinitions[2].Width.Value-0.82) -gt 0.01) { throw 'Connection list and device detail columns have incorrect proportions.' }
+          if ([Windows.Controls.Grid]::GetColumn($window.FindName('ClientRecordsLeft')) -ne 0 -or [Windows.Controls.Grid]::GetColumn($window.FindName('ClientRecordsRight')) -ne 2) { throw 'Device detail must be beside the connection list.' }
+          if ($recordsTools.ColumnDefinitions.Count -ne 2 -or [Windows.Controls.Grid]::GetColumn($window.FindName('ClientUdpCard')) -ne 0 -or [Windows.Controls.Grid]::GetColumn($window.FindName('ClientCleanupCard')) -ne 1) { throw 'UDP policy and record maintenance must be arranged side by side below the main area.' }
+          if (-not [double]::IsNaN($rdpGrid.Height) -or $rdpGrid.MinHeight -lt 260 -or $rdpGrid.VerticalAlignment -ne [Windows.VerticalAlignment]::Stretch) { throw 'Connection list must retain a flexible star row and a usable minimum height.' }
           if ($udpLayout.ColumnDefinitions[1].Width.GridUnitType -ne [Windows.GridUnitType]::Auto -or $window.FindName('ClientUdp').MinWidth -lt 140) { throw 'UDP selector must have an auto-sized column and readable minimum width.' }
-          foreach ($name in @('RdpSelection','RdpCredentialHint','ClientRecordsHelp')) { if ($window.FindName($name).TextWrapping -ne [Windows.TextWrapping]::Wrap) { throw "Long right-side text must wrap: $name" } }
+          foreach ($name in @('RdpSelection','RdpCredentialHint','ClientRecordsHelp','RdpDetailAddress','RdpDetailUserName','RdpDetailCredential','RdpDetailProfile','RdpDetailHistory','RdpDetailConnectHint')) { if ($window.FindName($name).TextWrapping -ne [Windows.TextWrapping]::Wrap) { throw "Long connection detail text must wrap: $name" } }
+          if ($window.FindName('RdpEmptyState').IsHitTestVisible -or $window.FindName('RdpEmptyState').Visibility -ne [Windows.Visibility]::Collapsed) { throw 'Connection list empty state must be a non-interactive overlay and start collapsed.' }
           foreach ($name in @('HostScroll','ClientScroll','NetworkScroll')) {
             $scroll=$window.FindName($name)
             if ($null -eq $scroll -or $scroll.Padding.Right -lt 12) { throw "Right-side scroll spacing missing: $name" }
