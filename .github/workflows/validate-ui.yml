@@ -179,9 +179,7 @@ jobs:
           $ui.ClientReport.Text='tailscale ping test via DERP(hkg) in 20ms'
           Update-ClientReportSummary
           if ($ui.ClientReportSummary.Text -notmatch 'DERP 中继') { throw 'Tailscale DERP summary failed.' }
-          $ui.ClientReport.Text="tailscale netcheck
-UDP: true
-Nearest DERP: HN_ZengZhou"
+          $ui.ClientReport.Text=("tailscale netcheck" + [Environment]::NewLine + "UDP: true" + [Environment]::NewLine + "Nearest DERP: HN_ZengZhou")
           Update-ClientReportSummary
           if ($ui.ClientReportSummary.Text -notmatch 'UDP 网络能力可用' -or $ui.ClientReportSummary.Text -notmatch '不等于当前连接') { throw 'Tailscale UDP netcheck summary failed.' }
           $ui.ClientReport.Text='pong from peer via 100.114.78.4:41641 in 5ms'
