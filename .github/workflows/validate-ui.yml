@@ -53,6 +53,13 @@ jobs:
           if ($window.FindName('ClientReportDetails').IsExpanded -or $window.FindName('NetworkAdvancedTools').IsExpanded) { throw 'Raw output and advanced network tools must be collapsed by default.' }
           if ($window.FindName('ClientReport').Height -gt 200) { throw 'Raw network output must remain compact and must not occupy the page by default.' }
           if ($networkModuleMarkup -notmatch 'MagicDNS' -or $networkModuleMarkup -notmatch '100\.x') { throw 'Tailscale peer guidance must distinguish node IP from routed LAN IP.' }
+          $networkToolsAt=$networkModuleMarkup.IndexOf('x:Name="NetworkToolsPanel"')
+          $tailscaleAt=$networkModuleMarkup.IndexOf('x:Name="NetworkTailscalePanel"')
+          $reportAt=$networkModuleMarkup.IndexOf('x:Name="NetworkReportPanel"')
+          $advancedAt=$networkModuleMarkup.IndexOf('x:Name="NetworkAdvancedTools"')
+          if (-not ($networkToolsAt -lt $tailscaleAt -and $tailscaleAt -lt $reportAt -and $reportAt -lt $advancedAt)) { throw 'Network page must place common checks and Tailscale on the left, results on the right, and advanced tools below.' }
+          if ($networkModuleMarkup -notmatch '(?s)x:Name="NetworkReportPanel" Grid.Column="1" Grid.Row="0"') { throw 'Network results must occupy the right-hand column.' }
+          if ($networkModuleMarkup -notmatch '(?s)x:Name="NetworkAdvancedTools" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="1"') { throw 'Advanced network tools must span the full width below the main workspace.' }
           $sessionAt=$source.IndexOf('x:Name="SessionDiagnosticsModule"')
           $sessionEnd=$source.IndexOf('</ScrollViewer></TabItem><TabItem Visibility="Collapsed">',$sessionAt)
           $sessionMarkup=$source.Substring($sessionAt,$sessionEnd-$sessionAt)
