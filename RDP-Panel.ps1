@@ -1,5 +1,5 @@
 ﻿# MyRDP
-$script:AppVersion = '1.1.29'
+$script:AppVersion = '1.1.30'
 $script:AppIconPngBase64 = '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'
 $ErrorActionPreference = 'Stop'
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
@@ -53,7 +53,18 @@ $nl = [Environment]::NewLine
 <Border Grid.Column="4" Style="{StaticResource Card}" Padding="13,12" Margin="0"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="38"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Width="32" Height="32" Background="{DynamicResource ThemeSelection}" CornerRadius="9" VerticalAlignment="Center"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE839;" FontSize="16" Foreground="{DynamicResource ThemeAccent}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Text="UDP 绑定端点" FontSize="12" Foreground="{DynamicResource ThemeSecondary}"/><TextBlock x:Name="OverviewUdpMetric" Text="—" FontSize="20" FontWeight="SemiBold" Margin="0,2,0,0"/></StackPanel></Grid></Border>
 </Grid>
 <Border x:Name="OverviewConfigModule" Grid.Row="2" Style="{StaticResource Card}" Padding="14,13" Margin="0,0,0,12"><StackPanel><Grid Margin="0,0,0,11"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel VerticalAlignment="Center"><TextBlock Text="当前配置" FontSize="16" FontWeight="SemiBold"/><TextBlock Text="本机正在使用的远程桌面与图形策略" FontSize="11" Foreground="{DynamicResource ThemeSecondary}" Margin="0,3,0,0"/></StackPanel><WrapPanel Grid.Column="1" VerticalAlignment="Center"><Button x:Name="OverviewToggle" Content="原始数据" Style="{StaticResource SectionNav}" Padding="9,5" MinHeight="30" Margin="0,0,5,0"/><Button x:Name="OverviewExport" Content="导出" Style="{StaticResource SectionNav}" Padding="9,5" MinHeight="30" Margin="0"/></WrapPanel></Grid>
-<StackPanel x:Name="OverviewDetails"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="1.12*"/></Grid.ColumnDefinitions><StackPanel Grid.Column="0"><Border Background="{DynamicResource ThemeSubtle}" CornerRadius="9" Padding="12,10" Margin="0,0,0,9"><StackPanel><TextBlock Text="远程桌面" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource ThemeAccent}" Margin="0,0,0,6"/><Grid MinHeight="32" Margin="0,1"><Grid.ColumnDefinitions><ColumnDefinition Width="1.12*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="远程桌面开关" FontSize="12" Foreground="{DynamicResource ThemeSecondary}" VerticalAlignment="Center" Margin="0,3,10,3" TextWrapping="Wrap"/><TextBlock x:Name="OvRdp" Grid.Column="1" Text="—" FontSize="12" FontWeight="Medium" TextAlignment="Right" VerticalAlignment="Center" Margin="0,3" TextWrapping="Wrap"/></Grid><Border Height="1" Background="{DynamicResource ThemeLine}"/><Grid MinHeight="32" Margin="0,1"><Grid.ColumnDefinitions><ColumnDefinition Width="1.12*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="服务状态" FontSize="12" Foreground="{DynamicResource ThemeSecondary}" VerticalAlignment="Center" Margin="0,3,10,3" TextWrapping="Wrap"/><TextBlock x:Name="OvService" Grid.Column="1" Text="—" FontSize="12" FontWeight="Medium" TextAlignment="Right" VerticalAlignment="Center" Margin="0,3" TextWrapping="Wrap"/></Grid><Border Height="1" Background="{DynamicResource ThemeLine}"/><Grid MinHeight="32" Margin="0,1"><Grid.ColumnDefinitions><ColumnDefinition Width="1.12*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="监听端口" FontSize="12" Foreground="{DynamicResource ThemeSecondary}" VerticalAlignment="Center" Margin="0,3,10,3" TextWrapping="Wrap"/><TextBlock x:Name="OvPort" Grid.Column="1" Text="—" FontSize="12" FontWeight="Medium" TextAlignment="Right" VerticalAlignment="Center" Margin="0,3" TextWrapping="Wrap"/></Grid><Border Height="1" Background="{DynamicResource ThemeLine}"/><Grid MinHeight="32" Margin="0,1"><Grid.ColumnDefinitions><ColumnDefinition Width="1.12*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="传输协议" FontSize="12" Foreground="{DynamicResource ThemeSecondary}" VerticalAlignment="Center" Margin="0,3,10,3" TextWrapping="Wrap"/><TextBlock x:Name="OvTransport" Grid.Column="1" Text="—" FontSize="12" FontWeight="Medium" TextAlignment="Right" VerticalAlignment="Center" Margin="0,3" TextWrapping="Wrap"/></Grid></StackPanel></Border><Border Background="{DynamicResource ThemeSubtle}" CornerRadius="9" Padding="12,10" Margin="0"><StackPanel><TextBlock Text="控制端" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource ThemeAccent}" Margin="0,0,0,6"/><Grid MinHeight="32" Margin="0,1"><Grid.ColumnDefinitions><ColumnDefinition Width="1.12*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="本机设备" FontSize="12" Foreground="{DynamicResource ThemeSecondary}" VerticalAlignment="Center" Margin="0,3,10,3" TextWrapping="Wrap"/><TextBlock x:Name="OvMachine" Grid.Column="1" Text="—" FontSize="12" FontWeight="Medium" TextAlignment="Right" VerticalAlignment="Center" Margin="0,3" TextWrapping="Wrap"/></Grid><Border Height="1" Background="{DynamicResource ThemeLine}"/><Grid MinHeight="32" Margin="0,1"><Grid.ColumnDefinitions><ColumnDefinition Width="1.12*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="UDP 传输策略" FontSize="12" Foreground="{DynamicResource ThemeSecondary}" VerticalAlignment="Center" Margin="0,3,10,3" TextWrapping="Wrap"/><TextBlock x:Name="OvClient" Grid.Column="1" Text="—" FontSize="12" FontWeight="Medium" TextAlignment="Right" VerticalAlignment="Center" Margin="0,3" TextWrapping="Wrap"/></Grid></StackPanel></Border></StackPanel><Border Background="{DynamicResource ThemeSubtle}" CornerRadius="9" Padding="12,10" Margin="0"><StackPanel><TextBlock Text="图形性能" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource ThemeAccent}" Margin="0,0,0,6"/><Grid MinHeight="32" Margin="0,1"><Grid.ColumnDefinitions><ColumnDefinition Width="1.12*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="GPU 硬件渲染" FontSize="12" Foreground="{DynamicResource ThemeSecondary}" VerticalAlignment="Center" Margin="0,3,10,3" TextWrapping="Wrap"/><TextBlock x:Name="OvGpu" Grid.Column="1" Text="—" FontSize="12" FontWeight="Medium" TextAlignment="Right" VerticalAlignment="Center" Margin="0,3" TextWrapping="Wrap"/></Grid><Border Height="1" Background="{DynamicResource ThemeLine}"/><Grid MinHeight="32" Margin="0,1"><Grid.ColumnDefinitions><ColumnDefinition Width="1.12*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="H.264 硬件编码" FontSize="12" Foreground="{DynamicResource ThemeSecondary}" VerticalAlignment="Center" Margin="0,3,10,3" TextWrapping="Wrap"/><TextBlock x:Name="OvEncode" Grid.Column="1" Text="—" FontSize="12" FontWeight="Medium" TextAlignment="Right" VerticalAlignment="Center" Margin="0,3" TextWrapping="Wrap"/></Grid><Border Height="1" Background="{DynamicResource ThemeLine}"/><Grid MinHeight="32" Margin="0,1"><Grid.ColumnDefinitions><ColumnDefinition Width="1.12*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="AVC444 优先" FontSize="12" Foreground="{DynamicResource ThemeSecondary}" VerticalAlignment="Center" Margin="0,3,10,3" TextWrapping="Wrap"/><TextBlock x:Name="OvChroma" Grid.Column="1" Text="—" FontSize="12" FontWeight="Medium" TextAlignment="Right" VerticalAlignment="Center" Margin="0,3" TextWrapping="Wrap"/></Grid><Border Height="1" Background="{DynamicResource ThemeLine}"/><Grid MinHeight="32" Margin="0,1"><Grid.ColumnDefinitions><ColumnDefinition Width="1.12*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="WDDM 图形驱动" FontSize="12" Foreground="{DynamicResource ThemeSecondary}" VerticalAlignment="Center" Margin="0,3,10,3" TextWrapping="Wrap"/><TextBlock x:Name="OvWddm" Grid.Column="1" Text="—" FontSize="12" FontWeight="Medium" TextAlignment="Right" VerticalAlignment="Center" Margin="0,3" TextWrapping="Wrap"/></Grid><Border Height="1" Background="{DynamicResource ThemeLine}"/><Grid MinHeight="32" Margin="0,1"><Grid.ColumnDefinitions><ColumnDefinition Width="1.12*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="帧率参数" FontSize="12" Foreground="{DynamicResource ThemeSecondary}" VerticalAlignment="Center" Margin="0,3,10,3" TextWrapping="Wrap"/><TextBlock x:Name="OvFrame" Grid.Column="1" Text="—" FontSize="12" FontWeight="Medium" TextAlignment="Right" VerticalAlignment="Center" Margin="0,3" TextWrapping="Wrap"/></Grid></StackPanel></Border></Grid></StackPanel>
+<StackPanel x:Name="OverviewDetails">
+<Grid x:Name="OverviewConfigGrid"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+<StackPanel Grid.Column="0">
+<Border Background="{DynamicResource ThemeSubtle}" CornerRadius="9" Padding="13,11" Margin="0,0,0,10"><StackPanel><TextBlock Text="远程桌面与连接" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource ThemeAccent}" Margin="0,0,0,6"/><StackPanel x:Name="OverviewConnectionRows"/></StackPanel></Border>
+<Border Background="{DynamicResource ThemeSubtle}" CornerRadius="9" Padding="13,11" Margin="0"><StackPanel><TextBlock Text="安全与会话" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource ThemeAccent}" Margin="0,0,0,6"/><StackPanel x:Name="OverviewSecurityRows"/></StackPanel></Border>
+</StackPanel>
+<StackPanel Grid.Column="2">
+<Border Background="{DynamicResource ThemeSubtle}" CornerRadius="9" Padding="13,11" Margin="0,0,0,10"><StackPanel><TextBlock Text="图形与显示" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource ThemeAccent}" Margin="0,0,0,6"/><StackPanel x:Name="OverviewGraphicsRows"/></StackPanel></Border>
+<Border Background="{DynamicResource ThemeSubtle}" CornerRadius="9" Padding="13,11" Margin="0"><StackPanel><TextBlock Text="设备与资源重定向" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource ThemeAccent}" Margin="0,0,0,6"/><StackPanel x:Name="OverviewResourcesRows"/></StackPanel></Border>
+</StackPanel>
+</Grid>
+</StackPanel>
 <TextBox x:Name="OverviewSummary" Style="{StaticResource Report}" Height="230" Visibility="Collapsed" Margin="0,8,0,0"/>
 <Grid Margin="0,9,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock x:Name="OverviewChecked" Foreground="{DynamicResource ThemeSecondary}" FontSize="11" VerticalAlignment="Center" TextWrapping="Wrap"/></Grid>
 </StackPanel></Border>
@@ -377,56 +388,204 @@ function Check-Host {
     $ui.HostNotice.Text = '监听和防火墙规则不等于端到端可达。'
     $ui.HostReport.Text = $rows -join $nl
 }
+function Add-OverviewConfigRow($panel,[string]$label,[string]$value) {
+    if ($panel.Children.Count -gt 0) {
+        $separator = New-Object Windows.Controls.Border
+        $separator.Height = 1
+        $separator.Background = $window.FindResource('ThemeLine')
+        [void]$panel.Children.Add($separator)
+    }
+    $row = New-Object Windows.Controls.Grid
+    $row.MinHeight = 31
+    $row.Margin = '0,1'
+    $labelColumn = New-Object Windows.Controls.ColumnDefinition
+    $labelColumn.Width = New-Object Windows.GridLength(1.15,[Windows.GridUnitType]::Star)
+    $valueColumn = New-Object Windows.Controls.ColumnDefinition
+    $valueColumn.Width = New-Object Windows.GridLength(1,[Windows.GridUnitType]::Star)
+    [void]$row.ColumnDefinitions.Add($labelColumn)
+    [void]$row.ColumnDefinitions.Add($valueColumn)
+    $labelText = New-Object Windows.Controls.TextBlock
+    $labelText.Text = $label
+    $labelText.FontSize = 12
+    $labelText.Foreground = $window.FindResource('ThemeSecondary')
+    $labelText.VerticalAlignment = [Windows.VerticalAlignment]::Center
+    $labelText.TextWrapping = [Windows.TextWrapping]::Wrap
+    $labelText.Margin = '0,4,10,4'
+    [Windows.Controls.Grid]::SetColumn($labelText,0)
+    [void]$row.Children.Add($labelText)
+    $valueText = New-Object Windows.Controls.TextBlock
+    $valueText.Text = if ([string]::IsNullOrWhiteSpace($value)) { '未确认' } else { $value }
+    $valueText.FontSize = 12
+    $valueText.FontWeight = [Windows.FontWeights]::Medium
+    $valueText.Foreground = $window.FindResource('ThemeText')
+    $valueText.TextAlignment = [Windows.TextAlignment]::Right
+    $valueText.VerticalAlignment = [Windows.VerticalAlignment]::Center
+    $valueText.TextWrapping = [Windows.TextWrapping]::Wrap
+    $valueText.Margin = '0,4,0,4'
+    [Windows.Controls.Grid]::SetColumn($valueText,1)
+    [void]$row.Children.Add($valueText)
+    [void]$panel.Children.Add($row)
+}
+function Get-OverviewAdvancedLabel([string]$id) {
+    if (-not $script:Advanced.Contains($id)) { return '未读取' }
+    $definition = $script:Advanced[$id]
+    $value = Get-RegValue $policy $definition.Name
+    if ($null -eq $value) { return '系统默认 / 未配置' }
+    foreach ($choice in $definition.Choices) {
+        if ($null -ne $choice[1] -and [string]$choice[1] -eq [string]$value) { return [string]$choice[0] }
+    }
+    return "自定义值：$value"
+}
+function Get-OverviewResolutionLabel {
+    $width = Get-RegValue $policy 'MaxXResolution'
+    $height = Get-RegValue $policy 'MaxYResolution'
+    if ($null -eq $width -and $null -eq $height) { return '系统默认 / 未配置' }
+    if ($null -ne $width -and $null -ne $height) { return "$width × $height" }
+    return "部分配置：$width × $height"
+}
+function Get-OverviewKeepAliveLabel {
+    $enabled = Get-RegValue $policy 'KeepAliveEnable'
+    $interval = Get-RegValue $policy 'KeepAliveInterval'
+    if ($null -eq $enabled) { return '系统默认 / 未配置' }
+    if ([int]$enabled -eq 0) { return '禁用' }
+    if ($null -eq $interval) { return '已启用 / 默认间隔' }
+    return "$interval 分钟"
+}
 function Update-Overview {
     $port = Get-RdpPort
     $deny = Get-RegValue $ts 'fDenyTSConnections'
     $svc = Get-Service TermService -ErrorAction SilentlyContinue
     $tcp = @(Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue)
     $udp = @(Get-NetUDPEndpoint -LocalPort $port -ErrorAction SilentlyContinue)
+    $est = @(Get-NetTCPConnection -LocalPort $port -State Established -ErrorAction SilentlyContinue)
     $clientValue = Get-RegValue $client 'fClientDisableUDP'
-    $clientText = if ($null -eq $clientValue) { '系统默认 / 自动' } elseif ([int]$clientValue -eq 0) { '允许 UDP' } else { '禁用 UDP / 仅 TCP' }
     $rdpText = if ($deny -eq 0) { '已启用' } elseif ($deny -eq 1) { '已禁用' } else { '未确认' }
     $serviceText = Get-ServiceLabel $svc
+    $clientText = Get-PolicyLabel 'Client' $clientValue
+    $transportValue = Get-RegValue $policy $hostFields.Transport
+    $transportText = Get-PolicyLabel 'Transport' $transportValue
     $ui.OverviewRdpMetric.Text = if ($deny -eq 0 -and $svc -and $svc.Status -eq 'Running') { '运行中' } elseif ($deny -eq 0) { '服务未运行' } else { $rdpText }
-    $ui.OvRdp.Text = $rdpText
-    $ui.OvService.Text = $serviceText
-    $ui.OvPort.Text = [string]$port
-    $ui.OvClient.Text = Get-PolicyLabel 'Client' $clientValue
-    $ui.OvMachine.Text = $env:COMPUTERNAME
-    $ui.OverviewChecked.Text = '更新时间：' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
     $ui.OverviewTcpMetric.Text = [string]$tcp.Count
     $ui.OverviewUdpMetric.Text = [string]$udp.Count
+    $ui.OverviewChecked.Text = '更新时间：' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss)'
+
+    foreach ($panelName in @('OverviewConnectionRows','OverviewGraphicsRows','OverviewSecurityRows','OverviewResourcesRows')) {
+        $ui[$panelName].Children.Clear()
+    }
+
+    $fwTcp = @(Get-NetFirewallRule -PolicyStore ActiveStore -Name 'RemoteDesktop-UserMode-In-TCP' -ErrorAction SilentlyContinue)
+    $fwUdp = @(Get-NetFirewallRule -PolicyStore ActiveStore -Name 'RemoteDesktop-UserMode-In-UDP' -ErrorAction SilentlyContinue)
+    Add-OverviewConfigRow $ui.OverviewConnectionRows '设备名称' $env:COMPUTERNAME
+    Add-OverviewConfigRow $ui.OverviewConnectionRows '远程桌面开关' $rdpText
+    Add-OverviewConfigRow $ui.OverviewConnectionRows '远程桌面服务' $serviceText
+    Add-OverviewConfigRow $ui.OverviewConnectionRows 'RDP 监听端口' ([string]$port)
+    Add-OverviewConfigRow $ui.OverviewConnectionRows 'TCP 监听端点' ([string]$tcp.Count)
+    Add-OverviewConfigRow $ui.OverviewConnectionRows 'UDP 绑定端点' ([string]$udp.Count)
+    Add-OverviewConfigRow $ui.OverviewConnectionRows '当前 TCP 会话' ([string]$est.Count)
+    Add-OverviewConfigRow $ui.OverviewConnectionRows 'RDP 传输策略' $transportText
+    Add-OverviewConfigRow $ui.OverviewConnectionRows '自动重连' (Get-OverviewAdvancedLabel 'AutoReconnect')
+    Add-OverviewConfigRow $ui.OverviewConnectionRows '连接保活' (Get-OverviewKeepAliveLabel)
+    Add-OverviewConfigRow $ui.OverviewConnectionRows 'TCP 防火墙入站' (Get-RuleLabel $fwTcp 'RemoteDesktop-UserMode-In-TCP')
+    Add-OverviewConfigRow $ui.OverviewConnectionRows 'UDP 防火墙入站' (Get-RuleLabel $fwUdp 'RemoteDesktop-UserMode-In-UDP')
+
+    $hostLabels = [ordered]@{
+        Gpu='GPU 硬件渲染'
+        Encode='H.264 硬件编码'
+        Chroma='AVC444 优先'
+        Wddm='WDDM 图形驱动'
+        Frame='帧率参数'
+    }
+    foreach ($key in $hostLabels.Keys) {
+        $path = if ($key -eq 'Frame') { $stations } else { $policy }
+        $value = Get-RegValue $path $hostFields[$key]
+        Add-OverviewConfigRow $ui.OverviewGraphicsRows $hostLabels[$key] (Get-PolicyLabel $key $value)
+    }
+    foreach ($item in @(
+        @('Compression','数据压缩策略'),
+        @('ImageQuality','自适应图形质量'),
+        @('VisualExperience','图形体验'),
+        @('ColorLimit','最大色深'),
+        @('MonitorLimit','最大显示器数量')
+    )) {
+        Add-OverviewConfigRow $ui.OverviewGraphicsRows $item[1] (Get-OverviewAdvancedLabel $item[0])
+    }
+    Add-OverviewConfigRow $ui.OverviewGraphicsRows '分辨率上限' (Get-OverviewResolutionLabel)
+
+    foreach ($item in @(
+        @('Nla','网络级别身份验证（NLA）'),
+        @('SecurityLayer','安全层'),
+        @('Encryption','连接加密级别'),
+        @('PromptPassword','始终要求密码'),
+        @('IdleLimit','空闲会话时限'),
+        @('ActiveLimit','活动会话时限'),
+        @('DisconnectedLimit','断开会话保留时间'),
+        @('EndOnLimit','会话超时处理')
+    )) {
+        Add-OverviewConfigRow $ui.OverviewSecurityRows $item[1] (Get-OverviewAdvancedLabel $item[0])
+    }
+
+    Add-OverviewConfigRow $ui.OverviewResourcesRows '本机 RDP 客户端 UDP' $clientText
+    foreach ($item in @(
+        @('Clipboard','剪贴板'),
+        @('Drive','磁盘映射'),
+        @('Printer','打印机'),
+        @('Audio','音频播放'),
+        @('Mic','麦克风'),
+        @('Camera','摄像头'),
+        @('Com','COM 端口'),
+        @('SmartCard','智能卡'),
+        @('Pnp','即插即用设备')
+    )) {
+        Add-OverviewConfigRow $ui.OverviewResourcesRows $item[1] (Get-OverviewAdvancedLabel $item[0])
+    }
+
     $rows = @(
         "检查时间：$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')",
         "设备：$env:COMPUTERNAME",
-        "RDP 服务开关：$rdpText",
+        "远程桌面开关：$rdpText",
         "TermService：$serviceText",
         "监听端口：$port",
         "TCP 监听端点：$($tcp.Count)",
         "UDP 绑定端点：$($udp.Count)",
+        "当前 TCP 会话：$($est.Count)",
+        "RDP 传输策略：$transportText",
         "客户端 UDP 策略：$clientText",
+        "TCP 防火墙入站：$(Get-RuleLabel $fwTcp 'RemoteDesktop-UserMode-In-TCP')",
+        "UDP 防火墙入站：$(Get-RuleLabel $fwUdp 'RemoteDesktop-UserMode-In-UDP')",
         '',
-        '=== 被控端图形与传输参数 ==='
+        '=== 图形与显示 ==='
     )
-    foreach ($key in $hostFields.Keys) {
+    foreach ($key in $hostLabels.Keys) {
         $path = if ($key -eq 'Frame') { $stations } else { $policy }
         $value = Get-RegValue $path $hostFields[$key]
-        $label = switch ($key) {
-            'Transport' { 'RDP 传输协议' }
-            'Gpu' { 'GPU 硬件渲染' }
-            'Encode' { 'H.264 硬件编码' }
-            'Chroma' { 'AVC444 优先' }
-            'Wddm' { 'WDDM 驱动' }
-            'Frame' { 'DWM 帧间隔' }
-        }
-        $display = if ($null -eq $value) { '系统默认 / 未配置' } else { [string]$value }
-        $ui[('Ov' + $key)].Text = Get-PolicyLabel $key $value
-        $rows += "$($label) [$($hostFields[$key])]：$display"
+        $rows += "$($hostLabels[$key]) [$($hostFields[$key])]：$(Get-PolicyLabel $key $value)"
+    }
+    foreach ($item in @(@('Compression','数据压缩策略'),@('ImageQuality','自适应图形质量'),@('VisualExperience','图形体验'),@('ColorLimit','最大色深'),@('MonitorLimit','最大显示器数量'))) {
+        $definition = $script:Advanced[$item[0]]
+        $rows += "$($item[1]) [$($definition.Name)]：$(Get-OverviewAdvancedLabel $item[0])"
+    }
+    $rows += "分辨率上限：$(Get-OverviewResolutionLabel)"
+    $rows += ''
+    $rows += '=== 安全与会话 ==='
+    foreach ($item in @(@('Nla','网络级别身份验证（NLA）'),@('SecurityLayer','安全层'),@('Encryption','连接加密级别'),@('PromptPassword','始终要求密码'),@('IdleLimit','空闲会话时限'),@('ActiveLimit','活动会话时限'),@('DisconnectedLimit','断开会话保留时间'),@('EndOnLimit','会话超时处理'))) {
+        $definition = $script:Advanced[$item[0]]
+        $rows += "$($item[1]) [$($definition.Name)]：$(Get-OverviewAdvancedLabel $item[0])"
     }
     $rows += ''
+    $rows += '=== 设备与资源重定向 ==='
+    $rows += "本机 RDP 客户端 UDP：$clientText"
+    foreach ($item in @(@('Clipboard','剪贴板'),@('Drive','磁盘映射'),@('Printer','打印机'),@('Audio','音频播放'),@('Mic','麦克风'),@('Camera','摄像头'),@('Com','COM 端口'),@('SmartCard','智能卡'),@('Pnp','即插即用设备'))) {
+        $definition = $script:Advanced[$item[0]]
+        $rows += "$($item[1]) [$($definition.Name)]：$(Get-OverviewAdvancedLabel $item[0])"
+    }
+    $rows += ''
+    $rows += '=== 连接策略补充 ==='
+    $rows += "自动重连：$(Get-OverviewAdvancedLabel 'AutoReconnect')"
+    $rows += "连接保活：$(Get-OverviewKeepAliveLabel)"
     $rows += '提示：监听端点数量不代表公网/局域网端到端可达；UDP 绑定也不代表当前 RDP 会话正在使用 UDP。'
     $ui.OverviewSummary.Text = $rows -join $nl
 }
+
 function Read-Events($log,$ids) {
     try { @(Get-WinEvent -FilterHashtable @{LogName=$log; Id=$ids; StartTime=(Get-Date).AddHours(-24)} -MaxEvents 80) }
     catch { if ($_.FullyQualifiedErrorId -like 'NoMatchingEventsFound*') { @() } else { throw } }
