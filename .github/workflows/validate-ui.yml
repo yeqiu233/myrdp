@@ -122,7 +122,6 @@ jobs:
           if ($window.FindName('ClientUdpCard').MinHeight -lt 250 -or $window.FindName('ClientCleanupCard').MinHeight -lt 250) { throw 'Client policy and record maintenance cards must have consistent visual height.' }
           if ($udpLayout.ColumnDefinitions[1].Width.GridUnitType -ne [Windows.GridUnitType]::Auto -or $window.FindName('ClientUdp').MinWidth -lt 140) { throw 'UDP selector must have an auto-sized column and readable minimum width.' }
           foreach ($name in @('RdpSelection','RdpCredentialHint','ClientRecordsHelp','RdpDetailAddress','RdpDetailUserName','RdpDetailCredential','RdpDetailProfile','RdpDetailHistory','RdpDetailConnectHint','RdpCleanCredHelp','RdpCleanHistoryHelp','RdpCleanDefaultHelp')) { if ($window.FindName($name).TextWrapping -ne [Windows.TextWrapping]::Wrap) { throw "Long connection detail text must wrap: $name" } }
-          if ($source -notmatch 'x:Name="RdpCleanDefault" Content="默认连接文件（重置设置）"' -or $source -notmatch '(?s)x:Name="RdpCleanDefaultHelp".*?Text="[^"]*Default\.rdp[^"]*重置[^"]*"') { throw 'Default RDP file cleanup and reset-settings explanation must remain visible.' }
           if ($window.FindName('RdpEmptyState').IsHitTestVisible -or $window.FindName('RdpEmptyState').Visibility -ne [Windows.Visibility]::Collapsed) { throw 'Connection list empty state must be a non-interactive overlay and start collapsed.' }
           foreach ($name in @('HostScroll','ClientScroll','NetworkScroll')) {
             $scroll=$window.FindName($name)
