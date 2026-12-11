@@ -466,20 +466,20 @@ function Update-ClientReportSummary {
         $summary='暂无检测结果。请先选择一项网络检测。'
     } elseif ($raw -match '^(正在检测|正在测试)') {
         $summary=$raw.Trim()
-    } elseif ($raw -match '(?im)via DERP\\(([^)]+)\\)') {
+    } elseif ($raw -match '(?im)via DERP\(([^)]+)\)') {
         $summary='当前通过 Tailscale DERP 中继连接，节点：'+$Matches[1]+'。'
     } elseif ($raw -match '(?im)via ([0-9.]+):([0-9]+)') {
         $summary='已检测到 Tailscale 点对点直连路径：'+$Matches[1]+'。'
-    } elseif ($raw -match '(?im)\\bUDP:\\s*true') {
-        $nearest=if($raw -match '(?im)Nearest DERP:\\s*([^\\r\\n]+)'){$Matches[1].Trim()}else{''}
+    } elseif ($raw -match '(?im)\bUDP:\s*true') {
+        $nearest=if($raw -match '(?im)Nearest DERP:\s*([^\r\n]+)'){$Matches[1].Trim()}else{''}
         $summary=if($nearest){'UDP 网络能力可用；最近 DERP 节点：'+$nearest+'。注意：UDP 可用不等于当前连接已建立点对点直连。'}else{'UDP 网络能力可用；这不代表当前连接已经建立点对点直连。'}
-    } elseif ($raw -match '(?im)\\bUDP:\\s*false') {
+    } elseif ($raw -match '(?im)\bUDP:\s*false') {
         $summary='当前网络的 UDP 探测未通过，Tailscale 可能需要使用 DERP 中继。'
     } elseif ($raw -match '(?im)TCP 握手：成功') {
         $summary='目标 TCP 端口可以连接；这不代表 RDP 身份验证或 UDP 会话已经成功。'
     } elseif ($raw -match '(?im)TCP 握手：失败|检测失败|连接超时') {
         $summary='检测未通过或发生超时，请展开详细输出查看原因。'
-    } elseif ($raw -match '(?im)往返延迟：([0-9]+)\\s*ms') {
+    } elseif ($raw -match '(?im)往返延迟：([0-9]+)\s*ms') {
         $summary='目标 ICMP 往返延迟：'+$Matches[1]+' ms。ICMP 结果不等同于 RDP UDP 延迟。'
     } elseif ($raw -match '(?im)解析目标：') {
         $summary='DNS 解析已完成，解析地址请展开详细输出查看。'

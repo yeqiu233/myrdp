@@ -140,7 +140,7 @@ jobs:
           if ($source -match 'Remove-LocalUser|Remove-CimInstance|Disable-LocalUser') { throw 'Unexpected local account management operation.' }
           # Non-destructive smoke tests: execute only whitelisted UI/formatting functions.
           $ast = [System.Management.Automation.Language.Parser]::ParseFile($path,[ref]$tokens,[ref]$errors)
-          $wanted = @('Add-Options','Select-Value','Test-RdpAddress','Initialize-Profile','Initialize-ProfileExtras','Get-ProfileDefaults','Set-ProfileEditor','Get-ConnectionProfileLines','Draw-Trend','Start-SamplerJob','Read-SamplerJob','Show-Metric','Update-NetSample','Update-LiveSample','Get-SchemeValues','Preview-Scheme','Replace-LocalFile','Get-EditablePolicyValues','Get-DirtyCount','Apply-Theme','Read-CurrentSessionDisplay','Protect-DiagnosticText','Get-DiagnosticReportText','Update-PageHeader','Test-RdpAddress','Get-ConnectionProfileLines')
+          $wanted = @('Add-Options','Select-Value','Test-RdpAddress','Initialize-Profile','Initialize-ProfileExtras','Get-ProfileDefaults','Set-ProfileEditor','Get-ConnectionProfileLines','Draw-Trend','Start-SamplerJob','Read-SamplerJob','Show-Metric','Update-NetSample','Update-ClientReportSummary','Update-LiveSample','Get-SchemeValues','Preview-Scheme','Replace-LocalFile','Get-EditablePolicyValues','Get-DirtyCount','Apply-Theme','Read-CurrentSessionDisplay','Protect-DiagnosticText','Get-DiagnosticReportText','Update-PageHeader','Test-RdpAddress','Get-ConnectionProfileLines')
           foreach ($fn in $ast.FindAll({param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst]},$true)) {
             if ($wanted -contains $fn.Name) { . ([scriptblock]::Create($fn.Extent.Text)) }
           }
@@ -176,6 +176,17 @@ jobs:
           Update-NetSample ([pscustomobject]@{Ms=18;Status='Success';Time=(Get-Date)})
           Update-NetSample ([pscustomobject]@{Ms=$null;Status='TimedOut';Time=(Get-Date)})
           if ($ui.NetCount.Text -ne '3' -or $ui.NetJitter.Text -notmatch '6') { throw 'Network sample calculation failed.' }
+          $ui.ClientReport.Text='tailscale ping test via DERP(hkg) in 20ms'
+          Update-ClientReportSummary
+          if ($ui.ClientReportSummary.Text -notmatch 'DERP 中继') { throw 'Tailscale DERP summary failed.' }
+          $ui.ClientReport.Text="tailscale netcheck
+UDP: true
+Nearest DERP: HN_ZengZhou"
+          Update-ClientReportSummary
+          if ($ui.ClientReportSummary.Text -notmatch 'UDP 网络能力可用' -or $ui.ClientReportSummary.Text -notmatch '不等于当前连接') { throw 'Tailscale UDP netcheck summary failed.' }
+          $ui.ClientReport.Text='pong from peer via 100.114.78.4:41641 in 5ms'
+          Update-ClientReportSummary
+          if ($ui.ClientReportSummary.Text -notmatch '点对点直连路径') { throw 'Tailscale direct path summary failed.' }
           $script:LiveSamples=@(); $script:OverlayText=$null
           Update-LiveSample ([pscustomobject]@{Fps=60;Input=60;ServerDrops=0;NetworkDrops=2;ClientDrops=0;TcpRtt=10;UdpRtt=$null;TcpBw=100;UdpBw=$null;Cpu=20;Memory=30;Gpu=10;Encoder=5;Decoder=0;InputDelay=1;EncodeTime=3})
           if ($ui.LiveFps.Text -ne '60' -or $ui.LiveAdvice.Text -notmatch '\u7f51\u7edc') { throw 'Live sample display failed.' }
