@@ -1,5 +1,5 @@
 ﻿# MyRDP
-$script:AppVersion = '1.1.37'
+$script:AppVersion = '1.1.38'
 $script:AppIconPngBase64 = 'iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAMAAABrrFhUAAAAYFBMVEUBXuYAAAAQl/bv9fsAN9AAM7ZKsfRSy/oERbqt0vMAb/sAGfONsekM7v0Fp/xKc8gBa/IAXO4VyPwAI7UFk/YAMtkAXa4AMt0HmfkZy/kayvgAAH8Af38AuLhJcL5V6f8+7jkTAAAAIHRSTlP8APz9/Pz8/Pz8Bwv9CxH8ZZ71A2tZA5mhm1oCAgP9BLDblFoAAA0bSURBVHja7Z0Je6M4DIbFWcAkJE3vvf7/v1yuhNO2ZMsGOtGz25lpk5TvtSTLF0Dwhxs8ATwBPAE8ATwBPAE8ATwBPAE8ATi00+irzoT4dQBOvQV/JoDTw3AuMAIgfgGAh/aRF5zWVIvVvx8ewGlko28sXzZSfUQAtaaiqP9b2Ol8t/E3lq87r3+7t4/+/+IsVn7FpgBEfen/nYJtrQZTiA0AiNP5Lv18ItuZaEVxebssrdbeX0JhBsEUQC8eTj8/39+vcgt5Ddbs+nXpMJgwAEP5beD/fDvSiVA9t6+3898tAw8Amsb/rxcfOjdAW/jWOAIRAR1A2/jffsST9PcMiAjAoPV/vvfW9mMEXzQEQI79Hz/iDfW36aC+yrNwAeDctf4+m36CoMkF7ADq5m9jf/fyewS4PhEP4J/O+/fQ5aEM6QRoAKfg/P16JADwdsMQAHT4n5zXPHUKB04LCwQBHIB6APvjVj44saKtWuwBdPrD12O4/tguWgKA0/99nNAnEgCs/tdD6m8IfAg7AOLsVj84tje1DwAi/3+/HrPx7+MjZV8A+v7/57itf4+CwhyAK/1t23gCAKp6AHT6T68HbnsEAdCMf86vvwEAnKXDY9AMgL5ff4H8tjM0AeAqAMC/SYNABeBUuAkA2MJkS0jguweAjewqqYdAueD3e/TXLiAKIgAHJSBsaNeACKB2gPAX6ZflQVA4wNfvAnClATgF52PqD0uSC4DCAV4P2fhpRHIB8OMAHj09j0KKC4DUAX6OqT+MopxSC8g94OuYyS+P8lzhAlgArBHgU39Z689zwtQIyCLgjWmpw3/7Nxai06DMA/45Yr+fRr3+PE9DSQwIFICCJwK8qg/zQf5LYyFqXgDcRoDX9s+1+tEAmPoA79VuqpbfJAFUCJwOGAEDgVp+qhgRnXwB2GbEE6r1L4tBcJUCthrzpTUAyiKJEwAe5S67O2n8r1cC4GIqwF/Z11g5dwHle+ZZEBx0Ar70R71NK1/N75+XQsCdA32WvesEaBNjwFkH+q57H5byAuAaCjpQqjQUhgsCwBkB4CWPuKxEhrre+ADoekE+9foYDvGfk/oCELGbPw+4MgCIIr8E0rKxPC8fVlf85cSF2u+CJwB55JuA1jNIyyPCEkDqRH9UWvQOqVcAkSMz7x8p+hlCYBR5HGbUjMPwP8qJ77MFMDjei9rS3rRng8xjgGWJlAzg3mT5C8LSFauzyCoBREFfUgt/lwDI0nWfmKPTfnpIAKE1AJt86RsAXj4eQBkZDX83AYBXjwHAOxp0DyCdAwgtAexrLKAFQPF+FADm0aAVgPFEFIf3H8wDpjNxVl0fLQmW05JRWoO6HQvMpyIRAJATZyUqtcepzcBpEwC4WUMsAL464GYEALQADFp/0sHrPThn0L/YKAWr5+Te5BO8EgDG8gkAmsEfefRnkARFQQZgFPt0AJ5GgysAQA4gpQOA6UceAACoAJBT3/yU/O4ABBMAskxk2vFJRzn7BCBPxUbd3upymW8AZwIARV+U1tFPz3wqANnBAPCo3wDABz+AkAVAkmVHygHUIY98tbycf+KwBFbW/9ouBNT1aEiUH2rnumYjPp6xjwUAwADg2CpRTsa4FrNdvgFgxet2ikwA2E34cQIAFgCYmyTgAHDVCdgkCCwACLv9tAAsh8H8ANg2SY0BMMx77wcAEAHc+7/VtWM2ApgZISWAEgsAiACaQqixxf6YMYFqew/AAgAygGwVAMSTpaHDhACAoQdo1gXzgwAAXgCG+4G2AwAmADIFgBGBnQDI+TYJowAM6yKeZoVtAIADAKNyYR+9QM63RxwJAHhiwDkAsAOAKZh2DQDsAGAWB3MPAC6GAIwuadwN+lgbdAbA9JImdYByaZAHgHACwOKS0j0CABoAq0vCVIKTJJBuCmBRB1gPT44JIOI7GJZ7BlCwhADfUt49svU5YF8AxlmAQ/8+AAgCAPYzMwcBkLoCkB4kBMAVgOogSRByRwCy7CAAwKkDHAFA6i4FegFwswXgoiMoswwJIM+3B8DvA2mC0Q/9ahFsHALsCNIMpx8o2+LlAD44ALQQBqu6r72t9BNlVf1brRpkSZJkhwTQWTZY0tsCQF7nOIVNEMghZEwACl4ASxRr/WQ+Vji3JEuZ8ipiK7kzAIOcau3KhjBPlvJ5j+HHWwNY1dPr7lx+qp+7tKz85oAxgY5CruzoHvp7IpmDYdVmAOQO0LhAn/FmMeBiaLFFCGTaCqFq8/tEfyLF5e62PI4AZOhBYj71AEcjq9i7BxA8eZwBK6Ymn+2oKmPvOcCo8B9FQI48jK7elZnrs4ArDzAEUKJuyJEiD+UOB613DQCGoU/CejcCCBGrZ7gdInQAqYkDPADkaP2ajSkPALFvAPc7fukshWQ0fsJ4AEH/EAMqAMLVYCjBWdv0WVc56gHgjyZhAMSxSwCjgjBZ1vzZZMDb1UQ6AKRbkbSmBlDrdwzgLrAej1RVlSUy/Q+nUeUA2nFcPYC4Mece0OrrbwBYJRr9SgB43x+tTioAxC2BxY2F2UNgyIdrAGA64SMHQHb+GYCkQxBP298XgH7Lf5qsND4GAO02PDIAd8Vj/R6SoBLAfL5vHYCx/DGAJBkDiB/mBcD9OR/JaKKoS/t6AKmF/DUAM4PYC4Du/E+awdznlQDIt+EBJYB1AjHiCRMMAPoFD22fMQKQvtDvxCAFkEkBgB8PwC5i3gGkLymDfAyAeFcAHh4QUu9BIvlAbQ6IYyHEDj0gJLS96vMQAAIlgPaH1gAicwCWxxFRIeDeA4wBWB9HnQBINssBhgAYTuMiAAh/AEoSAJZHNkwBJBv3AjkFAM8jKxAAhIdCqERv7CcBADKANQI3DwDQdz2PKQAAWDzgwwMA9PGmGHMMk7IjGxUCwhsArQvgASB/MQLAzQeAFHnIMcECADMAyVYeAMijzlgAcDgAJY4AEgAcDwDgtuwk3GfR9wMgRe1dS7jPos8BrBAo/ACY7pgoR/tIq2qlv2Q7i8/hAfrF0ZBMQLatI+I+iq33ABH8ZQkgJKcBqf5SBcAm91gBUIcA4cJyCwCWyVcJwCoHkK4tNQRg3/u48gDy5eUGADi6X0ceYHGPGDwA2B6AWAdgdoUxSPbCTwAAh3jHAFw8WfWxLgBcn8uSA9YAWLvo9Cru1/e4qzSP/sftlmxzQCHXz+YBk11iXHcMzR0B4H6Ybu8EAwAmAnnEMhj6ew6A+WnCjygYtsryPL1weTrBDMBpBoD/ccoPAK4O48sjALM/QEwAuHie9CMPOjqJXcr1fyIWRuokcHWqH4aewNEjbFUAChIAN/qHGKg8O0D8jjg8PaqFXT1fvs+DMSSlXweoASA84HwH4OqB8qN9ew4IqPTXnQAqBArH+h8A6v6KuScoM5X+eS+4DqDvBjzobzNhxugEZZUkSgAfGABdFnSofyDQb6yHSmL/rsBJZS+uhhPsMgCfAWJxtMuCTvUPCHTnK8pFiRhlmHMZki1S805ACqDgmqVE+oD0fEm+dsMZcwDzHCgBIIJz6MkDNASy1WNXNgAEBkDdEX451o90gXT1bgzGAOZ1oBSA8ol73C6gQpCrTqKbpAAkALFIAu7kqwhUylKXrH8ZATIANagvX+2/RqA7elWl0t6+m1Si6l9GgBTAxzQNAjgmMGVQEkc9OPmNA3xgAQSnwq3+BYBYnflk53Ap+uNFAKwvji4fPQt+CRBuHEDSv0yBCgBjF/Cjf2BgMPeF0T8/KqAOgcEFAPwB6BCU5KkPYwdQABDFeQP9LYLMIgkSHUABoHUBcGixwgeko8PpjdhIAbAYB+kAtLXAVgTMLKZmAB2AYhMAsQv56xlADaCZFwm3ABDzy6+LwFtABiCKYgv5RgQ0+usAMACwtk7sQ38Ss+t/D0RgAGCYIPfrAGQXiLUBINGvA1ATuG4CgIIg1ltQmAIQH8UV9o0AoX+9B0QBWG4W8AcAwSBGmZAGAAKAq0QYA+7irdU3+m+BBQA3BGKK2ahXdABYALwE4rt8GoMpBsrb3lXtjwPASsBIu4V1/i/PgigAjARiz9bnP1sADYHrEQEItf/jATQjqcvhAHyK9RGgCQDTuwxuSeA9UOZ/IoB2teh6rOb/0OunALAPg9hv898woigAmjAoLocAUDe/EAE7gNYJLOLAo3x99jMD0DiBOQKP8kXgCED92Q2CC1W5N/nvJPkmADoEJDfwGfo0+WYA+spSFJfrjgh8vou/yPJNATx+UVFDuG4u/7MWLx53AvMEoFF/K+6z58Vl3d4vF6GwQuDtfd3EfZwjbsJEhA2AVvtNFMHGJm63QgjDNwPD769bUtGUt87aV9zE7aP+MvrJ48/+Zf2rHn/vXli7WDH6ef/P9q1CGGvnArAEMpC5/71XMs6hS4zz79op2w6AfDCFJYd+x7EA7NO2BuDFzXftAVsT2D4ExB/vAeIZAn82gI3D5tkNPgEc08TTA54AngCeADjsf2bR5FyQ5OXcAAAAAElFTkSuQmCC'
 $ErrorActionPreference = 'Stop'
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
@@ -88,19 +88,20 @@ $nl = [Environment]::NewLine
 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="16"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
 <Grid x:Name="ClientRecordsMain" Grid.Row="0" HorizontalAlignment="Stretch">
 <Grid.ColumnDefinitions><ColumnDefinition Width="1.08*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="0.96*"/></Grid.ColumnDefinitions>
-<Border x:Name="ClientRecordsLeft" Grid.Column="0" VerticalAlignment="Stretch" Padding="0" Margin="0" MinHeight="440">
+<Border x:Name="ClientRecordsLeft" Grid.Column="0" VerticalAlignment="Stretch" Padding="0" Margin="0" MinHeight="360">
 <Grid>
-<Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-<DockPanel Grid.Row="0" LastChildFill="True" Margin="0,0,0,12">
-<Button DockPanel.Dock="Right" x:Name="RdpRefresh" Content="刷新" Margin="0" VerticalAlignment="Center"/>
-<StackPanel VerticalAlignment="Center"><TextBlock Text="连接记录" Style="{StaticResource Heading}" Margin="0"/><TextBlock Text="选择一台电脑，查看连接信息或直接启动远程桌面。" Style="{StaticResource Hint}"/></StackPanel>
+<Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+<DockPanel Grid.Row="0" LastChildFill="True" Margin="0,0,0,10">
+<Button DockPanel.Dock="Right" x:Name="RdpRefresh" Content="刷新" Margin="0" VerticalAlignment="Center" Height="34" MinWidth="64" Padding="10,5"/>
+<TextBlock DockPanel.Dock="Right" x:Name="RdpRecordsStatus" Text="正在读取连接记录…" Style="{StaticResource Hint}" VerticalAlignment="Center" TextAlignment="Right" TextWrapping="Wrap" MaxWidth="190" Margin="0,0,12,0"/>
+<StackPanel VerticalAlignment="Center"><TextBlock Text="连接记录" Style="{StaticResource Heading}" Margin="0"/><TextBlock Text="选择电脑，查看信息或直接连接。" Style="{StaticResource Hint}"/></StackPanel>
 </DockPanel>
 <DockPanel Grid.Row="1" Margin="0,0,0,10">
-<Button DockPanel.Dock="Right" x:Name="ProfileNew" Content="＋ 新建连接" Style="{StaticResource Primary}" Margin="8,0,0,0"/>
-<TextBox x:Name="ProfileSearch" ToolTip="搜索电脑名称、远程地址或登录账号" Height="38" VerticalContentAlignment="Center"/>
+<Button DockPanel.Dock="Right" x:Name="ProfileNew" Content="＋ 新建连接" Style="{StaticResource Primary}" Margin="8,0,0,0" Height="34" MinWidth="98" Padding="12,5"/>
+<TextBox x:Name="ProfileSearch" ToolTip="搜索电脑名称、远程地址或登录账号" Height="36" VerticalContentAlignment="Center"/>
 </DockPanel>
-<Grid Grid.Row="2">
-<DataGrid x:Name="RdpGrid" MinHeight="310" VerticalAlignment="Stretch" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeColumns="True" CanUserReorderColumns="False" SelectionMode="Single" SelectionUnit="FullRow" HeadersVisibility="Column" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{DynamicResource ThemeLine}" BorderBrush="{DynamicResource ThemeLine}" Background="{DynamicResource ThemeSurface}" RowBackground="{DynamicResource ThemeSurface}" AlternatingRowBackground="{DynamicResource ThemeSubtle}" RowHeight="44" ColumnHeaderHeight="40" FontSize="12">
+<Grid Grid.Row="2" Height="260">
+<DataGrid x:Name="RdpGrid" Height="260" MinHeight="260" VerticalAlignment="Top" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeColumns="True" CanUserReorderColumns="False" SelectionMode="Single" SelectionUnit="FullRow" HeadersVisibility="Column" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{DynamicResource ThemeLine}" BorderBrush="{DynamicResource ThemeLine}" Background="{DynamicResource ThemeSurface}" RowBackground="{DynamicResource ThemeSurface}" AlternatingRowBackground="{DynamicResource ThemeSubtle}" RowHeight="44" ColumnHeaderHeight="40" FontSize="12">
 <DataGrid.ColumnHeaderStyle><Style TargetType="DataGridColumnHeader"><Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Padding" Value="6,0"/><Setter Property="FontWeight" Value="SemiBold"/></Style></DataGrid.ColumnHeaderStyle>
 <DataGrid.Columns>
 <DataGridTemplateColumn Header="名称 / 备注" Width="1.05*" MinWidth="95">
@@ -122,42 +123,41 @@ $nl = [Environment]::NewLine
 <TextBlock Text="点击“新建连接”添加第一台远程设备。" x:Name="RdpEmptyStateHint" Style="{StaticResource Hint}" TextAlignment="Center" Margin="0,6,0,0"/>
 </StackPanel>
 </Grid>
-<TextBlock Grid.Row="3" x:Name="RdpRecordsStatus" Text="正在读取连接记录…" Style="{StaticResource Hint}" Margin="0,10,0,0"/>
 </Grid>
 </Border>
-<Border x:Name="ClientRecordsRight" Grid.Column="2" Background="{DynamicResource ThemeSubtle}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="12" Padding="18" VerticalAlignment="Stretch" MinHeight="440">
+<Border x:Name="ClientRecordsRight" Grid.Column="2" Background="{DynamicResource ThemeSubtle}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="12" Padding="14" VerticalAlignment="Stretch" MinHeight="360">
 <Grid VerticalAlignment="Center">
 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
 <StackPanel Grid.Row="0" HorizontalAlignment="Center">
-<TextBlock Text="所选设备" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource ThemeSecondary}" TextAlignment="Center" Margin="0,0,0,6"/>
-<TextBlock x:Name="RdpSelection" Text="尚未选择设备" FontSize="20" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" HorizontalAlignment="Center"/>
-<TextBlock x:Name="RdpCredentialHint" Text="从左侧选择一条记录，查看账号、凭据和连接配置。" Style="{StaticResource Hint}" Margin="0,5,0,0" TextAlignment="Center" TextWrapping="Wrap" HorizontalAlignment="Center"/>
+<TextBlock Text="所选设备" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource ThemeSecondary}" TextAlignment="Center" Margin="0,0,0,4"/>
+<TextBlock x:Name="RdpSelection" Text="尚未选择设备" FontSize="19" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" HorizontalAlignment="Center"/>
+<TextBlock x:Name="RdpCredentialHint" Text="选择设备查看连接信息。" Style="{StaticResource Hint}" Margin="0,4,0,0" TextAlignment="Center" TextWrapping="Wrap" HorizontalAlignment="Center"/>
 </StackPanel>
-<Border Grid.Row="1" Height="1" Background="{DynamicResource ThemeLine}" Margin="0,16,0,12"/>
+<Border Grid.Row="1" Height="1" Background="{DynamicResource ThemeLine}" Margin="0,10,0,8"/>
 <Grid x:Name="RdpDetailGrid" Grid.Row="2" HorizontalAlignment="Stretch">
 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-<Border Grid.Row="0" Grid.Column="0" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="9" Padding="10,9" Margin="4" MinHeight="76">
-<StackPanel VerticalAlignment="Center"><TextBlock Text="远程地址" Style="{StaticResource Hint}" TextAlignment="Center" Margin="0,0,0,5"/><TextBlock x:Name="RdpDetailAddress" Text="—" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="42" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/></StackPanel>
+<Border Grid.Row="0" Grid.Column="0" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="9" Padding="8,7" Margin="3" MinHeight="64">
+<StackPanel VerticalAlignment="Center"><TextBlock Text="远程地址" Style="{StaticResource Hint}" TextAlignment="Center" Margin="0,0,0,4"/><TextBlock x:Name="RdpDetailAddress" Text="—" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="40" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/></StackPanel>
 </Border>
-<Border Grid.Row="0" Grid.Column="1" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="9" Padding="10,9" Margin="4" MinHeight="76">
-<StackPanel VerticalAlignment="Center"><TextBlock Text="登录账号" Style="{StaticResource Hint}" TextAlignment="Center" Margin="0,0,0,5"/><TextBlock x:Name="RdpDetailUserName" Text="—" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="42" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/></StackPanel>
+<Border Grid.Row="0" Grid.Column="1" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="9" Padding="8,7" Margin="3" MinHeight="64">
+<StackPanel VerticalAlignment="Center"><TextBlock Text="登录账号" Style="{StaticResource Hint}" TextAlignment="Center" Margin="0,0,0,4"/><TextBlock x:Name="RdpDetailUserName" Text="—" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="40" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/></StackPanel>
 </Border>
-<Border Grid.Row="1" Grid.Column="0" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="9" Padding="10,9" Margin="4" MinHeight="76">
-<StackPanel VerticalAlignment="Center"><TextBlock Text="凭据状态" Style="{StaticResource Hint}" TextAlignment="Center" Margin="0,0,0,5"/><TextBlock x:Name="RdpDetailCredential" Text="—" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap"/></StackPanel>
+<Border Grid.Row="1" Grid.Column="0" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="9" Padding="8,7" Margin="3" MinHeight="64">
+<StackPanel VerticalAlignment="Center"><TextBlock Text="凭据状态" Style="{StaticResource Hint}" TextAlignment="Center" Margin="0,0,0,4"/><TextBlock x:Name="RdpDetailCredential" Text="—" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap"/></StackPanel>
 </Border>
-<Border Grid.Row="1" Grid.Column="1" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="9" Padding="10,9" Margin="4" MinHeight="76">
-<StackPanel VerticalAlignment="Center"><TextBlock Text="连接配置" Style="{StaticResource Hint}" TextAlignment="Center" Margin="0,0,0,5"/><TextBlock x:Name="RdpDetailProfile" Text="—" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap"/></StackPanel>
+<Border Grid.Row="1" Grid.Column="1" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="9" Padding="8,7" Margin="3" MinHeight="64">
+<StackPanel VerticalAlignment="Center"><TextBlock Text="连接配置" Style="{StaticResource Hint}" TextAlignment="Center" Margin="0,0,0,4"/><TextBlock x:Name="RdpDetailProfile" Text="—" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap"/></StackPanel>
 </Border>
-<Border x:Name="RdpDetailHistoryTile" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="9" Padding="10,9" Margin="4" MinHeight="66">
-<StackPanel VerticalAlignment="Center"><TextBlock Text="历史记录" Style="{StaticResource Hint}" TextAlignment="Center" Margin="0,0,0,5"/><TextBlock x:Name="RdpDetailHistory" Text="—" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap"/></StackPanel>
+<Border x:Name="RdpDetailHistoryTile" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="9" Padding="8,6" Margin="3" MinHeight="54">
+<StackPanel VerticalAlignment="Center"><TextBlock Text="历史记录" Style="{StaticResource Hint}" TextAlignment="Center" Margin="0,0,0,3"/><TextBlock x:Name="RdpDetailHistory" Text="—" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap"/></StackPanel>
 </Border>
 </Grid>
-<StackPanel Grid.Row="3" HorizontalAlignment="Center" Margin="0,12,0,0">
-<TextBlock x:Name="RdpDetailConnectHint" Text="选择记录后显示连接提示。" Style="{StaticResource Hint}" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+<StackPanel Grid.Row="3" HorizontalAlignment="Center" Margin="0,8,0,0">
+<TextBlock x:Name="RdpDetailConnectHint" Text="选择设备后可查看详情并连接。" Style="{StaticResource Hint}" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,6" MaxWidth="320"/>
 <WrapPanel HorizontalAlignment="Center">
-<Button x:Name="RdpConnectSelected" Content="连接" Style="{StaticResource Primary}" IsEnabled="False" MinWidth="108"/>
-<Button x:Name="RdpUseAddress" Content="编辑配置" IsEnabled="False" MinWidth="108" Margin="0,0,0,8"/>
+<Button x:Name="RdpConnectSelected" Content="连接" Style="{StaticResource Primary}" IsEnabled="False" MinWidth="84" Height="34" Padding="12,5" Margin="0,0,6,0"/>
+<Button x:Name="RdpUseAddress" Content="编辑配置" IsEnabled="False" MinWidth="84" Height="34" Padding="12,5" Margin="0"/>
 </WrapPanel>
 </StackPanel>
 </Grid>
@@ -165,59 +165,59 @@ $nl = [Environment]::NewLine
 </Grid>
 <Grid x:Name="ClientRecordsTools" Grid.Row="2" HorizontalAlignment="Stretch">
 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-<Border x:Name="ClientUdpCard" Grid.Column="0" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="12" Padding="18" Margin="0,0,8,0" MinHeight="258">
+<Border x:Name="ClientUdpCard" Grid.Column="0" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,0,8,0" MinHeight="232">
 <Grid>
 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
 <StackPanel Grid.Row="0">
 <TextBlock Text="本机客户端策略" Style="{StaticResource Heading}" Margin="0,0,0,2"/>
-<TextBlock Text="只影响这台电脑发起的远程桌面连接，不会修改被控端的传输设置。" Style="{StaticResource Hint}" TextWrapping="Wrap"/>
+<TextBlock Text="仅影响本机发起的 RDP 连接。" Style="{StaticResource Hint}" TextWrapping="Wrap"/>
 </StackPanel>
-<Border Grid.Row="1" Background="{DynamicResource ThemeSubtle}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="9" Padding="13,12" Margin="0,14,0,0">
+<Border Grid.Row="1" Background="{DynamicResource ThemeSubtle}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="9" Padding="11,9" Margin="0,10,0,0">
 <Grid x:Name="ClientUdpLayout"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-<StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+<StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
 <TextBlock Text="UDP 传输" FontWeight="SemiBold"/>
-<TextBlock Text="系统默认自动协商；也可以指定允许 UDP 或仅使用 TCP。" Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+<TextBlock Text="设置本机连接的 UDP 方式。" Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="0,3,0,0"/>
 </StackPanel>
 <ComboBox x:Name="ClientUdp" Grid.Column="1" MinWidth="150" MaxWidth="190" HorizontalAlignment="Right" VerticalAlignment="Center"/>
 </Grid>
 </Border>
-<TextBlock Grid.Row="2" Text="修改后点击“应用策略”写入本机客户端策略；点击“重新读取”可恢复当前系统配置。" Style="{StaticResource Hint}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,10,0,8"/>
+<TextBlock Grid.Row="2" Text="修改后点击“应用策略”。" Style="{StaticResource Hint}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,8,0,6"/>
 <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
-<Button x:Name="ApplyClient" Content="应用策略" Style="{StaticResource Primary}" Margin="0,0,8,0"/>
-<Button x:Name="ReloadClient" Content="重新读取" Margin="0"/>
+<Button x:Name="ApplyClient" Content="应用策略" Style="{StaticResource Primary}" Margin="0,0,8,0" Height="34" Padding="12,5"/>
+<Button x:Name="ReloadClient" Content="重新读取" Margin="0" Height="34" Padding="12,5"/>
 </StackPanel>
 </Grid>
 </Border>
-<Border x:Name="ClientCleanupCard" Grid.Column="1" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="12" Padding="18" Margin="8,0,0,0" MinHeight="258">
+<Border x:Name="ClientCleanupCard" Grid.Column="1" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="12" Padding="16" Margin="8,0,0,0" MinHeight="232">
 <Grid>
 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
 <StackPanel Grid.Row="0">
 <TextBlock Text="记录维护" Style="{StaticResource Heading}" Margin="0,0,0,2"/>
-<TextBlock x:Name="ClientRecordsHelp" Text="只清理当前 Windows 用户的 RDP 客户端本地记录，不会删除远程电脑上的账号、文件或系统日志。" Style="{StaticResource Hint}" TextWrapping="Wrap"/>
+<TextBlock x:Name="ClientRecordsHelp" Text="仅清理本机 RDP 客户端记录。" Style="{StaticResource Hint}" TextWrapping="Wrap"/>
 </StackPanel>
-<StackPanel Grid.Row="1" Margin="0,10,0,10">
-<Border Background="{DynamicResource ThemeSubtle}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,6">
-<Grid><Grid.ColumnDefinitions><ColumnDefinition Width="205"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+<StackPanel Grid.Row="1" Margin="0,9,0,9">
+<Border Background="{DynamicResource ThemeSubtle}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="8" Padding="9,7" Margin="0,0,0,5">
+<Grid><Grid.ColumnDefinitions><ColumnDefinition Width="140"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
 <CheckBox x:Name="RdpCleanCred" Content="已保存凭据" VerticalAlignment="Center" HorizontalAlignment="Left"/>
-<TextBlock x:Name="RdpCleanCredHelp" Grid.Column="1" Text="删除匹配的 Windows 登录凭据；下次连接时可能需要重新输入密码。" Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="10,0,0,0"/>
+<TextBlock x:Name="RdpCleanCredHelp" Grid.Column="1" Text="删除本机保存的登录凭据。" Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="8,0,0,0"/>
 </Grid>
 </Border>
-<Border Background="{DynamicResource ThemeSubtle}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,6">
-<Grid><Grid.ColumnDefinitions><ColumnDefinition Width="205"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+<Border Background="{DynamicResource ThemeSubtle}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="8" Padding="9,7" Margin="0,0,0,5">
+<Grid><Grid.ColumnDefinitions><ColumnDefinition Width="140"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
 <CheckBox x:Name="RdpCleanHistory" Content="历史地址和用户名" VerticalAlignment="Center" HorizontalAlignment="Left"/>
-<TextBlock x:Name="RdpCleanHistoryHelp" Grid.Column="1" Text="清除远程桌面历史地址、用户名提示及对应的服务器记录。" Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="10,0,0,0"/>
+<TextBlock x:Name="RdpCleanHistoryHelp" Grid.Column="1" Text="清除地址和用户名历史。" Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="8,0,0,0"/>
 </Grid>
 </Border>
-<Border Background="{DynamicResource ThemeSubtle}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0">
-<Grid><Grid.ColumnDefinitions><ColumnDefinition Width="205"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-<CheckBox x:Name="RdpCleanDefault" Content="默认连接文件（重置设置）" VerticalAlignment="Center" HorizontalAlignment="Left"/>
-<TextBlock x:Name="RdpCleanDefaultHelp" Grid.Column="1" Text="删除与所选远程地址匹配的 Default.rdp 文件，重置该连接使用的默认远程桌面设置。" Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="10,0,0,0"/>
+<Border Background="{DynamicResource ThemeSubtle}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="8" Padding="9,7" Margin="0">
+<Grid><Grid.ColumnDefinitions><ColumnDefinition Width="140"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+<CheckBox x:Name="RdpCleanDefault" Content="默认连接文件" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+<TextBlock x:Name="RdpCleanDefaultHelp" Grid.Column="1" Text="删除 Default.rdp，重置设置。" Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="8,0,0,0"/>
 </Grid>
 </Border>
 </StackPanel>
 <WrapPanel Grid.Row="2" HorizontalAlignment="Right">
-<Button x:Name="RdpDeleteSelected" Content="清理选中记录…" IsEnabled="False" Foreground="#B42318" BorderBrush="#E6B9B4" MinWidth="132"/>
-<Button x:Name="RdpDeleteAll" Content="清理全部记录…" IsEnabled="False" Foreground="#B42318" BorderBrush="#E6B9B4" MinWidth="132" Margin="0,0,0,8"/>
+<Button x:Name="RdpDeleteSelected" Content="清理选中记录…" IsEnabled="False" Foreground="#B42318" BorderBrush="#E6B9B4" MinWidth="116" Height="34" Padding="8,5"/>
+<Button x:Name="RdpDeleteAll" Content="清理全部记录…" IsEnabled="False" Foreground="#B42318" BorderBrush="#E6B9B4" MinWidth="116" Height="34" Padding="8,5" Margin="0"/>
 </WrapPanel>
 </Grid>
 </Border>
@@ -1083,21 +1083,21 @@ function Update-RdpRecordButtons {
         $ui.RdpDetailProfile.Text = [string]$selected.ProfileState
         $ui.RdpDetailHistory.Text = [string]$selected.HistoryState
         $ui.RdpDetailConnectHint.Text = if (-not $selected.CanConnect) {
-            '当前地址格式无法识别，请编辑连接配置后再连接。'
+            '地址格式异常，请先编辑配置。'
         } elseif ($selected.Credentials.Count) {
-            '登录凭据已保存；是否免输入仍取决于 Windows 凭据策略。'
+            '凭据已保存；免密取决于 Windows 凭据策略。'
         } else {
-            '尚未保存登录凭据，连接时可能需要输入账号和密码。'
+            '未保存凭据，连接时需输入账号和密码。'
         }
     } else {
         $ui.RdpSelection.Text = if ($rows.Count -gt 1) { "已选 $($rows.Count) 条记录" } else { '尚未选择设备' }
-        $ui.RdpCredentialHint.Text = '从左侧选择一条记录，查看账号、凭据和连接配置。'
+        $ui.RdpCredentialHint.Text = '选择设备查看连接信息。'
         $ui.RdpDetailAddress.Text = '—'
         $ui.RdpDetailUserName.Text = '—'
         $ui.RdpDetailCredential.Text = '—'
         $ui.RdpDetailProfile.Text = '—'
         $ui.RdpDetailHistory.Text = '—'
-        $ui.RdpDetailConnectHint.Text = '选择一条连接记录后，可以查看详细信息并直接连接。'
+        $ui.RdpDetailConnectHint.Text = '选择设备后可查看详情并连接。'
     }
 
     $visibleCount = $ui.RdpGrid.Items.Count
@@ -1111,7 +1111,7 @@ function Refresh-RdpRecords {
         $script:RdpRecords = @(Get-RdpRecordSnapshot)
         $script:RdpRecordsReady = $true
         Filter-RdpRecords
-        $ui.RdpRecordsStatus.Text = "共 $($script:RdpRecords.Count) 条记录，$(@($script:RdpRecords | Where-Object { $_.Credentials.Count }).Count) 条已保存凭据。"
+        $ui.RdpRecordsStatus.Text = "共 $($script:RdpRecords.Count) 条记录 · $(@($script:RdpRecords | Where-Object { $_.Credentials.Count }).Count) 条已保存凭据"
     } catch {
         $script:RdpRecords = @(); $ui.RdpGrid.ItemsSource = @()
         $ui.RdpRecordsStatus.Text = '读取失败：' + $_.Exception.Message

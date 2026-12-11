@@ -109,19 +109,27 @@ jobs:
           $recordsTools=$window.FindName('ClientRecordsTools')
           $rdpGrid=$window.FindName('RdpGrid')
           $udpLayout=$window.FindName('ClientUdpLayout')
+          $left=$window.FindName('ClientRecordsLeft')
+          $right=$window.FindName('ClientRecordsRight')
+          $leftGrid=$left.Child
           if ($records.RowDefinitions.Count -ne 3 -or $recordsMain.ColumnDefinitions.Count -ne 3) { throw 'Connection management must use a main two-column area and a separate bottom tools row.' }
           if ([Math]::Abs($recordsMain.ColumnDefinitions[0].Width.Value-1.08) -gt 0.01 -or [Math]::Abs($recordsMain.ColumnDefinitions[2].Width.Value-0.96) -gt 0.01) { throw 'Connection list and device detail columns must provide balanced space.' }
-          if ([Windows.Controls.Grid]::GetColumn($window.FindName('ClientRecordsLeft')) -ne 0 -or [Windows.Controls.Grid]::GetColumn($window.FindName('ClientRecordsRight')) -ne 2) { throw 'Device detail must be beside the connection list.' }
-          if ($window.FindName('ClientRecordsLeft').MinHeight -lt 430 -or $window.FindName('ClientRecordsRight').MinHeight -lt 430) { throw 'Connection list and selected-device panel must share a taller minimum height.' }
+          if ([Windows.Controls.Grid]::GetColumn($left) -ne 0 -or [Windows.Controls.Grid]::GetColumn($right) -ne 2) { throw 'Device detail must be beside the connection list.' }
+          if ($left.MinHeight -lt 350 -or $right.MinHeight -lt 350 -or [Math]::Abs($left.MinHeight-$right.MinHeight) -gt 0.01) { throw 'Connection list and selected-device panel must have matching compact heights.' }
+          if ($leftGrid.RowDefinitions.Count -ne 3 -or $rdpGrid.Height -ne 260 -or $rdpGrid.MinHeight -ne 260 -or $rdpGrid.VerticalAlignment -ne [Windows.VerticalAlignment]::Top) { throw 'Connection list must show five rows by default and scroll for additional records.' }
+          $status=$window.FindName('RdpRecordsStatus')
+          if ($status.Parent -isnot [Windows.Controls.DockPanel] -or [Windows.Controls.DockPanel]::GetDock($status) -ne [Windows.Controls.Dock]::Right) { throw 'Connection record and saved-credential counts must appear inside the module header.' }
+          foreach ($name in @('RdpRefresh','ProfileNew','RdpConnectSelected','RdpUseAddress')) { if ($window.FindName($name).Height -ne 34) { throw "Connection action button must use compact sizing: $name" } }
           if ($recordsTools.ColumnDefinitions.Count -ne 2 -or [Windows.Controls.Grid]::GetColumn($window.FindName('ClientUdpCard')) -ne 0 -or [Windows.Controls.Grid]::GetColumn($window.FindName('ClientCleanupCard')) -ne 1) { throw 'UDP policy and record maintenance must be arranged side by side below the main area.' }
-          if (-not [double]::IsNaN($rdpGrid.Height) -or $rdpGrid.MinHeight -lt 300 -or $rdpGrid.VerticalAlignment -ne [Windows.VerticalAlignment]::Stretch) { throw 'Connection list must retain a flexible star row and a usable minimum height.' }
           if ($rdpGrid.Columns.Count -ne 4 -or [Math]::Abs($rdpGrid.Columns[2].Width.Value-1.5) -gt 0.01 -or $rdpGrid.Columns[2].MinWidth -lt 130 -or $rdpGrid.Columns[3].Width.Value -gt 90) { throw 'Connection grid must reserve enough space for account text and keep the credential column compact.' }
           $detailGrid=$window.FindName('RdpDetailGrid')
           if ($detailGrid.RowDefinitions.Count -ne 3 -or $detailGrid.ColumnDefinitions.Count -ne 2 -or $detailGrid.Children.Count -ne 5) { throw 'Selected-device information must use a centered two-column tile layout with a full-width history row.' }
           foreach ($name in @('RdpDetailAddress','RdpDetailUserName','RdpDetailCredential','RdpDetailProfile','RdpDetailHistory')) { if ($window.FindName($name).TextAlignment -ne [Windows.TextAlignment]::Center) { throw "Selected-device detail value must be centered: $name" } }
-          if ($window.FindName('ClientUdpCard').MinHeight -lt 250 -or $window.FindName('ClientCleanupCard').MinHeight -lt 250) { throw 'Client policy and record maintenance cards must have consistent visual height.' }
+          if ($window.FindName('ClientUdpCard').MinHeight -lt 220 -or $window.FindName('ClientCleanupCard').MinHeight -lt 220 -or [Math]::Abs($window.FindName('ClientUdpCard').MinHeight-$window.FindName('ClientCleanupCard').MinHeight) -gt 0.01) { throw 'Client policy and record maintenance cards must have consistent compact heights.' }
           if ($udpLayout.ColumnDefinitions[1].Width.GridUnitType -ne [Windows.GridUnitType]::Auto -or $window.FindName('ClientUdp').MinWidth -lt 140) { throw 'UDP selector must have an auto-sized column and readable minimum width.' }
           foreach ($name in @('RdpSelection','RdpCredentialHint','ClientRecordsHelp','RdpDetailAddress','RdpDetailUserName','RdpDetailCredential','RdpDetailProfile','RdpDetailHistory','RdpDetailConnectHint','RdpCleanCredHelp','RdpCleanHistoryHelp','RdpCleanDefaultHelp')) { if ($window.FindName($name).TextWrapping -ne [Windows.TextWrapping]::Wrap) { throw "Long connection detail text must wrap: $name" } }
+          foreach ($name in @('ClientRecordsHelp','RdpCleanCredHelp','RdpCleanHistoryHelp','RdpCleanDefaultHelp')) { if ($window.FindName($name).Text.Length -gt 22) { throw "Connection maintenance description must stay concise: $name" } }
+          if ($source -notmatch '仅影响本机发起的 RDP 连接。' -or $source -notmatch '修改后点击“应用策略”。') { throw 'Local UDP policy description must stay concise and task-focused.' }
           if ($window.FindName('RdpEmptyState').IsHitTestVisible -or $window.FindName('RdpEmptyState').Visibility -ne [Windows.Visibility]::Collapsed) { throw 'Connection list empty state must be a non-interactive overlay and start collapsed.' }
           foreach ($name in @('HostScroll','ClientScroll','NetworkScroll')) {
             $scroll=$window.FindName($name)
