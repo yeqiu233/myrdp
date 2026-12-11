@@ -159,7 +159,7 @@ jobs:
           $recordsGrid=$rdpGrid.Parent
           $listGrid=$recordsGrid.Parent
           if ($recordsGrid -isnot [Windows.Controls.Grid] -or $recordsGrid.Children.Count -ne 2 -or $window.FindName('RdpEmptyState').Parent -ne $recordsGrid) { throw 'Connection list must have a layered empty state inside its list viewport.' }
-          if ($listGrid -isnot [Windows.Controls.Grid] -or $listGrid.RowDefinitions.Count -ne 4 -or [Windows.Controls.Grid]::GetRow($recordsGrid) -ne 2 -or $listGrid.RowDefinitions[2].Height.GridUnitType -ne [Windows.GridUnitType]::Star) { throw 'Connection list must occupy the flexible star row.' }
+          if ($listGrid -isnot [Windows.Controls.Grid] -or $listGrid.RowDefinitions.Count -ne 3 -or [Windows.Controls.Grid]::GetRow($recordsGrid) -ne 2 -or $listGrid.RowDefinitions[2].Height.GridUnitType -ne [Windows.GridUnitType]::Auto -or $recordsGrid.Height -ne 260) { throw 'Connection list must use a compact five-row viewport with internal scrolling.' }
           if ($window.FindName('ClientRecordsLeft').VerticalAlignment -ne [Windows.VerticalAlignment]::Stretch) { throw 'Connection list card must stretch to the right information column.' }
           if ($window.FindName('ClientRecordsRight').HorizontalAlignment -ne [Windows.HorizontalAlignment]::Stretch) { throw 'Right information column must use the available width.' }
           foreach ($size in @(@(1050,640),@(1600,900))) {
