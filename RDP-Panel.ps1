@@ -1,5 +1,5 @@
 ﻿# MyRDP
-$script:AppVersion = '1.1.50'
+$script:AppVersion = '1.1.51'
 $script:AppIconPngBase64 = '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'
 $ErrorActionPreference = 'Stop'
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
@@ -330,7 +330,7 @@ $nl = [Environment]::NewLine
 </UniformGrid><TextBlock Text="最近 60 次服务端输出帧率" FontWeight="SemiBold" Margin="0,12,0,7"/><Border BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" Background="{DynamicResource ThemeSubtle}" CornerRadius="9" Padding="8"><Canvas x:Name="LivePlot" Height="175" ClipToBounds="True"/></Border><TextBlock x:Name="LiveAverage" Style="{StaticResource Hint}" Text="平均 / 最低：不可用"/><TextBlock x:Name="LiveDrops" Text="丢帧：不可用" Margin="0,8,0,0" TextWrapping="Wrap"/><TextBlock x:Name="LiveAdvice" Style="{StaticResource Hint}" Text="尚未开始采样"/><TextBlock x:Name="LiveRaw" Visibility="Collapsed" TextWrapping="Wrap" FontFamily="Consolas, Microsoft YaHei UI" FontSize="11" Margin="0,10,0,0"/></StackPanel></Border>
 <StackPanel x:Name="SessionToolsModule" Grid.Column="1" Margin="16,0,0,0">
 <TextBlock Text="会话监控与诊断" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,3"/><TextBlock Style="{StaticResource Hint}" Text="统一管理采样控制、诊断工具与报告导出。"/>
-<Border Style="{StaticResource SettingRow}"><StackPanel><TextBlock Style="{StaticResource Heading}" Text="监控控制"/><TextBlock Text="采样间隔" FontWeight="Medium"/><ComboBox x:Name="LiveInterval" Margin="0,7,0,12"/><WrapPanel><Button x:Name="LiveStart" Content="开始监控" Style="{StaticResource Primary}"/><Button x:Name="LiveStop" Content="停止"/><Button x:Name="LiveOverlay" Content="悬浮监控"/></WrapPanel><TextBlock Style="{StaticResource Hint}" Text="悬浮窗每秒刷新，双击客户端解码行可接入采样。右键或 Ctrl + Alt + F10 关闭。" TextWrapping="Wrap" Margin="0,0,0,8"/>
+<Border Style="{StaticResource SettingRow}"><StackPanel><TextBlock Style="{StaticResource Heading}" Text="监控控制"/><TextBlock Text="采样间隔" FontWeight="Medium"/><ComboBox x:Name="LiveInterval" Margin="0,7,0,12"/><WrapPanel><Button x:Name="LiveStart" Content="开始监控" Style="{StaticResource Primary}"/><Button x:Name="LiveStop" Content="停止"/><Button x:Name="LiveOverlay" Content="悬浮监控"/></WrapPanel><TextBlock Style="{StaticResource Hint}" Text="双击顶部数据切换精简与详细模式，滚轮调节透明度。双击客户端解码行接入采样。按 Ctrl + Alt + F10 或使用设置开关关闭。" TextWrapping="Wrap" Margin="0,0,0,8"/>
 <WrapPanel><Button x:Name="DecodeToggle" Content="控制端解码采样" ToolTip="在控制端运行，选择 mstsc 或 msrdc 进程，保存到被控端可访问的专用目录。"/><TextBlock x:Name="DecodeState" Style="{StaticResource Hint}" VerticalAlignment="Center"/></WrapPanel>
 <WrapPanel><Button x:Name="LiveToggleRaw" Content="查看原始样本"/><Button x:Name="LiveCsv" Content="导出 CSV" Margin="0,0,0,8"/></WrapPanel></StackPanel></Border>
 <Border Style="{StaticResource SettingRow}"><StackPanel><TextBlock Style="{StaticResource Heading}" Text="会话检测工具"/><WrapPanel><Button x:Name="SessionEvents" Content="UDP / 编码事件" Style="{StaticResource Primary}"/><Button x:Name="Perf" Content="帧率采样"/><Button x:Name="Nvidia" Content="NVIDIA 状态"/><Button x:Name="Perfmon" Content="性能监视器" Margin="0,0,0,8"/></WrapPanel><TextBlock Style="{StaticResource Hint}" Text="历史日志并非当前会话；帧率取决于可用计数器。"/></StackPanel></Border>
@@ -2120,62 +2120,95 @@ public class Overlay:Form {
      Channels(Get(n,"CurrentTCPRTT"),Get(n,"CurrentUDPRTT")," ms"),
      loss<=100?Metric(loss," %"):"--",
      Channels(Get(n,"CurrentTCPBandwidth")/1000,Get(n,"CurrentUDPBandwidth")/1000," Mbps")};
-    BeginInvoke((MethodInvoker)delegate{fps=Metric(Get(g,"OutputFramesPerSecond"),"");rate=r;values=a;Invalidate();});
+    double rt=Get(n,udp>0?"CurrentUDPRTT":"CurrentTCPRTT");
+    BeginInvoke((MethodInvoker)delegate{latency=rt>0?Metric(rt,""):"--";fps=Metric(Get(g,"OutputFramesPerSecond"),"");rate=r;values=a;Invalidate();});
    }catch(Exception){}finally{Interlocked.Exchange(ref busy,0);}
   });
  }
+ const int DetailTop=68, RowHeight=22, BarHeight=60;
+ bool compact;
+ float scale=1;
+ string latency="--";
+ void FitPanel(){
+  ClientSize=new Size((int)(336*scale),(int)((compact?BarHeight:304)*scale));
+  int r=(int)(24*scale),w=ClientSize.Width,h=ClientSize.Height;
+  using(var outline=new System.Drawing.Drawing2D.GraphicsPath()){
+   outline.AddArc(0,0,r,r,180,90);
+   outline.AddArc(w-r,0,r,r,270,90);
+   outline.AddArc(w-r,h-r,r,r,0,90);
+   outline.AddArc(0,h-r,r,r,90,90);
+   outline.CloseFigure();
+   Region=new Region(outline);
+  }
+  var area=Screen.FromControl(this).WorkingArea;
+  Location=new Point(Math.Max(area.Left,Math.Min(Left,area.Right-w)),Math.Max(area.Top,Math.Min(Top,area.Bottom-h)));
+  Invalidate();
+ }
  protected override void OnMouseDoubleClick(MouseEventArgs e){
-  if(e.Button!=MouseButtons.Left || e.Y<202 || e.Y>=228)return;
+  if(e.Button!=MouseButtons.Left)return;
+  float y=e.Y/scale;
+  if(y<BarHeight){compact=!compact;FitPanel();return;}
+  if(y<DetailTop+4*RowHeight || y>=DetailTop+5*RowHeight)return;
   using(var dlg=new OpenFileDialog()){
    dlg.Filter="RDP 解码采样|*.txt";dlg.Title="选择控制端重定向目录中的 RdpDecode.txt";
    if(dlg.ShowDialog(this)==DialogResult.OK){path=dlg.FileName;decoder="等待采样";}
   }
  }
  public Overlay(){
-  FormBorderStyle=FormBorderStyle.FixedToolWindow;TopMost=true;ShowInTaskbar=false;
-  DoubleBuffered=true;Opacity=.92;BackColor=Color.FromArgb(15,23,36);
-  StartPosition=FormStartPosition.Manual;
-  ClientSize=new Size(408,426);
-  Location=new Point(Screen.PrimaryScreen.WorkingArea.Right-438,32);
-  Text="MyRDP  ·  会话监控";
-  AutoScaleMode=AutoScaleMode.None;
-  var opacity=new TrackBar{Minimum=55,Maximum=100,Value=92,TickStyle=TickStyle.None,Left=100,Top=391,Width=286,Height=29,AutoSize=false};
-  opacity.ValueChanged+=delegate{Opacity=opacity.Value/100.0;};
-  Controls.Add(opacity);
+  FormBorderStyle=FormBorderStyle.None;ControlBox=false;TopMost=true;ShowInTaskbar=false;
+  DoubleBuffered=true;Opacity=.89;BackColor=Color.FromArgb(17,21,28);
+  AutoScaleMode=AutoScaleMode.None;StartPosition=FormStartPosition.Manual;
+  using(var g=CreateGraphics())scale=Math.Max(1f,g.DpiX/96f);
+  var area=Screen.PrimaryScreen.WorkingArea;
+  Location=new Point(area.Right-(int)(352*scale),area.Top+16);
+  FitPanel();
   Cursor=Cursors.SizeAll;
   MouseDown+=delegate(object o,MouseEventArgs e){if(e.Button==MouseButtons.Left)anchor=e.Location;};
   MouseMove+=delegate(object o,MouseEventArgs e){if(e.Button==MouseButtons.Left && Capture)Location=new Point(Left+e.X-anchor.X,Top+e.Y-anchor.Y);};
-  MouseClick+=delegate(object o,MouseEventArgs e){if(e.Button==MouseButtons.Right)Close();};
+  MouseWheel+=delegate(object o,MouseEventArgs e){Opacity=Math.Min(1,Math.Max(.55,Opacity+.05*Math.Sign(e.Delta)));};
   Shown+=delegate{hot=RegisterHotKey(Handle,1,0x4003,(uint)Keys.F10);clock.Interval=1000;clock.Tick+=Tick;clock.Start();Tick(null,null);};
   FormClosed+=delegate{clock.Stop();clock.Dispose();if(hot)UnregisterHotKey(Handle,1);};
  }
  public string Summary {get;set;}
+ public bool HotkeyReady {get{return hot;}}
  protected override void WndProc(ref Message m){
   if(m.Msg==0x312 && m.WParam.ToInt32()==1){Close();return;}base.WndProc(ref m);
  }
+ static void Label(Graphics g,string text,Font font,Brush brush,int x,int y,int w,int h,StringAlignment align){
+  using(var fmt=new StringFormat()){
+   fmt.Alignment=align;fmt.LineAlignment=StringAlignment.Center;
+   fmt.FormatFlags=StringFormatFlags.NoWrap;fmt.Trimming=StringTrimming.EllipsisCharacter;
+   g.DrawString(text,font,brush,new RectangleF(x,y,w,h),fmt);
+  }
+ }
  protected override void OnPaint(PaintEventArgs e){
-  Graphics g=e.Graphics;
-  using(Font small=new Font("Microsoft YaHei UI",13,GraphicsUnit.Pixel))
-  using(Font big=new Font("Segoe UI",23,FontStyle.Bold,GraphicsUnit.Pixel)){
-   g.DrawString("RDP    /    "+session,small,Brushes.Aquamarine,14,10);
-   g.DrawString(fps+" FPS",big,Brushes.White,13,32);
-   g.DrawString(rate+" Mbps",big,Brushes.White,183,32);
-   g.DrawString("输出帧率",small,Brushes.LightSteelBlue,14,65);
-   g.DrawString("会话发送速率",small,Brushes.LightSteelBlue,183,65);
-   g.DrawLine(Pens.DarkSlateGray,16,90,390,90);
+  Graphics g=e.Graphics;g.ScaleTransform(scale,scale);
+  g.TextRenderingHint=System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+  using(var small=new Font("Microsoft YaHei UI",12,GraphicsUnit.Pixel))
+  using(var big=new Font("Segoe UI",21,FontStyle.Bold,GraphicsUnit.Pixel))
+  using(var medium=new Font("Segoe UI",16,FontStyle.Bold,GraphicsUnit.Pixel))
+  using(var muted=new SolidBrush(Color.FromArgb(175,186,200)))
+  using(var accent=new SolidBrush(Color.FromArgb(89,239,185)))
+  using(var line=new Pen(Color.FromArgb(51,59,71))){
+   string[] stats={fps,rate,latency};
+   string[] units={"帧率  FPS","发送  Mbps","延迟  ms"};
+   for(int i=0;i<3;i++){
+    if(i>0)g.DrawLine(line,i*112,15,i*112,45);
+    Label(g,stats[i],stats[i].Length>7?medium:big,i==0?accent:Brushes.White,i*112,4,112,29,StringAlignment.Center);
+    Label(g,units[i],small,muted,i*112,32,112,21,StringAlignment.Center);
+   }
+   if(compact)return;
+   g.DrawLine(line,15,60,321,60);
    Rectangle b=Screen.FromControl(this).Bounds;
    values[0]=b.Width+" × "+b.Height+(Screen.AllScreens.Length>1?"（所在屏）":"");
    values[4]=decoder;
    for(int i=0;i<labels.Length;i++){
-    int y=99+i*26;
-    g.DrawString(labels[i],small,Brushes.LightSteelBlue,14,y);
-    string val=values[i]??"--";
-    g.DrawString(val,small,i==4?Brushes.Aquamarine:Brushes.White,390-g.MeasureString(val,small).Width,y);
+    int y=DetailTop+i*RowHeight;
+    Label(g,labels[i],small,muted,14,y,99,RowHeight,StringAlignment.Near);
+    Label(g,values[i]??"--",small,i==4?accent:Brushes.White,113,y,209,RowHeight,StringAlignment.Far);
    }
-   g.DrawLine(Pens.DarkSlateGray,16,333,390,333);
-   g.DrawString(Summary??"等待系统采样",small,Brushes.LightSteelBlue,14,340);
-   g.DrawString("透明度",small,Brushes.LightSteelBlue,14,392);
-   g.DrawString(hot?"拖动移动     Ctrl + Alt + F10 或右键退出":"快捷键注册失败，请右键退出",small,Brushes.LightSteelBlue,14,366);
+   g.DrawLine(line,15,271,321,271);
+   Label(g,Summary??"等待系统采样",small,muted,12,273,312,26,StringAlignment.Center);
   }
  }
 }
@@ -2246,6 +2279,7 @@ function Open-LiveOverlay {
         $w.Add_FormClosed({ Close-OsdMonitor })
         $script:Overlay=$w
         $w.Show()
+        if (!$w.HotkeyReady) { $ui.LiveAdvice.Text='快捷键被占用，请使用设置中的 OSD 开关关闭。' }
         Sync-OsdSwitch
     } catch {
         Close-OsdMonitor
