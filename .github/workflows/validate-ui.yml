@@ -116,7 +116,8 @@ jobs:
           if ([Math]::Abs($recordsMain.ColumnDefinitions[0].Width.Value-1.08) -gt 0.01 -or [Math]::Abs($recordsMain.ColumnDefinitions[2].Width.Value-0.96) -gt 0.01) { throw 'Connection list and device detail columns must provide balanced space.' }
           if ([Windows.Controls.Grid]::GetColumn($left) -ne 0 -or [Windows.Controls.Grid]::GetColumn($right) -ne 2) { throw 'Device detail must be beside the connection list.' }
           if ($left.MinHeight -lt 350 -or $right.MinHeight -lt 350 -or [Math]::Abs($left.MinHeight-$right.MinHeight) -gt 0.01) { throw 'Connection list and selected-device panel must have matching compact heights.' }
-          if ($leftGrid.RowDefinitions.Count -ne 3 -or $rdpGrid.Height -ne 260 -or $rdpGrid.MinHeight -ne 260 -or $rdpGrid.VerticalAlignment -ne [Windows.VerticalAlignment]::Top) { throw 'Connection list must show five rows by default and scroll for additional records.' }
+          $gridFrame=$window.FindName('RdpGridFrame')
+          if ($leftGrid.RowDefinitions.Count -ne 3 -or $leftGrid.RowDefinitions[2].Height.GridUnitType -ne [Windows.GridUnitType]::Star -or -not [double]::IsNaN($rdpGrid.Height) -or $rdpGrid.MinHeight -ne 260 -or $rdpGrid.VerticalAlignment -ne [Windows.VerticalAlignment]::Stretch -or $gridFrame.CornerRadius.TopLeft -ne 10) { throw 'Connection list must use a rounded frame and fill the available left-column height.' }
           $status=$window.FindName('RdpRecordsStatus')
           if ($status.Parent -isnot [Windows.Controls.DockPanel] -or [Windows.Controls.DockPanel]::GetDock($status) -ne [Windows.Controls.Dock]::Right) { throw 'Connection record and saved-credential counts must appear inside the module header.' }
           foreach ($name in @('RdpRefresh','ProfileNew','RdpConnectSelected','RdpUseAddress')) { if ($window.FindName($name).Height -ne 34) { throw "Connection action button must use compact sizing: $name" } }
