@@ -265,6 +265,8 @@ jobs:
           foreach($themeName in @('gradient-ocean','gradient-aurora','gradient-mint','gradient-sunset')){
             Apply-Theme $themeName
             if($window.Resources['ThemeAccent'] -isnot [Windows.Media.LinearGradientBrush] -or $window.Resources['ThemePage'] -isnot [Windows.Media.LinearGradientBrush]){throw "Gradient theme brush test failed: $themeName"}
+            foreach($key in @('ThemeNavBg','ThemeHover','ThemeSelection','ThemeSurface','ThemeSubtle')){if($window.Resources[$key] -isnot [Windows.Media.LinearGradientBrush]){throw "Gradient theme did not reach $key : $themeName"}}
+            foreach($key in @('ThemeLine','ThemeBorder','ThemeText','ThemeSecondary','ThemeNavText','ThemeSelectionText')){if($window.Resources[$key] -isnot [Windows.Media.SolidColorBrush]){throw "Gradient theme palette missing $key : $themeName"}}
             if($window.Resources['ThemeAccent'].GradientStops.Count -ne 2){throw "Gradient accent must contain two color stops: $themeName"}
           }
           Apply-Theme 'dark'
