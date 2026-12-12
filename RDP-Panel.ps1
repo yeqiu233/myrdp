@@ -1,5 +1,5 @@
 ﻿# MyRDP
-$script:AppVersion = '1.1.45'
+$script:AppVersion = '1.1.46'
 $script:AppIconPngBase64 = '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'
 $ErrorActionPreference = 'Stop'
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
@@ -393,16 +393,35 @@ function Set-AppIcon {
 }
 Set-AppIcon
 if($script:SidebarSettingsButton){$script:SidebarSettingsButton.Add_Click({$ui.MainTabs.SelectedIndex=6})}
+function Get-SystemCacheKey($path,$name) { ([string]$path).TrimEnd('\').ToLowerInvariant()+'|'+([string]$name).ToLowerInvariant() }
 function Get-RegValue($path,$name) {
-    try { (Get-ItemProperty -LiteralPath $path -Name $name -ErrorAction Stop).$name } catch { $null }
+    $key=Get-SystemCacheKey $path $name
+    if ($script:SystemCacheReady -and -not $script:SystemCacheBypass -and $script:SystemCache.ContainsKey($key)) {
+        $entry=$script:SystemCache[$key]
+        if ($entry.Exists) { return $entry.Value }
+        return $null
+    }
+    try {
+        $value=(Get-ItemProperty -LiteralPath $path -Name $name -ErrorAction Stop).$name
+        Set-SystemCacheValue $path $name $value $true
+        return $value
+    } catch {
+        Set-SystemCacheValue $path $name $null $false
+        return $null
+    }
 }
 function Set-RegValue($path,$name,$value) {
     if ($null -eq $value) {
-        if ($null -ne (Get-RegValue $path $name)) { Remove-ItemProperty -LiteralPath $path -Name $name }
+        $exists=$false
+        try { $null=Get-ItemProperty -LiteralPath $path -Name $name -ErrorAction Stop; $exists=$true } catch {}
+        if ($exists) { Remove-ItemProperty -LiteralPath $path -Name $name -ErrorAction Stop }
+        Set-SystemCacheValue $path $name $null $false
     } else {
         if (-not (Test-Path -LiteralPath $path)) { New-Item -Path $path -Force | Out-Null }
         New-ItemProperty -LiteralPath $path -Name $name -PropertyType DWord -Value ([int]$value) -Force | Out-Null
+        Set-SystemCacheValue $path $name $value $true
     }
+    Save-SystemCache
 }
 function Get-RdpPort {
     $p = Get-RegValue "$stations\RDP-Tcp" 'PortNumber'
@@ -1225,14 +1244,20 @@ $script:Advanced = [ordered]@{
 $script:AdmxValues = @{}
 $script:HostGroups = @('Graphics','Connection','Session','Resources','Security','Power','Check')
 function Initialize-Advanced {
-    try {
-        [xml]$admx = Get-Content -LiteralPath (Join-Path $env:windir 'PolicyDefinitions\TerminalServer.admx') -Raw
-        foreach ($node in $admx.SelectNodes("//*[local-name()='policy' and (@class='Machine' or @class='Both')]")) {
-            if ($node.GetAttribute('key') -ne 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services') { continue }
-            if ($node.HasAttribute('valueName')) { $script:AdmxValues[$node.GetAttribute('valueName')] = $true }
-            foreach ($child in $node.SelectNodes(".//*[@valueName]")) { $script:AdmxValues[$child.GetAttribute('valueName')] = $true }
-        }
-    } catch { $ui.Status.Text = '无法读取系统 ADMX，新增策略将禁用。' }
+    $script:AdmxValues=@{}
+    if (-not $script:SystemCacheBypass -and $null -ne $script:CachedAdmxValues) {
+        foreach ($key in $script:CachedAdmxValues.Keys) { $script:AdmxValues[$key]=$true }
+    } else {
+        try {
+            [xml]$admx = Get-Content -LiteralPath (Join-Path $env:windir 'PolicyDefinitions\TerminalServer.admx') -Raw
+            foreach ($node in $admx.SelectNodes("//*[local-name()='policy' and (@class='Machine' or @class='Both')]")) {
+                if ($node.GetAttribute('key') -ne 'SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services') { continue }
+                if ($node.HasAttribute('valueName')) { $script:AdmxValues[$node.GetAttribute('valueName')] = $true }
+                foreach ($child in $node.SelectNodes(".//*[@valueName]")) { $script:AdmxValues[$child.GetAttribute('valueName')] = $true }
+            }
+        } catch { $ui.Status.Text = '无法读取系统 ADMX，新增策略将禁用。' }
+        $script:SystemCacheDirty=$true
+    }
     foreach ($id in $script:Advanced.Keys) {
         $def = $script:Advanced[$id]; $ui[$id].IsEnabled = $script:AdmxValues.ContainsKey($def.Name)
     }
@@ -1341,6 +1366,7 @@ function Apply-RemoteAccess {
         $setting=Get-CimInstance -Namespace root/cimv2/TerminalServices -ClassName Win32_TerminalServiceSetting -ErrorAction Stop
         $result=Invoke-CimMethod -InputObject $setting -MethodName SetAllowTSConnections -Arguments @{AllowTSConnections=[uint32](1-$v);ModifyFirewallException=[uint32]0} -ErrorAction Stop
         if ($result.ReturnValue -ne 0) { throw "系统返回错误 $($result.ReturnValue)" }
+        Set-SystemCacheValue $ts 'fDenyTSConnections' $v $true; Save-SystemCache
         Read-AccessSettings; Check-Host; Update-Overview
     }
 }
@@ -2014,8 +2040,8 @@ $ui.PresetTail.Add_Click({ Set-Preset 15; Select-Value $ui.Chroma $null })
 $ui.Preset60.Add_Click({ Set-Preset 15 })
 $ui.Preset120.Add_Click({ Set-Preset 8 })
 $ui.Defaults.Add_Click({ foreach ($key in $hostFields.Keys) { Select-Value $ui[$key] $null }; $ui.Status.Text = '已选中系统默认，尚未写入。' })
-$ui.ReloadHost.Add_Click({ Invoke-Ui '读取被控端设置' { Read-HostSettings; Read-AccessSettings; Check-Host } })
-$ui.RefreshHost.Add_Click({ Invoke-Ui '本机检测' { Check-Host; Update-Overview } })
+$ui.ReloadHost.Add_Click({ Invoke-Ui '读取被控端设置' { Invoke-SystemCacheRefresh { Read-HostSettings; Read-AccessSettings; Check-Host } } })
+$ui.RefreshHost.Add_Click({ Invoke-Ui '本机检测' { Refresh-SystemConfiguration } })
 $ui.ApplyHost.Add_Click({
     $summary = @($hostFields.Keys | ForEach-Object { "$($hostFields[$_]) = $($ui[$_].SelectedItem.Content)" }) -join $nl
     if (Confirm-Action ("直接写入注册表，不创建备份；系统默认将删除对应值。"+$nl+$summary+$nl+'应用后需要重连或重启。继续？')) {
@@ -2025,7 +2051,7 @@ $ui.ApplyHost.Add_Click({
 $ui.EnableRules.Add_Click({ if (Confirm-Action '启用本机现有 RDP TCP/UDP 入站规则（保留原范围）？') { Invoke-Ui '启用防火墙规则' { if ((Get-RdpPort) -ne 3389) { throw '当前使用自定义端口，请手动核对防火墙。' }; Enable-NetFirewallRule -Name 'RemoteDesktop-UserMode-In-TCP','RemoteDesktop-UserMode-In-UDP'; Check-Host } } })
 $ui.Settings.Add_Click({ Start-Process 'ms-settings:remotedesktop' })
 $ui.Restart.Add_Click({ if (Confirm-Action '保存所有工作后再继续。现在重启本机？远程会话将断开。') { Invoke-Ui '重启' { Restart-Computer } } })
-$ui.ReloadClient.Add_Click({ Invoke-Ui '读取客户端设置' { Read-ClientSettings } })
+$ui.ReloadClient.Add_Click({ Invoke-Ui '读取客户端设置' { Invoke-SystemCacheRefresh { Read-ClientSettings } } })
 $ui.ApplyClient.Add_Click({ if (Confirm-Action '写入本机客户端 UDP 策略，不备份。请关闭 mstsc 后重连。继续？') { Invoke-Ui '应用客户端设置' { Set-RegValue $client 'fClientDisableUDP' $ui.ClientUdp.SelectedItem.Tag; Read-ClientSettings; Update-Overview } } })
 $ui.TestTcp.Add_Click({ Invoke-Ui 'TCP 检测' { $t=Get-Target; if($script:Workers.ContainsKey('tcpcheck')){throw 'TCP 检测正在进行。'}; $ui.ClientReport.Text='正在测试 TCP 握手…'; Start-SamplerJob 'tcpcheck' $script:TcpTestWorker @($t.Address,$t.Port) } })
 $ui.TsPing.Add_Click({ Invoke-Ui 'Tailscale 连接检测' { $peerName = $ui.Peer.Text.Trim(); if ($peerName -notmatch '^[a-zA-Z0-9_.:\-]+$' -or $peerName.StartsWith('-')) { throw '请输入被控端的 Tailscale IP（100.x）或 MagicDNS 名称；不要填写局域网 IP。' }; Run-Tailscale @('ping','--c=3','--timeout=2s',$peerName) } })
@@ -2092,6 +2118,7 @@ $ui.SaveDiagBundle.Add_Click({Invoke-Ui '导出诊断包' {
 $script:AppDataDir=Join-Path $env:LOCALAPPDATA 'MyRDP'
 $script:PrefsPath=Join-Path $script:AppDataDir 'Preferences.json'
 $script:SchemePath=Join-Path $script:AppDataDir 'Schemes.json'
+$script:SystemCachePath=Join-Path $script:AppDataDir 'SystemSnapshot.json'
 $script:Palette=@{
     Success=@('#16794A','#6EE7A0')
     Warning=@('#9A5B00','#F9C66B')
@@ -2136,6 +2163,55 @@ function Read-LocalJson($path) {
     if ($file.Length -gt 1048576 -or ($file.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw '本地配置文件异常。' }
     Get-Content -LiteralPath $path -Raw -Encoding UTF8|ConvertFrom-Json
 }
+$script:SystemCache=@{}
+$script:SystemCacheReady=$false
+$script:SystemCacheBypass=$false
+$script:SystemCacheDirty=$false
+$script:CachedAdmxValues=$null
+function Set-SystemCacheValue($path,$name,$value,[bool]$exists=$true) {
+    if (-not $script:SystemCache) { $script:SystemCache=@{} }
+    $key=Get-SystemCacheKey $path $name
+    $script:SystemCache[$key]=[pscustomobject]@{Exists=$exists;Value=$value}
+    $script:SystemCacheDirty=$true
+}
+function Initialize-SystemCache {
+    $script:SystemCache=@{}
+    $script:CachedAdmxValues=$null
+    try {
+        $snapshot=Read-LocalJson $script:SystemCachePath
+        if ($snapshot -and $snapshot.Version -eq 1 -and $snapshot.Entries) {
+            foreach ($property in $snapshot.Entries.PSObject.Properties) {
+                $entry=$property.Value
+                $script:SystemCache[$property.Name]=[pscustomobject]@{Exists=[bool]$entry.Exists;Value=$entry.Value}
+            }
+        }
+        if ($snapshot -and $snapshot.PSObject.Properties['AdmxValues']) {
+            $script:CachedAdmxValues=@{}
+            foreach ($property in $snapshot.AdmxValues.PSObject.Properties) { if ($property.Value) { $script:CachedAdmxValues[$property.Name]=$true } }
+        }
+    } catch { $script:SystemCache=@{}; $script:CachedAdmxValues=$null }
+    $script:SystemCacheReady=$true
+}
+function Save-SystemCache {
+    if (-not $script:SystemCacheReady -or -not $script:SystemCacheDirty) { return }
+    $entries=[ordered]@{}
+    foreach ($key in $script:SystemCache.Keys) {
+        $entry=$script:SystemCache[$key]
+        $entries[$key]=[ordered]@{Exists=[bool]$entry.Exists;Value=$entry.Value}
+    }
+    $admx=@{}
+    if ($script:AdmxValues) { foreach ($key in $script:AdmxValues.Keys) { $admx[$key]=$true } }
+    $snapshot=[ordered]@{Version=1;UpdatedAt=(Get-Date).ToString('o');Entries=$entries;AdmxValues=$admx}
+    Write-LocalJson $script:SystemCachePath $snapshot
+    $script:CachedAdmxValues=$admx
+    $script:SystemCacheDirty=$false
+}
+function Invoke-SystemCacheRefresh([scriptblock]$work) {
+    $previous=$script:SystemCacheBypass
+    $script:SystemCacheBypass=$true
+    try { & $work; Save-SystemCache } finally { $script:SystemCacheBypass=$previous }
+}
+Initialize-SystemCache
 function Apply-Theme($mode) {
     $gradientThemes = @{
         'gradient-ocean' = @{
@@ -2383,6 +2459,16 @@ function Refresh-Health {
     $ui.HealthTime.Text='检测时间：'+(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')+' · 检查项仅说明本机状态，不等同于端到端连接质量。'
     $ui.OverviewHealth.Text=if(@($rows|Where-Object State -eq '建议检查').Count -eq 0){'未发现需要立即处理的本机配置项'}else{"有 $(@($rows|Where-Object State -eq '建议检查').Count) 项建议检查"}
 }
+function Refresh-SystemConfiguration {
+    Invoke-SystemCacheRefresh {
+        Read-HostSettings
+        Read-ClientSettings
+        Initialize-Advanced
+        Check-Host
+        Refresh-Health
+        Update-Overview
+    }
+}
 $script:SearchEntries=@(
     @('WDDM 图形驱动','Wddm',1,'Graphics'),@('GPU 硬件渲染','Gpu',1,'Graphics'),@('H.264 硬件编码','Encode',1,'Graphics'),@('AVC444','Chroma',1,'Graphics'),@('帧率 FPS','Frame',1,'Graphics'),@('压缩策略','Compression',1,'Graphics'),@('传输协议 UDP TCP','Transport',1,'Connection'),@('远程桌面开关','RemoteAccess',1,'Connection'),@('端口','ListenPort',1,'Connection'),@('连接保活','KeepAlive',1,'Connection'),@('会话时限','IdleLimit',1,'Session'),@('NLA 安全','Nla',1,'Security'),@('电源计划 睡眠','PowerPlan',1,'Power'),@('控制端 UDP','ClientUdp',2,'Records'),@('分辨率','Resolution',2,'Display'),@('资源重定向','RedirectClipboard',2,'Resources'),@('网络诊断','NetStart',3,''),@('主题','AppTheme',6,''),@('软件更新','CheckUpdate',6,'')
 )
@@ -2425,7 +2511,7 @@ function Begin-UpdateCheck {
     $script:Release=$null;$ui.InstallUpdate.IsEnabled=$false;$ui.UpdateReport.Text='正在后台检查更新…'
     Start-SamplerJob 'update' $script:UpdateWorker @($repo,$script:AppVersion)
 }
-$ui.HealthRefresh.Add_Click({Invoke-Ui '智能检查' {Refresh-Health;Update-Overview}})
+$ui.HealthRefresh.Add_Click({Invoke-Ui '重新检测系统配置' {Refresh-SystemConfiguration}})
 $ui.HealthLocate.Add_Click({$r=$ui.HealthGrid.SelectedItem;if($r){$e=$null;foreach($entry in $script:SearchEntries){if($entry[1] -eq $r.Target){$e=$entry;break}};Locate-Setting $e}})
 $ui.HealthPreset.Add_Click({$ui.MainTabs.SelectedIndex=1;Show-HostSection 'Graphics'})
 $ui.SchemePreview.Add_Click({Invoke-Ui '预览方案' {$item=$ui.SchemeBuiltins.SelectedItem;if($item){Preview-Scheme $item.Label $item.Values}}})
@@ -2546,6 +2632,7 @@ $window.Add_ContentRendered({
                     }
                     foreach($entry in $script:SearchEntries){[void]$ui.GlobalSearch.Items.Add($entry[0])}
                     $ui.GlobalSearch.Text=''
+                    Save-SystemCache
                     $script:StartupReady=$true
                     $ui.Status.Text='就绪'
                     $ui.DirtyIndicator.Text='无待应用修改'
@@ -2580,6 +2667,7 @@ $window.Add_Closing({
         try{$dirty=(Get-DirtyCount) -gt 0 -or ($script:ProfileEditBaseline -and (ConvertTo-Json -InputObject (Get-ProfileDefaults) -Compress) -cne $script:ProfileEditBaseline)}catch{}
         if($dirty -and -not (Confirm-Action '有未应用的策略或未保存的连接配置，仍要关闭？')){$e.Cancel=$true;return}
     }
+    try{Save-SystemCache}catch{}
     try{Save-Preferences}catch{}
 })
 $window.Add_Closed({
