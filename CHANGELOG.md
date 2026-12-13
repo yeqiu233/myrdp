@@ -1,5 +1,10 @@
 # 更新日志
 
+## v1.1.55
+
+- 点击主窗口 X 或按 Alt+F4 后隐藏到系统托盘，OSD 继续运行。左键单击托盘图标恢复窗口，右键选择“退出 MyRDP”彻底关闭。
+- 退出时保留未保存检查，安装更新成功后仍正常关闭面板。
+
 ## v1.1.54
 
 - 修复 OSD 未识别 RdpCoreTS 事件 162 中 AvcEnabled 和 ProfileIdNum 的问题，兼容十六进制编号、Avc444FullScreenProfile、HevcProfile 等名称及渲染消息。
