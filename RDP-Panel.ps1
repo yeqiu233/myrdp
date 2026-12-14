@@ -1,6 +1,6 @@
 ﻿# MyRDP
 param([switch]$OsdOnly)
-$script:AppVersion = '1.1.79'
+$script:AppVersion = '1.1.80'
 $script:AppIconPngBase64 = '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'
 $ErrorActionPreference = 'Stop'
 function Initialize-SessionOsd {
@@ -1031,8 +1031,12 @@ $nl = [Environment]::NewLine
 </DockPanel>
 <Border Margin="0,12,0,0" Padding="12,9" CornerRadius="8" Background="{DynamicResource ThemeSubtle}">
 <StackPanel>
-<TextBlock Text="Ctrl + Alt + F9　临时切换连接栏　　 Ctrl + Alt + Break　切换全屏" FontWeight="Medium" TextWrapping="Wrap"/>
-<TextBlock Style="{StaticResource Hint}" TextWrapping="Wrap" Text="临时切换需在控制端保持 MyRDP 运行，可最小化到托盘。若客户端未创建连接栏或快捷键被远程会话接收，请退出全屏后修改设置并重连。"/>
+<TextBlock Text="鼠标在屏幕顶部中央停留 2 秒，即可退出全屏、最小化或断开连接。移开鼠标后菜单自动隐藏。" FontWeight="Medium" TextWrapping="Wrap"/>
+<WrapPanel Margin="0,8,0,6"><TextBlock Text="退出全屏快捷键" VerticalAlignment="Center" Margin="0,0,12,0"/>
+<ComboBox x:Name="ExitFullKey" Width="170" SelectedValuePath="Tag" AutomationProperties.Name="退出全屏快捷键">
+<ComboBoxItem Tag="F6" Content="Ctrl + Alt + F6"/><ComboBoxItem Tag="F7" Content="Ctrl + Alt + F7"/><ComboBoxItem Tag="F8" Content="Ctrl + Alt + F8"/><ComboBoxItem Tag="F10" Content="Ctrl + Alt + F10"/><ComboBoxItem Tag="F11" Content="Ctrl + Alt + F11"/>
+</ComboBox></WrapPanel>
+<TextBlock Style="{StaticResource Hint}" TextWrapping="Wrap" Text="菜单和自定义快捷键适用于前台全屏 mstsc，请保持控制端 MyRDP 运行。Ctrl + Alt + F9 切换已有连接栏。若按键被远端接收，可用鼠标菜单或 Ctrl + Alt + Break 退出全屏。"/>
 <TextBlock x:Name="BarNotice" Foreground="{DynamicResource ThemeWarning}" TextWrapping="Wrap"/>
 </StackPanel></Border>
 </StackPanel></Border>
@@ -1994,9 +1998,102 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
+using System.Drawing;
 namespace MyRDP {
  public sealed class ConnectionBarControl : NativeWindow, IDisposable {
   const int KeyId=0x4D42;
+  const int ExitId=KeyId+1;
+  Keys exitKey=Keys.F8;
+  bool exitRegistered;
+  IntPtr target;
+  int targetPid;
+  readonly Stopwatch dwell=new Stopwatch(), away=new Stopwatch(), confirm=new Stopwatch();
+  Strip strip;
+  [DllImport("user32.dll")] static extern bool PostMessage(IntPtr h,int msg,IntPtr w,IntPtr l);
+  [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h,out Rect rect);
+  [StructLayout(LayoutKind.Sequential)] struct Rect {public int Left,Top,Right,Bottom;}
+  sealed class Strip : Form {
+   protected override bool ShowWithoutActivation {get{return true;}}
+   protected override void WndProc(ref Message m){
+    if(m.Msg==0x21){m.Result=new IntPtr(3);return;} // MA_NOACTIVATE
+    base.WndProc(ref m);
+   }
+   protected override CreateParams CreateParams {
+    get{var cp=base.CreateParams;cp.ExStyle|=0x08000080;return cp;}
+   }
+   public readonly Button disconnect;
+   public Strip(Action<int> run){
+    FormBorderStyle=FormBorderStyle.None;StartPosition=FormStartPosition.Manual;
+    ShowInTaskbar=false;TopMost=true;AutoScaleMode=AutoScaleMode.None;
+    BackColor=Color.FromArgb(34,34,48);
+    float scale;
+    using(var g=CreateGraphics())scale=g.DpiX/96f;
+    int w=(int)(104*scale),height=(int)(42*scale);
+    ClientSize=new Size(w*3+8,height+8);
+    string[] names={"退出全屏","最小化","断开连接"};
+    for(int i=0;i<3;i++){
+     int index=i;
+     var b=new Button{Text=names[i],FlatStyle=FlatStyle.Flat,ForeColor=Color.White,
+      BackColor=i==0?Color.FromArgb(101,74,195):Color.FromArgb(53,53,73),
+      Bounds=new Rectangle(4+i*w,4,w-2,height),Cursor=Cursors.Hand,TabStop=false};
+     b.FlatAppearance.BorderSize=0;
+     b.Click+=delegate{run(index);};
+     Controls.Add(b);
+     if(i==2)disconnect=b;
+    }
+   }
+  }
+  public void SetExitKey(string key){
+   if(exitRegistered)UnregisterHotKey(Handle,ExitId);
+   exitRegistered=false;
+   exitKey=(Keys)Enum.Parse(typeof(Keys),key);
+   Status="";
+  }
+  void Dismiss(){
+   dwell.Reset();away.Reset();confirm.Reset();
+   if(strip!=null){strip.Hide();strip.disconnect.Text="断开连接";}
+  }
+  void Execute(int action){
+   if(target==IntPtr.Zero || GetForegroundWindow()!=target || ActiveClient()!=targetPid ||
+      ClassName(target)!="TscShellContainerClass"){Dismiss();return;}
+   if(action==2 && (!confirm.IsRunning || confirm.ElapsedMilliseconds>=3000)){
+    strip.disconnect.Text="确认断开";confirm.Restart();return;
+   }
+   Dismiss();
+   // SC_RESTORE / SC_MINIMIZE / SC_CLOSE. Let mstsc handle its normal close prompt.
+   if(!PostMessage(target,0x112,new IntPtr(action==0?0xF120:action==1?0xF020:0xF060),IntPtr.Zero))
+    Status="操作失败，请使用 Ctrl + Alt + Break 退出全屏。";
+  }
+  void TrackMenu(int pid){
+   IntPtr h=pid==0?IntPtr.Zero:GetForegroundWindow();
+   if(h!=target || pid!=targetPid){Dismiss();target=h;targetPid=pid;}
+   if(pid==0 || ClassName(h)!="TscShellContainerClass" || OwnerId(h)!=pid)return;
+   if(!exitRegistered)exitRegistered=RegisterHotKey(Handle,ExitId,0x4003,(uint)exitKey);
+   if(!exitRegistered)Status="退出全屏快捷键已被占用，请更换按键。";
+   else if(Status=="退出全屏快捷键已被占用，请更换按键。")Status="";
+   Point pt=Cursor.Position;
+   if(strip!=null && strip.Visible){
+    if(confirm.ElapsedMilliseconds>=3000){confirm.Reset();strip.disconnect.Text="断开连接";}
+    if(Rectangle.Inflate(strip.Bounds,8,8).Contains(pt))away.Reset();
+    else if(!away.IsRunning)away.Start();
+    else if(away.ElapsedMilliseconds>=500)Dismiss();
+    return;
+   }
+   Rectangle screen=Screen.FromPoint(pt).Bounds;
+   Rect r;
+   if(Math.Abs(pt.X-(screen.Left+screen.Width/2))>100 || pt.Y-screen.Top>6 ||
+      !GetWindowRect(h,out r) || r.Left>screen.Left || r.Top>screen.Top ||
+      r.Right<screen.Right || r.Bottom<screen.Bottom || Control.MouseButtons!=MouseButtons.None){
+    dwell.Reset();return;
+   }
+   if(!dwell.IsRunning)dwell.Start();
+   if(dwell.ElapsedMilliseconds<2000)return;
+   dwell.Reset();
+   if(strip==null)strip=new Strip(Execute);
+   strip.Location=new Point(screen.Left+(screen.Width-strip.Width)/2,screen.Top);
+   strip.Show();
+  }
+
   const string Bar="BBarWindowClass";
   delegate bool Visitor(IntPtr hwnd,IntPtr data);
   [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
@@ -2059,6 +2156,8 @@ namespace MyRDP {
    timer.Start();
   }
   void ReleaseKey(){
+   if(exitRegistered)UnregisterHotKey(Handle,ExitId);
+   exitRegistered=false;
    if(registered)UnregisterHotKey(Handle,KeyId);
    registered=false;
   }
@@ -2072,6 +2171,7 @@ namespace MyRDP {
   }
   void Refresh(bool toggle){
    int pid=ActiveClient();
+   TrackMenu(pid);
    if(pid==0){ReleaseKey();return;}
    if(!registered)registered=RegisterHotKey(Handle,KeyId,0x4003,(uint)Keys.F9);
    if(!registered)Status="Ctrl + Alt + F9 已被占用";
@@ -2099,18 +2199,27 @@ namespace MyRDP {
    }
   }
   protected override void WndProc(ref Message m){
+   if(m.Msg==0x312 && m.WParam.ToInt32()==ExitId){Execute(0);return;}
    if(m.Msg==0x312 && m.WParam.ToInt32()==KeyId){Refresh(true);return;}
    base.WndProc(ref m);
   }
   public void Dispose(){
-   timer.Stop();timer.Dispose();ReleaseKey();Restore();DestroyHandle();
+   timer.Stop();timer.Dispose();ReleaseKey();Dismiss();if(strip!=null)strip.Dispose();Restore();DestroyHandle();
   }
  }
 }
 '@
     }
     $script:BarControl=[MyRDP.ConnectionBarControl]::new([bool]$ui.ImmersiveMode.IsChecked)
+    $script:BarControl.SetExitKey($script:Preferences.ExitKey)
 }
+$ui.ExitFullKey.Add_SelectionChanged({
+    $key=[string]$ui.ExitFullKey.SelectedValue
+    if (!$key -or $key -eq $script:Preferences.ExitKey) {return}
+    $script:Preferences.ExitKey=$key
+    if ($script:BarControl) {$script:BarControl.SetExitKey($key)}
+    Invoke-Ui '保存退出全屏快捷键' { Write-LocalJson $script:PrefsPath $script:Preferences }
+})
 $ui.ImmersiveMode.Add_Click({
     if ($script:BarControl) { $script:BarControl.SetDefault([bool]$ui.ImmersiveMode.IsChecked) }
     Invoke-Ui '保存沉浸模式' {
@@ -3545,7 +3654,7 @@ $script:Palette=@{
     Accent=@('#2563EB','#4C8DFF')
     LightText=@('#FFFFFF','#FFFFFF')
 }
-$script:Preferences=[ordered]@{Theme='system';Zoom=100;Immersive=$false;Remember=$true;AutoCheck=$true;Pause=$false;Bounds=$null;Maximized=$false;LayoutVersion=2}
+$script:Preferences=[ordered]@{Theme='system';Zoom=100;Immersive=$false;ExitKey='F8';Remember=$true;AutoCheck=$true;Pause=$false;Bounds=$null;Maximized=$false;LayoutVersion=2}
 $script:DirtyBaseline=@{}
 $script:SchemeSelected=$null
 $script:SavedSchemes=@()
@@ -3725,6 +3834,7 @@ function Init-Preferences {
         if ($p) {
             if ($p.Theme -in @('system','light','dark','gradient-ocean','gradient-aurora','gradient-mint','gradient-sunset')) {$script:Preferences.Theme=$p.Theme}
             if ($p.Zoom -in @(90,100,110,125,150)) {$script:Preferences.Zoom=[int]$p.Zoom}
+            if ($p.ExitKey -cin @('F6','F7','F8','F10','F11')) {$script:Preferences.ExitKey=$p.ExitKey}
             foreach ($k in @('Remember','AutoCheck','Pause','Maximized','Immersive')) {if ($p.$k -is [bool]) {$script:Preferences[$k]=$p.$k}}
             $storedLayoutVersion=if ($p.PSObject.Properties['LayoutVersion']) {[int]$p.LayoutVersion} else {0}
             if ($storedLayoutVersion -lt 2) {
@@ -3740,6 +3850,7 @@ function Init-Preferences {
     Add-Options $ui.AppZoom @(, @('90%',90); , @('100%',100); , @('110%',110); , @('125%',125); , @('150%',150))
     Select-Value $ui.AppTheme $script:Preferences.Theme; Select-Value $ui.AppZoom $script:Preferences.Zoom
     $ui.ImmersiveMode.IsChecked=$script:Preferences.Immersive
+    $ui.ExitFullKey.SelectedValue=$script:Preferences.ExitKey
     $ui.RememberWindow.IsChecked=$script:Preferences.Remember; $ui.AutoCheck.IsChecked=$script:Preferences.AutoCheck; $ui.PauseUpdate.IsChecked=$script:Preferences.Pause
     $window.FontSize=13*$script:Preferences.Zoom/100
     Apply-Theme $script:Preferences.Theme
