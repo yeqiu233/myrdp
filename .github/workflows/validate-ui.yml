@@ -31,6 +31,18 @@ jobs:
           . ([scriptblock]::Create($init.Extent.Text))
           Initialize-SessionOsd
           if (!('MyRDP.Overlay' -as [type]) -or !('MyRDP.ConnectionBarControl' -as [type])) { throw 'OSD types missing' }
+          $barPanel = [MyRDP.ConnectionBarControl]::new($false)
+          $probe = [MyRDP.ConnectionBarControl].GetMethod('StandalonePresent', [Reflection.BindingFlags]'NonPublic,Instance')
+          try {
+            $barOsd = [MyRDP.ConnectionBarControl]::new($false,$true)
+            try {
+              if (!$probe.Invoke($barPanel,$null) -or $probe.Invoke($barOsd,$null)) { throw 'OSD receiver ownership failed' }
+              $barOsd.SetExitKey('F8')
+              $barOsd.ReceiveRequests($true)
+              $barOsd.SetDefault($true)
+            } finally { $barOsd.Dispose() }
+            if ($probe.Invoke($barPanel,$null)) { throw 'Panel receiver handoff failed' }
+          } finally { $barPanel.Dispose() }
           $source = Get-Content -LiteralPath $path -Raw
           $pattern = '(?s)\[xml\]\$xaml\s*=\s*@''\r?\n(.*?)\r?\n''@'
           $match = [regex]::Match($source, $pattern)
