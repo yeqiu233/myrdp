@@ -22,6 +22,15 @@ jobs:
           if ($errors.Count -gt 0) {
             $errors | Format-List | Out-String | Write-Error
           }
+          $init = [System.Management.Automation.Language.Parser]::ParseFile($path, [ref]$tokens, [ref]$errors).Find({
+            param($node)
+            $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Initialize-SessionOsd'
+          }, $true)
+          if (!$init) { throw 'Missing OSD initialization' }
+          function Write-AppLog($category,$message) { Write-Warning $message }
+          . ([scriptblock]::Create($init.Extent.Text))
+          Initialize-SessionOsd
+          if (!('MyRDP.Overlay' -as [type]) -or !('MyRDP.ConnectionBarControl' -as [type])) { throw 'OSD types missing' }
           $source = Get-Content -LiteralPath $path -Raw
           $pattern = '(?s)\[xml\]\$xaml\s*=\s*@''\r?\n(.*?)\r?\n''@'
           $match = [regex]::Match($source, $pattern)
