@@ -1,7 +1,506 @@
 ﻿# MyRDP
-$script:AppVersion = '1.1.71'
+param([switch]$OsdOnly)
+$script:AppVersion = '1.1.72'
 $script:AppIconPngBase64 = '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'
 $ErrorActionPreference = 'Stop'
+function Initialize-SessionOsd {
+    if ('MyRDP.Overlay' -as [type]) { return }
+    Add-Type -ReferencedAssemblies 'System.dll','System.Core.dll','System.Xml.dll','System.Windows.Forms.dll','System.Drawing.dll','System.Management.dll' -TypeDefinition @'
+using System;
+using System.Management;
+using System.Windows.Forms;
+using System.Drawing;
+using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Xml;
+namespace MyRDP {
+// This message loop belongs to the interactive user session, not the main panel.
+public sealed class OsdContext : ApplicationContext {
+ readonly EventWaitHandle stop;
+ readonly System.Windows.Forms.Timer poll=new System.Windows.Forms.Timer();
+ readonly NotifyIcon tray=new NotifyIcon();
+ readonly ContextMenuStrip menu=new ContextMenuStrip();
+ readonly ToolStripMenuItem toggle=new ToolStripMenuItem("暂停自动显示");
+ Overlay overlay;
+ bool paused,closing,muted;
+ string active="";
+ public OsdContext(EventWaitHandle signal){
+  stop=signal;
+  tray.Icon=SystemIcons.Information;
+  tray.Text="MyRDP OSD · 等待 RDP 接入";
+  toggle.Click+=delegate{paused=!(paused || muted);muted=false;RefreshSession();};
+  menu.Items.Add(toggle);
+  menu.Items.Add("退出独立 OSD",null,delegate{ExitThread();});
+  tray.ContextMenuStrip=menu;
+  tray.Visible=true;
+  poll.Interval=1000;
+  poll.Tick+=delegate{if(stop.WaitOne(0)){ExitThread();return;}RefreshSession();};
+  poll.Start();
+ }
+ void CloseOverlay(){
+  if(overlay==null)return;
+  closing=true;
+  try{overlay.Close();}finally{closing=false;overlay=null;}
+ }
+ void RefreshSession(){
+  string current=Overlay.CurrentName();
+  if(current=="Console")current="";
+  if(current!=active){CloseOverlay();muted=false;active=current;}
+  if(paused || muted || current==""){
+   CloseOverlay();
+   tray.Text=paused?"MyRDP OSD · 已暂停":muted?"MyRDP OSD · 本次已隐藏":"MyRDP OSD · 等待 RDP 接入";
+  }else if(overlay==null){
+   overlay=new Overlay();
+   overlay.FormClosed+=delegate{
+    overlay=null;
+    if(!closing)muted=true;
+   };
+   overlay.Show();
+   tray.Text="MyRDP OSD · 正在显示";
+  }
+  toggle.Text=paused || muted?"恢复自动显示":"暂停自动显示";
+ }
+ protected override void ExitThreadCore(){
+  poll.Stop();CloseOverlay();tray.Visible=false;
+  base.ExitThreadCore();
+ }
+ protected override void Dispose(bool disposing){
+  if(disposing){poll.Dispose();CloseOverlay();tray.Dispose();menu.Dispose();}
+  base.Dispose(disposing);
+ }
+}
+public class Overlay:Form {
+ protected override bool ShowWithoutActivation { get{return true;} }
+ [DllImport("user32.dll")] static extern bool RegisterHotKey(IntPtr h,int id,uint mods,uint key);
+ [DllImport("user32.dll")] static extern bool UnregisterHotKey(IntPtr h,int id);
+
+ volatile string session=CurrentName();
+ static string SessionName(){
+  IntPtr ptr;int size;
+  if(Query(IntPtr.Zero,-1,6,out ptr,out size)){
+   try{if(size>2)return Marshal.PtrToStringUni(ptr);}finally{WTSFreeMemory(ptr);}
+  }
+  return "";
+ }
+ string fps="--",rate="--";
+ bool hot;
+ System.Windows.Forms.Timer clock=new System.Windows.Forms.Timer();
+ int busy;
+ Point anchor;
+ public static string CurrentName(){
+  IntPtr p;int n;
+  if(!Query(IntPtr.Zero,-1,16,out p,out n))return "";
+  try{
+   if(n<2)return "";
+   int proto=Marshal.ReadInt16(p);
+   if(proto==0)return "Console";
+   if(proto!=2)return "";
+  }finally{WTSFreeMemory(p);}
+  if(!Query(IntPtr.Zero,-1,8,out p,out n))return "";
+  try{if(n<4 || Marshal.ReadInt32(p)!=0)return "";}finally{WTSFreeMemory(p);}
+  return SessionName();
+ }
+ static string Key(string name){return Regex.Replace(name.Trim(),@"[#\s-]+"," ").ToUpperInvariant();}
+ public static bool Same(string id,string name){
+  return id.Length>0 && id!="Console" && Key(id)==Key(name);
+ }
+ string note="",profileNote="";
+ readonly Queue<string> history=new Queue<string>();
+ public string Diagnostics {get{return String.Join(Environment.NewLine,history.ToArray());}}
+ string status="";
+ void Record(string msg){
+  if(msg==status && history.Count>0)return;
+  bool paused=session=="" || session=="Console" || msg.StartsWith("采样") || msg.StartsWith("会话变化");
+  if(paused!=inactive){inactive=paused;FitPanel();}
+  status=msg;
+  history.Enqueue(DateTime.Now.ToString("HH:mm:ss")+"  "+msg);
+  while(history.Count>8)history.Dequeue();
+ }
+ Dictionary<string,CounterSample> prior=new Dictionary<string,CounterSample>();
+ void Fallback(string type,Dictionary<string,double> d){
+  try{
+   var category=new PerformanceCounterCategory("RemoteFX "+type);
+   var rows=category.ReadCategory();
+   foreach(string key in rows.Keys){
+    string k=Regex.Replace(key,"[^A-Za-z0-9]","").ToLowerInvariant();
+    if(k=="outputframessecond" || k=="outputframessec")k="outputframespersecond";
+    if(!Regex.IsMatch(k,"^(outputframespersecond|averageencodingtime|current(tcp|udp)(rtt|bandwidth)|(tcp|udp)sentrate|lossrate)$") || d.ContainsKey(k))continue;
+    var instances=rows[key];
+    string found=null;
+    foreach(string id in instances.Keys)if(Same(session,id)){if(found!=null){found=null;break;}found=id;}
+    if(found==null)continue;
+    var sample=instances[found].Sample;
+    CounterSample old;
+    if(prior.TryGetValue(k,out old) && sample.TimeStamp>old.TimeStamp){
+     double value=CounterSample.Calculate(old,sample);
+     if(value>=0 && value<4294967295)d[k]=value;
+    }
+    prior[k]=sample;
+   }
+  }catch(Exception ex){note+=" 备用源 "+ex.GetType().Name;}
+ }
+ string[] values=new string[7];
+ string[] labels={"分辨率","编码耗时","编码格式","真彩模式","传输协议","网络丢包率","可用带宽"};
+ long connect;
+ DateTime check;
+ string codec="未确认",color="未确认";
+ Dictionary<string,double> Read(string type){
+  var d=new Dictionary<string,double>(StringComparer.OrdinalIgnoreCase);
+  try{
+   using(var q=new ManagementObjectSearcher("SELECT * FROM Win32_PerfFormattedData_Counters_RemoteFX"+type))
+   using(var rows=q.Get()){
+    foreach(ManagementObject row in rows)using(row){
+     if(!Same(session,Convert.ToString(row["Name"])))continue;
+     if(d.Count>0){note+=type+" 多实例冲突 ";d.Clear();return d;}
+     foreach(PropertyData p in row.Properties){
+      double n;
+      if(p.Value!=null && Double.TryParse(p.Value.ToString(),out n) && n>=0 && n<4294967295)d[p.Name]=n;
+     }
+    }
+   }
+   if(d.Count==0)note+=type+" 未匹配实例 ";
+  }catch(ManagementException ex){note+=type+" "+(ex.ErrorCode==ManagementStatus.InvalidClass?"缺少计数器":ex.ErrorCode.ToString())+" ";}
+  catch(UnauthorizedAccessException){note+=type+" 权限不足 ";}
+  catch(Exception ex){note+=type+" "+ex.GetType().Name+" ";}
+  if(type=="Graphics"?(!d.ContainsKey("OutputFramesPerSecond") || !d.ContainsKey("AverageEncodingTime")):
+   (!d.ContainsKey("CurrentTCPRTT") || !d.ContainsKey("CurrentUDPRTT") || !d.ContainsKey("LossRate") || !d.ContainsKey("TCPSentRate") || !d.ContainsKey("UDPSentRate") || !d.ContainsKey("CurrentTCPBandwidth") || !d.ContainsKey("CurrentUDPBandwidth"))){
+   int before=d.Count;Fallback(type,d);if(d.Count>before)note+=type+" 已用备用计数器 ";
+  }
+  return d;
+ }
+ static double Get(Dictionary<string,double> d,string key){double v;return d.TryGetValue(key,out v)?v:-1;}
+ static string Metric(double v,string unit){return v<0?"--":v.ToString("0.##")+unit;}
+ static string Channels(double t,double u,string unit){
+  if(t<=0 && u<=0)return "--";
+  return (t>0?"TCP "+Metric(t,""):"")+(t>0 && u>0?"   /   ":"")+(u>0?"UDP "+Metric(u,""):"")+unit;
+ }
+ static string ReadEvents(string channel,string filter,int count,bool render){
+  var si=new ProcessStartInfo(Path.Combine(Environment.SystemDirectory,"wevtutil.exe"),
+   "qe Microsoft-Windows-"+channel+"/Operational /rd:true /c:"+count+" /uni:true /f:"+(render?"RenderedXml":"xml")+" /q:\""+filter+"\"");
+  si.UseShellExecute=false;si.CreateNoWindow=true;si.RedirectStandardOutput=true;
+  si.StandardOutputEncoding=System.Text.Encoding.Unicode;
+  using(var p=Process.Start(si)){
+   var output=p.StandardOutput.ReadToEndAsync();
+   if(!p.WaitForExit(1800)){try{p.Kill();}catch{}throw new TimeoutException();}
+   if(p.ExitCode!=0)throw new InvalidOperationException("事件读取失败 "+p.ExitCode);
+   return output.Result.TrimStart('\uFEFF');
+  }
+ }
+ static XmlDocument Document(string xml){
+  var doc=new XmlDocument();doc.XmlResolver=null;
+  doc.LoadXml("<root>"+Regex.Replace(xml,@"<\?xml[^?]*\?>","")+"</root>");
+  return doc;
+ }
+ static DateTime SessionTime(int sid){
+  string xml=ReadEvents("TerminalServices-LocalSessionManager","*[System[(EventID=21 or EventID=25)]]",64,false);
+  foreach(XmlNode e in Document(xml).SelectNodes("//*[local-name()='Event']")){
+   var id=e.SelectSingleNode(".//*[local-name()='SessionID' or @Name='SessionID']");
+   var time=e.SelectSingleNode(".//*[local-name()='TimeCreated']/@SystemTime");
+   if(id!=null && id.InnerText==sid.ToString() && time!=null)return XmlConvert.ToDateTime(time.Value,XmlDateTimeSerializationMode.Utc);
+  }
+  return DateTime.MinValue;
+ }
+ void Profile(){
+  if(DateTime.UtcNow<check)return;
+  check=DateTime.UtcNow.AddSeconds(30);
+  codec=color="未确认";
+  try{
+   int sid;using(var self=Process.GetCurrentProcess())sid=self.SessionId;
+   DateTime when=connect>0 && connect<=DateTime.UtcNow.AddMinutes(1).ToFileTimeUtc()?DateTime.FromFileTimeUtc(connect):DateTime.MinValue;
+   if(when.Year<2000)when=SessionTime(sid);
+   if(when.Year<2000){profileNote="无会话连接时间";return;}
+   for(int attempt=0;attempt<2;attempt++){
+   string format="yyyy-MM-ddTHH:mm:ss.fffZ";
+   string filter="*[System[EventID=162 and TimeCreated[@SystemTime>='"+when.AddSeconds(-30).ToString(format,System.Globalization.CultureInfo.InvariantCulture)+"' and @SystemTime<='"+when.AddSeconds(45).ToString(format,System.Globalization.CultureInfo.InvariantCulture)+"']]]";
+   string xml;
+   try{xml=ReadEvents("RemoteDesktopServices-RdpCoreTS",filter,16,true);}
+   catch(InvalidOperationException){xml=ReadEvents("RemoteDesktopServices-RdpCoreTS",filter,16,false);}
+   if(attempt==0 && connect>0 && String.IsNullOrWhiteSpace(xml)){
+    DateTime alt=SessionTime(sid);
+    if(alt.Year>=2000 && Math.Abs((alt-when).TotalSeconds)>1 && Math.Abs((alt-when).TotalSeconds)<180){when=alt;continue;}
+   }
+   Parse(xml);break;
+   }
+  }catch(Exception ex){profileNote="编码日志读取异常 "+ex.GetType().Name+" "+ex.Message;}
+ }
+ static int Number(string raw){
+  int n;
+  if(raw.StartsWith("0x",StringComparison.OrdinalIgnoreCase))
+   return Int32.TryParse(raw.Substring(2),System.Globalization.NumberStyles.HexNumber,System.Globalization.CultureInfo.InvariantCulture,out n)?n:-1;
+  return Int32.TryParse(raw,out n)?n:-1;
+ }
+ void Parse(string xml){
+  codec=color="未确认";
+  var events=Document(xml).SelectNodes("//*[local-name()='Event']");
+  profileNote="连接时段无 162 事件";
+  if(events.Count==0)return;
+  XmlNode selected=null,unknown=null;int matched=0,unbound=0;
+  int sid;using(var self=Process.GetCurrentProcess())sid=self.SessionId;
+  foreach(XmlNode e in events){
+   var id=e.SelectSingleNode(".//*[local-name()='Data' and (@Name='SessionID' or @Name='SessionId')]");
+   if(id==null){unknown=e;unbound++;}
+   else if(Number(id.InnerText)==sid){selected=e;matched++;}
+  }
+  if(matched==0 && unbound==1)selected=unknown;
+  if(selected==null || matched>1){profileNote="162 事件未唯一匹配当前会话";return;}
+  var fields=selected.SelectNodes(".//*[local-name()='Data']");
+  string avc="",profile="",detail="";
+  foreach(XmlElement field in fields){
+   string k=field.GetAttribute("Name").ToLowerInvariant();
+   string v=field.InnerText.Trim();
+   if(k=="avcenabled" || k=="avcavailable" || k=="isavcavailable")avc=v;
+   if(k=="profileidnum" || k=="initialprofile" || k=="profileid" || k=="profile")profile=v;
+   if(k.Contains("profile") || k=="codec" || k=="chroma" || k=="chromasubsampling" || k=="")detail+=" "+v;
+  }
+  if(fields.Count==2 && avc=="" && profile=="" && !((XmlElement)fields[0]).HasAttribute("Name") && !((XmlElement)fields[1]).HasAttribute("Name")){
+   avc=fields[0].InnerText;profile=fields[1].InnerText;
+  }
+  var message=selected.SelectSingleNode(".//*[local-name()='RenderingInfo']/*[local-name()='Message']");
+  if(message!=null)detail+=" "+message.InnerText;
+  detail=detail.ToLowerInvariant();
+  if(avc=="")avc=Regex.Match(detail,@"avc\s+(?:available|enabled)\s*[:：]\s*(\d+)").Groups[1].Value;
+  if(profile=="")profile=Regex.Match(detail,@"initial profile\s*[:：]\s*(0x[0-9a-f]+|\d+)").Groups[1].Value;
+  bool enabled=Number(avc)==1 || avc.Equals("true",StringComparison.OrdinalIgnoreCase);
+  bool hevc=Regex.IsMatch(detail,@"hevc(?:444|420)?profile|\bh\.?265\b");
+  bool full=detail.Contains("avc444") || (enabled && Number(profile)==2048 && !hevc);
+  bool c444=full || detail.Contains("4:4:4") || detail.Contains("hevc444");
+  bool c420=detail.Contains("avc420") || detail.Contains("4:2:0") || detail.Contains("hevc420");
+  if(hevc)codec="H.265";
+  else if(full || detail.Contains("avc420") || Regex.IsMatch(detail,@"\bh\.?264\b"))codec="H.264";
+  else if(Number(profile)==2)codec="混合编码";
+  if(c444!=c420)color=c444?"4:4:4":"4:2:0";
+  profileNote="事件 162 初始协商（"+(matched==1?"会话 ID":"时间匹配")+"） AVC="+avc+" Profile="+profile+" → "+codec+" / "+color;
+ }
+ [DllImport("wtsapi32.dll",EntryPoint="WTSQuerySessionInformationW")]
+ static extern bool Query(IntPtr server,int sessionId,int info,out IntPtr buffer,out int size);
+ [DllImport("wtsapi32.dll")] static extern void WTSFreeMemory(IntPtr buffer);
+ uint previous;
+ long last;
+ void Rate(out double mbps,out long connectedAt){
+  connectedAt=0;
+  mbps=-1;
+  IntPtr ptr;int size;
+  if(!Query(IntPtr.Zero,-1,24,out ptr,out size)){note+=" WTS 统计不可用";last=0;return;}
+  try{
+   if(size<16)return;
+   // WTSINFOW ends with five LARGE_INTEGER fields, starting with ConnectTime.
+   long start=size>=208?Marshal.ReadInt64(ptr,size-40):0;
+   if(start>0 && start<=DateTime.UtcNow.ToFileTimeUtc()){
+    connectedAt=start;
+    if(start!=connect){connect=start;ResetSample();}
+   }
+   uint current=unchecked((uint)Marshal.ReadInt32(ptr,12));
+   long now=System.Diagnostics.Stopwatch.GetTimestamp();
+   double seconds=(now-last)/(double)System.Diagnostics.Stopwatch.Frequency;
+   if(last!=0 && seconds>0 && current>=previous)mbps=(current-previous)*8.0/seconds/1000000;
+   previous=current;last=now;
+  }finally{WTSFreeMemory(ptr);}
+ }
+ string recent="";
+ DateTime seen;
+ string Transport(double tcp,double udp){
+  if(tcp>0 || udp>0){
+   recent=udp>0?(tcp>0?"TCP + UDP":"UDP"):"TCP";
+   seen=DateTime.UtcNow;return recent;
+  }
+  if(tcp<0 && udp<0)return "--";
+  return recent!="" && (DateTime.UtcNow-seen).TotalSeconds<=15?recent+"（最近）":"暂无发送";
+ }
+ void ResetSample(){
+  recent="";prior.Clear();last=0;check=DateTime.MinValue;profileNote="";
+  codec=color="未确认";
+ }
+ DateTime started;
+ void ClearMetrics(string reason){
+  miniConnectedAt=0;fps=latency=rate="--";values=new string[7];Record(reason);Invalidate();
+ }
+ void Tick(object sender,EventArgs e){
+  if(Interlocked.Exchange(ref busy,1)!=0){
+   if((DateTime.UtcNow-started).TotalSeconds>5)ClearMetrics("采样超时，等待读取恢复");
+   return;
+  }
+  started=DateTime.UtcNow;
+  ThreadPool.QueueUserWorkItem(delegate{
+   try{
+    string id=CurrentName();
+    if(id!=session){session=id;connect=0;ResetSample();}
+    if(id=="" || id=="Console"){
+     BeginInvoke((MethodInvoker)delegate{ClearMetrics(id==""?"未检测到活动 RDP 会话":"本地 Console · 请在远程桌面内打开");});
+     return;
+    }
+    note="";
+    double mbps;long connectedAt;Rate(out mbps,out connectedAt);
+    var g=Read("Graphics");var n=Read("Network");
+    Profile();
+    double tcp=Get(n,"TCPSentRate"),udp=Get(n,"UDPSentRate"),loss=Get(n,"LossRate");
+    string protocol=Transport(tcp,udp);
+    double t=Get(n,"CurrentTCPRTT"),u=Get(n,"CurrentUDPRTT");
+    double rt=(udp>0 || (tcp<=0 && protocol.Contains("UDP")))?u:t;
+    if(rt<=0)rt=Math.Max(t,u);
+    if(Get(g,"OutputFramesPerSecond")<0)note+=" FPS 无数据";
+    if(t<=0 && u<=0)note+=" RTT 无数据";
+    if(loss<0 || loss>100)note+=" 丢包率不可用";
+    if(Get(n,"CurrentTCPBandwidth")<=0 && Get(n,"CurrentUDPBandwidth")<=0)note+=" 无带宽估计";
+    if(mbps<0 && tcp>=0 && udp>=0)mbps=(tcp+udp)/1000000;
+    double available=Get(n,udp>0?"CurrentUDPBandwidth":"CurrentTCPBandwidth");
+    if(available<=0 && udp<=0 && tcp<=0)available=Get(n,"CurrentUDPBandwidth");
+    string r=mbps<0?"--":Math.Max(0.01,mbps).ToString("0.00",System.Globalization.CultureInfo.InvariantCulture);
+    string estimate=available>0?(available/1000).ToString("0.##")+" Mbps":"-- Mbps";
+    var a=new string[]{"",Metric(Get(g,"AverageEncodingTime")," ms"),codec,color,protocol,
+     loss<=100?Metric(loss," %"):"--",
+     Channels(Get(n,"CurrentTCPBandwidth")/1000,Get(n,"CurrentUDPBandwidth")/1000," Mbps")};
+    string report=id+" "+note+" "+profileNote;
+    if(CurrentName()!=id || (DateTime.UtcNow-started).TotalSeconds>5){
+     ResetSample();BeginInvoke((MethodInvoker)delegate{ClearMetrics("会话变化或采样超时，正在重新匹配");});return;
+    }
+    BeginInvoke((MethodInvoker)delegate{Record(report);latency=rt>0?Metric(rt,""):"--";fps=Metric(Get(g,"OutputFramesPerSecond"),"");rate=r;miniConnectedAt=connectedAt;miniBandwidth=estimate;values=a;Invalidate();});
+   }catch(Exception ex){
+    string err="采样异常 "+ex.GetType().Name;
+    if(!IsDisposed && IsHandleCreated)try{BeginInvoke((MethodInvoker)delegate{ClearMetrics(err);});}catch(InvalidOperationException){}
+   }finally{Interlocked.Exchange(ref busy,0);}
+  });
+ }
+ const int DetailTop=68, RowHeight=22;
+ const int MiniWidth=148, MiniLine=16;
+ static readonly string[] MiniLabels={"时间","分辨率","协议","编码","色彩","帧率","码率","延迟","编码耗时","丢包率","带宽"};
+ bool compact=true,inactive;
+ long miniConnectedAt;
+ string miniBandwidth="-- Mbps";
+ static string ConnectionTime(long start,long now){
+  if(start<=0 || start>now)return "--:--:--";
+  TimeSpan t=TimeSpan.FromTicks(now-start);
+  return String.Format("{0:00}:{1:00}:{2:00}",(long)t.TotalHours,t.Minutes,t.Seconds);
+ }
+ void PaintMini(Graphics g){
+  string timer=ConnectionTime(miniConnectedAt,DateTime.UtcNow.ToFileTimeUtc());
+  string transport=(values[4]??"--").Replace("TCP + UDP","TCP+UDP");
+  Rectangle screen=Screen.FromControl(this).Bounds;
+  string resolution=screen.Width+"×"+screen.Height;
+  string[] rows={timer,resolution,transport,values[2]??"--",values[3]??"--",fps+" fps",rate+" Mbps",latency+" ms",values[1]??"--",(values[5]??"--").Replace(" %","%"),miniBandwidth};
+  using(var label=new Font("Microsoft YaHei UI",11,GraphicsUnit.Pixel))
+  using(var font=new Font("Consolas",12,GraphicsUnit.Pixel))
+  using(var muted=new SolidBrush(Color.FromArgb(197,208,229)))
+  using(var ink=new SolidBrush(Color.FromArgb(249,250,255))){
+   for(int i=0;i<rows.Length;i++){
+    int y=4+i*MiniLine;
+    Label(g,MiniLabels[i],label,muted,4,y,52,MiniLine,StringAlignment.Near);
+    Label(g,rows[i],i==2 || i==3 || i==4?label:font,ink,56,y,MiniWidth-60,MiniLine,StringAlignment.Far);
+   }
+  }
+ }
+ float scale=1;
+ string latency="--";
+ void FitPanel(){
+  bool mini=compact && !inactive;
+  int width=inactive?188:mini?MiniWidth:336;
+  int height=inactive?36:mini?MiniLabels.Length*MiniLine+8:DetailTop+labels.Length*RowHeight+10;
+  ClientSize=new Size((int)Math.Ceiling(width*scale),(int)Math.Ceiling(height*scale));
+  int r=(int)((mini || inactive?6:24)*scale),w=ClientSize.Width,h=ClientSize.Height;
+  using(var outline=new System.Drawing.Drawing2D.GraphicsPath()){
+   outline.AddArc(0,0,r,r,180,90);
+   outline.AddArc(w-r,0,r,r,270,90);
+   outline.AddArc(w-r,h-r,r,r,0,90);
+   outline.AddArc(0,h-r,r,r,90,90);
+   outline.CloseFigure();
+   Region=new Region(outline);
+  }
+  var area=Screen.FromControl(this).WorkingArea;
+  Location=new Point(Math.Max(area.Left,Math.Min(Left,area.Right-w)),Math.Max(area.Top,Math.Min(Top,area.Bottom-h)));
+  Invalidate();
+ }
+ protected override void OnMouseDoubleClick(MouseEventArgs e){
+  if(e.Button!=MouseButtons.Left)return;
+  if(inactive)return;
+  int right=Right;
+  bool alignRight=Left+Width/2>Screen.FromControl(this).WorkingArea.Left+Screen.FromControl(this).WorkingArea.Width/2;
+  compact=!compact;FitPanel();
+  if(alignRight)Left=Math.Max(Screen.FromControl(this).WorkingArea.Left,right-Width);
+ }
+ public Overlay(){
+  FormBorderStyle=FormBorderStyle.None;ControlBox=false;TopMost=true;ShowInTaskbar=false;
+  DoubleBuffered=true;Opacity=.82;BackColor=Color.FromArgb(9,12,27);
+  AutoScaleMode=AutoScaleMode.None;StartPosition=FormStartPosition.Manual;
+  using(var g=CreateGraphics())scale=Math.Max(1f,g.DpiX/96f);
+  inactive=session=="" || session=="Console";
+  var area=Screen.PrimaryScreen.WorkingArea;
+  Location=new Point(area.Right-(int)((MiniWidth+16)*scale),area.Top+16);
+  FitPanel();
+  Cursor=Cursors.SizeAll;
+  MouseDown+=delegate(object o,MouseEventArgs e){if(e.Button==MouseButtons.Left)anchor=e.Location;};
+  MouseMove+=delegate(object o,MouseEventArgs e){if(e.Button==MouseButtons.Left && Capture)Location=new Point(Left+e.X-anchor.X,Top+e.Y-anchor.Y);};
+  MouseWheel+=delegate(object o,MouseEventArgs e){Opacity=Math.Min(1,Math.Max(.55,Opacity+.05*Math.Sign(e.Delta)));};
+  Shown+=delegate{hot=RegisterHotKey(Handle,1,0x4003,(uint)Keys.F10);clock.Interval=1000;clock.Tick+=Tick;clock.Start();Tick(null,null);};
+  FormClosed+=delegate{clock.Stop();clock.Dispose();if(hot)UnregisterHotKey(Handle,1);};
+ }
+ public bool HotkeyReady {get{return hot;}}
+ protected override void WndProc(ref Message m){
+  if(m.Msg==0x312 && m.WParam.ToInt32()==1){Close();return;}base.WndProc(ref m);
+ }
+ static void Label(Graphics g,string text,Font font,Brush brush,int x,int y,int w,int h,StringAlignment align){
+  using(var fmt=new StringFormat()){
+   fmt.Alignment=align;fmt.LineAlignment=StringAlignment.Center;
+   fmt.FormatFlags=StringFormatFlags.NoWrap;fmt.Trimming=StringTrimming.EllipsisCharacter;
+   g.DrawString(text,font,brush,new RectangleF(x,y,w,h),fmt);
+  }
+ }
+ protected override void OnPaint(PaintEventArgs e){
+  Graphics g=e.Graphics;g.ScaleTransform(scale,scale);
+  g.TextRenderingHint=System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+  if(inactive || session=="" || session=="Console"){
+   string message=status.Contains("Console")?"请在远程桌面内打开":status.StartsWith("采样")?"采样异常，正在重试":"等待 RDP 会话";
+   using(var hint=new Font("Microsoft YaHei UI",12,GraphicsUnit.Pixel))
+    Label(g,message,hint,Brushes.White,2,0,(int)(ClientSize.Width/scale)-4,(int)(ClientSize.Height/scale),StringAlignment.Center);
+   return;
+  }
+  if(compact){PaintMini(g);return;}
+  using(var small=new Font("Microsoft YaHei UI",12,GraphicsUnit.Pixel))
+  using(var big=new Font("Segoe UI",21,FontStyle.Bold,GraphicsUnit.Pixel))
+  using(var medium=new Font("Segoe UI",16,FontStyle.Bold,GraphicsUnit.Pixel))
+  using(var muted=new SolidBrush(Color.FromArgb(175,186,200)))
+  using(var accent=new SolidBrush(Color.FromArgb(89,239,185)))
+  using(var line=new Pen(Color.FromArgb(51,59,71))){
+   string[] stats={fps,rate,latency};
+   string[] units={"帧率  FPS","码率  Mbps","延迟  ms"};
+   for(int i=0;i<3;i++){
+    if(i>0)g.DrawLine(line,i*112,15,i*112,45);
+    Label(g,stats[i],stats[i].Length>7?medium:big,i==0?accent:Brushes.White,i*112,4,112,29,StringAlignment.Center);
+    Label(g,units[i],small,muted,i*112,32,112,21,StringAlignment.Center);
+   }
+   g.DrawLine(line,15,60,321,60);
+   Rectangle b=Screen.FromControl(this).Bounds;
+   values[0]=b.Width+" × "+b.Height+(Screen.AllScreens.Length>1?"（所在屏）":"");
+   for(int i=0;i<labels.Length;i++){
+    int y=DetailTop+i*RowHeight;
+    Label(g,labels[i],small,muted,14,y,99,RowHeight,StringAlignment.Near);
+    Label(g,values[i]??"--",small,Brushes.White,113,y,209,RowHeight,StringAlignment.Far);
+   }
+  }
+ }
+}
+}
+'@
+}
+$script:OsdSignalName='Local\MyRDP-OSD-'+[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+if ($OsdOnly) {
+    $first=$false
+    $signal=[Threading.EventWaitHandle]::new($false,[Threading.EventResetMode]::ManualReset,$script:OsdSignalName,[ref]$first)
+    try {
+        if (!$first) { return }
+        Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+        Initialize-SessionOsd
+        [Windows.Forms.Application]::EnableVisualStyles()
+        $context=[MyRDP.OsdContext]::new($signal)
+        try { [Windows.Forms.Application]::Run($context) } finally { $context.Dispose() }
+    } catch {
+        Add-Type -AssemblyName System.Windows.Forms
+        [void][Windows.Forms.MessageBox]::Show($_.Exception.Message,'MyRDP OSD 启动失败')
+    } finally { $signal.Dispose() }
+    return
+}
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     Start-Process "$PSHOME\powershell.exe" -Verb RunAs -WindowStyle Hidden -ArgumentList ('-NoProfile -STA -ExecutionPolicy Bypass -File "' + $PSCommandPath + '"')
@@ -329,9 +828,9 @@ $nl = [Environment]::NewLine
 </Grid></StackPanel></Border>
 <Border x:Name="NetworkDiagnosticsModule" Grid.Row="2" Grid.RowSpan="2" Margin="0,0,0,12">
 <Grid>
-<Grid.ColumnDefinitions><ColumnDefinition Width="0.95*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="1.05*"/></Grid.ColumnDefinitions>
+<Grid.ColumnDefinitions><ColumnDefinition Width="0.95*"/><ColumnDefinition Width="1.05*"/></Grid.ColumnDefinitions>
 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-<StackPanel>
+<StackPanel Margin="0,0,6,0">
 <Border x:Name="NetworkToolsPanel" Style="{StaticResource Card}" Padding="16,14" Margin="0,0,0,12">
 <StackPanel>
 <StackPanel Orientation="Horizontal"><Border Background="{DynamicResource ThemeSelection}" Width="28" Height="28" CornerRadius="8" Margin="0,0,9,0"><TextBlock Text="&#xE774;" FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="{DynamicResource ThemeAccent}" VerticalAlignment="Center" HorizontalAlignment="Center"/></Border><TextBlock Text="常用检测" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
@@ -350,7 +849,7 @@ $nl = [Environment]::NewLine
 <Button x:Name="TsNetcheck" AutomationProperties.Name="网络环境" HorizontalAlignment="Stretch" Padding="4,7" Margin="4,0" MinHeight="40"><DockPanel><TextBlock Text="&#xE701;" FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="{DynamicResource ThemeAccent}" VerticalAlignment="Center" HorizontalAlignment="Center"/><TextBlock Text="网络环境" Margin="7,0,0,0" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center"/></DockPanel></Button>
 </UniformGrid></StackPanel></Border>
 </StackPanel>
-<Border x:Name="NetworkReportPanel" Grid.Column="2" Style="{StaticResource Card}" Padding="16,14" Margin="0">
+<Border x:Name="NetworkReportPanel" Grid.Column="1" Grid.Row="0" Style="{StaticResource Card}" Padding="16,14" Margin="6,0,0,0">
 <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
 <DockPanel Margin="0,0,0,12">
 <Button x:Name="NetExport" Content="导出报告" DockPanel.Dock="Right" Margin="0" MinHeight="32" Padding="12,5"/>
@@ -371,15 +870,15 @@ $nl = [Environment]::NewLine
 <Expander x:Name="ClientReportDetails" Header="详细输出" IsExpanded="False" Margin="0,12,0,0">
 <TextBox x:Name="ClientReport" Style="{StaticResource Report}" Height="165" Margin="0,8,0,0"/>
 </Expander></StackPanel></Grid></Border>
-<Border Grid.ColumnSpan="3" Grid.Row="1" Style="{StaticResource Card}" Padding="16,12" Margin="0,12,0,0">
-<Expander x:Name="NetworkAdvancedTools" Header="更多诊断工具" IsExpanded="False">
+<Border Grid.ColumnSpan="2" Grid.Row="1" Style="{StaticResource Card}" Margin="0,12,0,0"/>
+<Expander x:Name="NetworkAdvancedTools" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="1" Margin="16,24,16,12" Header="更多诊断工具" IsExpanded="False">
 <UniformGrid Columns="5" Margin="-4,12,-4,0">
 <Button x:Name="NetAdapters" AutomationProperties.Name="网卡速率" HorizontalAlignment="Stretch" Padding="4,7" Margin="4,0" MinHeight="40"><DockPanel><TextBlock Text="&#xE968;" FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="{DynamicResource ThemeAccent}" VerticalAlignment="Center" HorizontalAlignment="Center"/><TextBlock Text="网卡速率" Margin="7,0,0,0" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center"/></DockPanel></Button>
 <Button x:Name="NetMtu" AutomationProperties.Name="IPv4 MTU 探测" HorizontalAlignment="Stretch" Padding="4,7" Margin="4,0" MinHeight="40"><DockPanel><TextBlock Text="&#xE9D2;" FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="{DynamicResource ThemeAccent}" VerticalAlignment="Center" HorizontalAlignment="Center"/><TextBlock Text="IPv4 MTU 探测" Margin="7,0,0,0" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center"/></DockPanel></Button>
 <Button x:Name="TsStatus" AutomationProperties.Name="节点状态" HorizontalAlignment="Stretch" Padding="4,7" Margin="4,0" MinHeight="40"><DockPanel><TextBlock Text="&#xE8A9;" FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="{DynamicResource ThemeAccent}" VerticalAlignment="Center" HorizontalAlignment="Center"/><TextBlock Text="节点状态" Margin="7,0,0,0" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center"/></DockPanel></Button>
 <Button x:Name="ClientEvents" AutomationProperties.Name="RDP 客户端日志" HorizontalAlignment="Stretch" Padding="4,7" Margin="4,0" MinHeight="40"><DockPanel><TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="{DynamicResource ThemeAccent}" VerticalAlignment="Center" HorizontalAlignment="Center"/><TextBlock Text="RDP 客户端日志" Margin="7,0,0,0" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center"/></DockPanel></Button>
 <Button x:Name="NetCsv" AutomationProperties.Name="导出 Ping CSV" HorizontalAlignment="Stretch" Padding="4,7" Margin="4,0" MinHeight="40"><DockPanel><TextBlock Text="&#xE896;" FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="{DynamicResource ThemeAccent}" VerticalAlignment="Center" HorizontalAlignment="Center"/><TextBlock Text="导出 Ping CSV" Margin="7,0,0,0" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center"/></DockPanel></Button>
-</UniformGrid></Expander></Border></Grid></Border></Grid></ScrollViewer></TabItem><TabItem Visibility="Collapsed"><TabItem.Header><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" FontSize="16" Text="&#xE9D9;" Width="28" VerticalAlignment="Center"/><TextBlock Text="会话诊断" VerticalAlignment="Center"/></StackPanel></TabItem.Header><ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><Border x:Name="SessionDiagnosticsModule" Style="{StaticResource Card}" Padding="15,13" Margin="16,12,16,12" MaxWidth="1240" HorizontalAlignment="Center"><Grid Margin="0" MaxWidth="1240" HorizontalAlignment="Center"><Grid.ColumnDefinitions><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="0.8*"/></Grid.ColumnDefinitions>
+</UniformGrid></Expander></Grid></Border></Grid></ScrollViewer></TabItem><TabItem Visibility="Collapsed"><TabItem.Header><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" FontSize="16" Text="&#xE9D9;" Width="28" VerticalAlignment="Center"/><TextBlock Text="会话诊断" VerticalAlignment="Center"/></StackPanel></TabItem.Header><ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><Border x:Name="SessionDiagnosticsModule" Style="{StaticResource Card}" Padding="15,13" Margin="16,12,16,12" MaxWidth="1240" HorizontalAlignment="Center"><Grid Margin="0" MaxWidth="1240" HorizontalAlignment="Center"><Grid.ColumnDefinitions><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="0.8*"/></Grid.ColumnDefinitions>
 <Border Grid.Column="0" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="0,0,1,0" Padding="0,0,16,0"><StackPanel><DockPanel Margin="0,0,0,10"><Border CornerRadius="8" Width="28" Height="28" Background="{DynamicResource ThemeSelection}" Margin="0,0,9,0"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE9D2;" FontSize="15" Foreground="{DynamicResource ThemeAccent}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Style="{StaticResource Heading}" Text="实时会话性能" VerticalAlignment="Center" Margin="0"/></DockPanel><TextBlock x:Name="LiveIdentity" Text="在被控端 RDP 会话内运行可获取会话计数器" Style="{StaticResource Hint}" Margin="0,0,0,12"/><UniformGrid Columns="3">
 <Border Background="{DynamicResource ThemeSubtle}" CornerRadius="8" Padding="12" Margin="0,0,7,7"><StackPanel><TextBlock Text="服务端输出 FPS" Style="{StaticResource Hint}"/><TextBlock x:Name="LiveFps" Text="—" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource ThemeAccent}" Margin="0,4,0,0"/></StackPanel></Border>
 <Border Background="{DynamicResource ThemeSubtle}" CornerRadius="8" Padding="12" Margin="0,0,7,7"><StackPanel><TextBlock Text="输入 FPS" Style="{StaticResource Hint}"/><TextBlock x:Name="LiveInput" Text="—" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource ThemeAccent}" Margin="0,4,0,0"/></StackPanel></Border>
@@ -442,8 +941,22 @@ $nl = [Environment]::NewLine
 <Border Grid.Row="1" Grid.Column="0" Background="{DynamicResource ThemeSubtle}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="9" Padding="11,8" Margin="0,0,8,8"><Grid MinHeight="44"><Grid.ColumnDefinitions><ColumnDefinition Width="34"/><ColumnDefinition Width="*"/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions><Border Width="28" Height="28" CornerRadius="8" Background="{DynamicResource ThemeHover}" VerticalAlignment="Center"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8A7;" FontSize="14" Foreground="{DynamicResource ThemeSecondary}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="记忆窗口大小与位置" FontWeight="Medium" VerticalAlignment="Center"/><CheckBox x:Name="RememberWindow" Style="{StaticResource SettingToggle}" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid></Border>
 <Border Grid.Row="1" Grid.Column="1" Background="{DynamicResource ThemeSubtle}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="9" Padding="11,8" Margin="8,0,0,8"><Grid MinHeight="44"><Grid.ColumnDefinitions><ColumnDefinition Width="34"/><ColumnDefinition Width="*"/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions><Border Width="28" Height="28" CornerRadius="8" Background="{DynamicResource ThemeHover}" VerticalAlignment="Center"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72E;" FontSize="14" Foreground="{DynamicResource ThemeSecondary}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="启动后检查更新" FontWeight="Medium" VerticalAlignment="Center"/><CheckBox x:Name="AutoCheck" ToolTip="启动时仅检查版本，不会在后台自动安装。" Style="{StaticResource SettingToggle}" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid></Border>
 <Border Grid.Row="2" Grid.Column="0" Background="{DynamicResource ThemeSubtle}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="9" Padding="11,8" Margin="0,0,8,0"><Grid MinHeight="44"><Grid.ColumnDefinitions><ColumnDefinition Width="34"/><ColumnDefinition Width="*"/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions><Border Width="28" Height="28" CornerRadius="8" Background="{DynamicResource ThemeHover}" VerticalAlignment="Center"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE769;" FontSize="14" Foreground="{DynamicResource ThemeSecondary}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="暂停自动检查" FontWeight="Medium" VerticalAlignment="Center"/><CheckBox x:Name="PauseUpdate" Style="{StaticResource SettingToggle}" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid></Border>
-<Border Grid.Row="2" Grid.Column="1" Background="{DynamicResource ThemeSubtle}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="9" Padding="11,8" Margin="8,0,0,0"><Grid MinHeight="44"><Grid.ColumnDefinitions><ColumnDefinition Width="34"/><ColumnDefinition Width="*"/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions><Border Width="28" Height="28" CornerRadius="8" Background="{DynamicResource ThemeHover}" VerticalAlignment="Center"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE9D9;" FontSize="14" Foreground="{DynamicResource ThemeSecondary}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="OSD 悬浮监控" FontWeight="Medium" VerticalAlignment="Center"/><CheckBox x:Name="OsdToggle" AutomationProperties.Name="OSD 悬浮监控" ToolTip="立即显示或关闭悬浮窗，仅本次运行有效。Ctrl + Alt + F10 可关闭。" Style="{StaticResource SettingToggle}" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid></Border>
+<Border Grid.Row="2" Grid.Column="1" Background="{DynamicResource ThemeSubtle}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="9" Padding="11,8" Margin="8,0,0,0"><Grid MinHeight="44"><Grid.ColumnDefinitions><ColumnDefinition Width="34"/><ColumnDefinition Width="*"/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions><Border Width="28" Height="28" CornerRadius="8" Background="{DynamicResource ThemeHover}" VerticalAlignment="Center"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE9D9;" FontSize="14" Foreground="{DynamicResource ThemeSecondary}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="OSD 悬浮监控" FontWeight="Medium" VerticalAlignment="Center"/><CheckBox x:Name="OsdToggle" AutomationProperties.Name="OSD 悬浮监控" ToolTip="控制当前 OSD 运行状态。独立模式下开关控制托盘监控，Ctrl + Alt + F10 可隐藏本次悬浮窗。" Style="{StaticResource SettingToggle}" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid></Border>
 </Grid></StackPanel></Border>
+
+<Border x:Name="SettingsOsdModule" Style="{StaticResource Card}" Padding="16,14" Margin="0,0,0,12">
+<StackPanel>
+<DockPanel>
+<Button x:Name="SaveOsdOptions" DockPanel.Dock="Right" Content="保存 OSD 设置" Margin="10,0,0,0" VerticalAlignment="Center"/>
+<StackPanel><TextBlock Text="OSD 功能设置" FontSize="16" FontWeight="SemiBold"/>
+<TextBlock Style="{StaticResource Hint}" TextWrapping="Wrap" Text="独立运行时，RDP 接入自动显示，断开自动隐藏。退出主程序后继续在托盘等待。"/></StackPanel>
+</DockPanel>
+<Grid Margin="0,12,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+<Border Grid.Column="0" Background="{DynamicResource ThemeSubtle}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="9" Padding="11,8" Margin="0,0,8,0"><Grid MinHeight="44"><Grid.ColumnDefinitions><ColumnDefinition Width="34"/><ColumnDefinition Width="*"/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions><Border Width="28" Height="28" CornerRadius="8" Background="{DynamicResource ThemeHover}" VerticalAlignment="Center"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8A7;" FontSize="14" Foreground="{DynamicResource ThemeSecondary}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="独立运行" FontWeight="Medium" VerticalAlignment="Center"/><CheckBox x:Name="OsdSeparate" AutomationProperties.Name="独立运行" ToolTip="保存后立即运行，并在开始菜单添加 MyRDP OSD。" Style="{StaticResource SettingToggle}" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid></Border>
+<Border Grid.Column="1" Background="{DynamicResource ThemeSubtle}" BorderBrush="{DynamicResource ThemeLine}" BorderThickness="1" CornerRadius="9" Padding="11,8" Margin="8,0,0,0"><Grid MinHeight="44"><Grid.ColumnDefinitions><ColumnDefinition Width="34"/><ColumnDefinition Width="*"/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions><Border Width="28" Height="28" CornerRadius="8" Background="{DynamicResource ThemeHover}" VerticalAlignment="Center"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE7E8;" FontSize="14" Foreground="{DynamicResource ThemeSecondary}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="开机自启" FontWeight="Medium" VerticalAlignment="Center"/><CheckBox x:Name="OsdLogin" AutomationProperties.Name="开机自启" ToolTip="当前用户登录 Windows 后只启动独立 OSD，不打开主面板。" Style="{StaticResource SettingToggle}" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid></Border>
+</Grid>
+<TextBlock x:Name="OsdRunState" Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="0,9,0,0"/>
+</StackPanel></Border>
 
 <Border x:Name="SettingsMaintenanceModule" Style="{StaticResource Card}" Padding="16,14" Margin="0,0,0,12"><StackPanel><TextBlock Text="软件管理" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource ThemeText}"/><TextBlock Style="{StaticResource Hint}" TextWrapping="Wrap" Text="统一管理软件更新、本地数据目录与运行日志。"/>
 <Grid Margin="0,12,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -2447,434 +2960,100 @@ function Start-LiveMonitor {
     $ui.LiveAdvice.Text='正在读取计数器；GPU 引擎峰值及 CPU/内存为系统级数据，NVIDIA 编解码为首块 NVIDIA 显卡；均不是当前 RDP 独占。'
     $script:LiveNext=Get-Date
 }
-function Initialize-SessionOsd {
-    if ('MyRDP.Overlay' -as [type]) { return }
-    Add-Type -ReferencedAssemblies 'System.dll','System.Core.dll','System.Xml.dll','System.Windows.Forms.dll','System.Drawing.dll','System.Management.dll' -TypeDefinition @'
-using System;
-using System.Management;
-using System.Windows.Forms;
-using System.Drawing;
-using System.Runtime.InteropServices;
-using System.Text.RegularExpressions;
-using System.Threading;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
-using System.Xml;
-namespace MyRDP {
-public class Overlay:Form {
- [DllImport("user32.dll")] static extern bool RegisterHotKey(IntPtr h,int id,uint mods,uint key);
- [DllImport("user32.dll")] static extern bool UnregisterHotKey(IntPtr h,int id);
-
- volatile string session=CurrentName();
- static string SessionName(){
-  IntPtr ptr;int size;
-  if(Query(IntPtr.Zero,-1,6,out ptr,out size)){
-   try{if(size>2)return Marshal.PtrToStringUni(ptr);}finally{WTSFreeMemory(ptr);}
-  }
-  return "";
- }
- string fps="--",rate="--";
- bool hot;
- System.Windows.Forms.Timer clock=new System.Windows.Forms.Timer();
- int busy;
- Point anchor;
- public static string CurrentName(){
-  IntPtr p;int n;
-  if(!Query(IntPtr.Zero,-1,16,out p,out n))return "";
-  try{
-   if(n<2)return "";
-   int proto=Marshal.ReadInt16(p);
-   if(proto==0)return "Console";
-   if(proto!=2)return "";
-  }finally{WTSFreeMemory(p);}
-  if(!Query(IntPtr.Zero,-1,8,out p,out n))return "";
-  try{if(n<4 || Marshal.ReadInt32(p)!=0)return "";}finally{WTSFreeMemory(p);}
-  return SessionName();
- }
- static string Key(string name){return Regex.Replace(name.Trim(),@"[#\s-]+"," ").ToUpperInvariant();}
- public static bool Same(string id,string name){
-  return id.Length>0 && id!="Console" && Key(id)==Key(name);
- }
- string note="",profileNote="";
- readonly Queue<string> history=new Queue<string>();
- public string Diagnostics {get{return String.Join(Environment.NewLine,history.ToArray());}}
- string status="";
- void Record(string msg){
-  if(msg==status && history.Count>0)return;
-  bool paused=session=="" || session=="Console" || msg.StartsWith("采样") || msg.StartsWith("会话变化");
-  if(paused!=inactive){inactive=paused;FitPanel();}
-  status=msg;
-  history.Enqueue(DateTime.Now.ToString("HH:mm:ss")+"  "+msg);
-  while(history.Count>8)history.Dequeue();
- }
- Dictionary<string,CounterSample> prior=new Dictionary<string,CounterSample>();
- void Fallback(string type,Dictionary<string,double> d){
-  try{
-   var category=new PerformanceCounterCategory("RemoteFX "+type);
-   var rows=category.ReadCategory();
-   foreach(string key in rows.Keys){
-    string k=Regex.Replace(key,"[^A-Za-z0-9]","").ToLowerInvariant();
-    if(k=="outputframessecond" || k=="outputframessec")k="outputframespersecond";
-    if(!Regex.IsMatch(k,"^(outputframespersecond|averageencodingtime|current(tcp|udp)(rtt|bandwidth)|(tcp|udp)sentrate|lossrate)$") || d.ContainsKey(k))continue;
-    var instances=rows[key];
-    string found=null;
-    foreach(string id in instances.Keys)if(Same(session,id)){if(found!=null){found=null;break;}found=id;}
-    if(found==null)continue;
-    var sample=instances[found].Sample;
-    CounterSample old;
-    if(prior.TryGetValue(k,out old) && sample.TimeStamp>old.TimeStamp){
-     double value=CounterSample.Calculate(old,sample);
-     if(value>=0 && value<4294967295)d[k]=value;
-    }
-    prior[k]=sample;
-   }
-  }catch(Exception ex){note+=" 备用源 "+ex.GetType().Name;}
- }
- string[] values=new string[7];
- string[] labels={"分辨率","编码耗时","编码格式","真彩模式","传输协议","网络丢包率","可用带宽"};
- long connect;
- DateTime check;
- string codec="未确认",color="未确认";
- Dictionary<string,double> Read(string type){
-  var d=new Dictionary<string,double>(StringComparer.OrdinalIgnoreCase);
-  try{
-   using(var q=new ManagementObjectSearcher("SELECT * FROM Win32_PerfFormattedData_Counters_RemoteFX"+type))
-   using(var rows=q.Get()){
-    foreach(ManagementObject row in rows)using(row){
-     if(!Same(session,Convert.ToString(row["Name"])))continue;
-     if(d.Count>0){note+=type+" 多实例冲突 ";d.Clear();return d;}
-     foreach(PropertyData p in row.Properties){
-      double n;
-      if(p.Value!=null && Double.TryParse(p.Value.ToString(),out n) && n>=0 && n<4294967295)d[p.Name]=n;
-     }
-    }
-   }
-   if(d.Count==0)note+=type+" 未匹配实例 ";
-  }catch(ManagementException ex){note+=type+" "+(ex.ErrorCode==ManagementStatus.InvalidClass?"缺少计数器":ex.ErrorCode.ToString())+" ";}
-  catch(UnauthorizedAccessException){note+=type+" 权限不足 ";}
-  catch(Exception ex){note+=type+" "+ex.GetType().Name+" ";}
-  if(type=="Graphics"?(!d.ContainsKey("OutputFramesPerSecond") || !d.ContainsKey("AverageEncodingTime")):
-   (!d.ContainsKey("CurrentTCPRTT") || !d.ContainsKey("CurrentUDPRTT") || !d.ContainsKey("LossRate") || !d.ContainsKey("TCPSentRate") || !d.ContainsKey("UDPSentRate") || !d.ContainsKey("CurrentTCPBandwidth") || !d.ContainsKey("CurrentUDPBandwidth"))){
-   int before=d.Count;Fallback(type,d);if(d.Count>before)note+=type+" 已用备用计数器 ";
-  }
-  return d;
- }
- static double Get(Dictionary<string,double> d,string key){double v;return d.TryGetValue(key,out v)?v:-1;}
- static string Metric(double v,string unit){return v<0?"--":v.ToString("0.##")+unit;}
- static string Channels(double t,double u,string unit){
-  if(t<=0 && u<=0)return "--";
-  return (t>0?"TCP "+Metric(t,""):"")+(t>0 && u>0?"   /   ":"")+(u>0?"UDP "+Metric(u,""):"")+unit;
- }
- static string ReadEvents(string channel,string filter,int count,bool render){
-  var si=new ProcessStartInfo(Path.Combine(Environment.SystemDirectory,"wevtutil.exe"),
-   "qe Microsoft-Windows-"+channel+"/Operational /rd:true /c:"+count+" /uni:true /f:"+(render?"RenderedXml":"xml")+" /q:\""+filter+"\"");
-  si.UseShellExecute=false;si.CreateNoWindow=true;si.RedirectStandardOutput=true;
-  si.StandardOutputEncoding=System.Text.Encoding.Unicode;
-  using(var p=Process.Start(si)){
-   var output=p.StandardOutput.ReadToEndAsync();
-   if(!p.WaitForExit(1800)){try{p.Kill();}catch{}throw new TimeoutException();}
-   if(p.ExitCode!=0)throw new InvalidOperationException("事件读取失败 "+p.ExitCode);
-   return output.Result.TrimStart('\uFEFF');
-  }
- }
- static XmlDocument Document(string xml){
-  var doc=new XmlDocument();doc.XmlResolver=null;
-  doc.LoadXml("<root>"+Regex.Replace(xml,@"<\?xml[^?]*\?>","")+"</root>");
-  return doc;
- }
- static DateTime SessionTime(int sid){
-  string xml=ReadEvents("TerminalServices-LocalSessionManager","*[System[(EventID=21 or EventID=25)]]",64,false);
-  foreach(XmlNode e in Document(xml).SelectNodes("//*[local-name()='Event']")){
-   var id=e.SelectSingleNode(".//*[local-name()='SessionID' or @Name='SessionID']");
-   var time=e.SelectSingleNode(".//*[local-name()='TimeCreated']/@SystemTime");
-   if(id!=null && id.InnerText==sid.ToString() && time!=null)return XmlConvert.ToDateTime(time.Value,XmlDateTimeSerializationMode.Utc);
-  }
-  return DateTime.MinValue;
- }
- void Profile(){
-  if(DateTime.UtcNow<check)return;
-  check=DateTime.UtcNow.AddSeconds(30);
-  codec=color="未确认";
-  try{
-   int sid;using(var self=Process.GetCurrentProcess())sid=self.SessionId;
-   DateTime when=connect>0 && connect<=DateTime.UtcNow.AddMinutes(1).ToFileTimeUtc()?DateTime.FromFileTimeUtc(connect):DateTime.MinValue;
-   if(when.Year<2000)when=SessionTime(sid);
-   if(when.Year<2000){profileNote="无会话连接时间";return;}
-   for(int attempt=0;attempt<2;attempt++){
-   string format="yyyy-MM-ddTHH:mm:ss.fffZ";
-   string filter="*[System[EventID=162 and TimeCreated[@SystemTime>='"+when.AddSeconds(-30).ToString(format,System.Globalization.CultureInfo.InvariantCulture)+"' and @SystemTime<='"+when.AddSeconds(45).ToString(format,System.Globalization.CultureInfo.InvariantCulture)+"']]]";
-   string xml;
-   try{xml=ReadEvents("RemoteDesktopServices-RdpCoreTS",filter,16,true);}
-   catch(InvalidOperationException){xml=ReadEvents("RemoteDesktopServices-RdpCoreTS",filter,16,false);}
-   if(attempt==0 && connect>0 && String.IsNullOrWhiteSpace(xml)){
-    DateTime alt=SessionTime(sid);
-    if(alt.Year>=2000 && Math.Abs((alt-when).TotalSeconds)>1 && Math.Abs((alt-when).TotalSeconds)<180){when=alt;continue;}
-   }
-   Parse(xml);break;
-   }
-  }catch(Exception ex){profileNote="编码日志读取异常 "+ex.GetType().Name+" "+ex.Message;}
- }
- static int Number(string raw){
-  int n;
-  if(raw.StartsWith("0x",StringComparison.OrdinalIgnoreCase))
-   return Int32.TryParse(raw.Substring(2),System.Globalization.NumberStyles.HexNumber,System.Globalization.CultureInfo.InvariantCulture,out n)?n:-1;
-  return Int32.TryParse(raw,out n)?n:-1;
- }
- void Parse(string xml){
-  codec=color="未确认";
-  var events=Document(xml).SelectNodes("//*[local-name()='Event']");
-  profileNote="连接时段无 162 事件";
-  if(events.Count==0)return;
-  XmlNode selected=null,unknown=null;int matched=0,unbound=0;
-  int sid;using(var self=Process.GetCurrentProcess())sid=self.SessionId;
-  foreach(XmlNode e in events){
-   var id=e.SelectSingleNode(".//*[local-name()='Data' and (@Name='SessionID' or @Name='SessionId')]");
-   if(id==null){unknown=e;unbound++;}
-   else if(Number(id.InnerText)==sid){selected=e;matched++;}
-  }
-  if(matched==0 && unbound==1)selected=unknown;
-  if(selected==null || matched>1){profileNote="162 事件未唯一匹配当前会话";return;}
-  var fields=selected.SelectNodes(".//*[local-name()='Data']");
-  string avc="",profile="",detail="";
-  foreach(XmlElement field in fields){
-   string k=field.GetAttribute("Name").ToLowerInvariant();
-   string v=field.InnerText.Trim();
-   if(k=="avcenabled" || k=="avcavailable" || k=="isavcavailable")avc=v;
-   if(k=="profileidnum" || k=="initialprofile" || k=="profileid" || k=="profile")profile=v;
-   if(k.Contains("profile") || k=="codec" || k=="chroma" || k=="chromasubsampling" || k=="")detail+=" "+v;
-  }
-  if(fields.Count==2 && avc=="" && profile=="" && !((XmlElement)fields[0]).HasAttribute("Name") && !((XmlElement)fields[1]).HasAttribute("Name")){
-   avc=fields[0].InnerText;profile=fields[1].InnerText;
-  }
-  var message=selected.SelectSingleNode(".//*[local-name()='RenderingInfo']/*[local-name()='Message']");
-  if(message!=null)detail+=" "+message.InnerText;
-  detail=detail.ToLowerInvariant();
-  if(avc=="")avc=Regex.Match(detail,@"avc\s+(?:available|enabled)\s*[:：]\s*(\d+)").Groups[1].Value;
-  if(profile=="")profile=Regex.Match(detail,@"initial profile\s*[:：]\s*(0x[0-9a-f]+|\d+)").Groups[1].Value;
-  bool enabled=Number(avc)==1 || avc.Equals("true",StringComparison.OrdinalIgnoreCase);
-  bool hevc=Regex.IsMatch(detail,@"hevc(?:444|420)?profile|\bh\.?265\b");
-  bool full=detail.Contains("avc444") || (enabled && Number(profile)==2048 && !hevc);
-  bool c444=full || detail.Contains("4:4:4") || detail.Contains("hevc444");
-  bool c420=detail.Contains("avc420") || detail.Contains("4:2:0") || detail.Contains("hevc420");
-  if(hevc)codec="H.265";
-  else if(full || detail.Contains("avc420") || Regex.IsMatch(detail,@"\bh\.?264\b"))codec="H.264";
-  else if(Number(profile)==2)codec="混合编码";
-  if(c444!=c420)color=c444?"4:4:4":"4:2:0";
-  profileNote="事件 162 初始协商（"+(matched==1?"会话 ID":"时间匹配")+"） AVC="+avc+" Profile="+profile+" → "+codec+" / "+color;
- }
- [DllImport("wtsapi32.dll",EntryPoint="WTSQuerySessionInformationW")]
- static extern bool Query(IntPtr server,int sessionId,int info,out IntPtr buffer,out int size);
- [DllImport("wtsapi32.dll")] static extern void WTSFreeMemory(IntPtr buffer);
- uint previous;
- long last;
- void Rate(out double mbps,out long connectedAt){
-  connectedAt=0;
-  mbps=-1;
-  IntPtr ptr;int size;
-  if(!Query(IntPtr.Zero,-1,24,out ptr,out size)){note+=" WTS 统计不可用";last=0;return;}
-  try{
-   if(size<16)return;
-   // WTSINFOW ends with five LARGE_INTEGER fields, starting with ConnectTime.
-   long start=size>=208?Marshal.ReadInt64(ptr,size-40):0;
-   if(start>0 && start<=DateTime.UtcNow.ToFileTimeUtc()){
-    connectedAt=start;
-    if(start!=connect){connect=start;ResetSample();}
-   }
-   uint current=unchecked((uint)Marshal.ReadInt32(ptr,12));
-   long now=System.Diagnostics.Stopwatch.GetTimestamp();
-   double seconds=(now-last)/(double)System.Diagnostics.Stopwatch.Frequency;
-   if(last!=0 && seconds>0 && current>=previous)mbps=(current-previous)*8.0/seconds/1000000;
-   previous=current;last=now;
-  }finally{WTSFreeMemory(ptr);}
- }
- string recent="";
- DateTime seen;
- string Transport(double tcp,double udp){
-  if(tcp>0 || udp>0){
-   recent=udp>0?(tcp>0?"TCP + UDP":"UDP"):"TCP";
-   seen=DateTime.UtcNow;return recent;
-  }
-  if(tcp<0 && udp<0)return "--";
-  return recent!="" && (DateTime.UtcNow-seen).TotalSeconds<=15?recent+"（最近）":"暂无发送";
- }
- void ResetSample(){
-  recent="";prior.Clear();last=0;check=DateTime.MinValue;profileNote="";
-  codec=color="未确认";
- }
- DateTime started;
- void ClearMetrics(string reason){
-  miniConnectedAt=0;fps=latency=rate="--";values=new string[7];Record(reason);Invalidate();
- }
- void Tick(object sender,EventArgs e){
-  if(Interlocked.Exchange(ref busy,1)!=0){
-   if((DateTime.UtcNow-started).TotalSeconds>5)ClearMetrics("采样超时，等待读取恢复");
-   return;
-  }
-  started=DateTime.UtcNow;
-  ThreadPool.QueueUserWorkItem(delegate{
-   try{
-    string id=CurrentName();
-    if(id!=session){session=id;connect=0;ResetSample();}
-    if(id=="" || id=="Console"){
-     BeginInvoke((MethodInvoker)delegate{ClearMetrics(id==""?"未检测到活动 RDP 会话":"本地 Console · 请在远程桌面内打开");});
-     return;
-    }
-    note="";
-    double mbps;long connectedAt;Rate(out mbps,out connectedAt);
-    var g=Read("Graphics");var n=Read("Network");
-    Profile();
-    double tcp=Get(n,"TCPSentRate"),udp=Get(n,"UDPSentRate"),loss=Get(n,"LossRate");
-    string protocol=Transport(tcp,udp);
-    double t=Get(n,"CurrentTCPRTT"),u=Get(n,"CurrentUDPRTT");
-    double rt=(udp>0 || (tcp<=0 && protocol.Contains("UDP")))?u:t;
-    if(rt<=0)rt=Math.Max(t,u);
-    if(Get(g,"OutputFramesPerSecond")<0)note+=" FPS 无数据";
-    if(t<=0 && u<=0)note+=" RTT 无数据";
-    if(loss<0 || loss>100)note+=" 丢包率不可用";
-    if(Get(n,"CurrentTCPBandwidth")<=0 && Get(n,"CurrentUDPBandwidth")<=0)note+=" 无带宽估计";
-    if(mbps<0 && tcp>=0 && udp>=0)mbps=(tcp+udp)/1000000;
-    double available=Get(n,udp>0?"CurrentUDPBandwidth":"CurrentTCPBandwidth");
-    if(available<=0 && udp<=0 && tcp<=0)available=Get(n,"CurrentUDPBandwidth");
-    string r=mbps<0?"--":Math.Max(0.01,mbps).ToString("0.00",System.Globalization.CultureInfo.InvariantCulture);
-    string estimate=available>0?(available/1000).ToString("0.##")+" Mbps":"-- Mbps";
-    var a=new string[]{"",Metric(Get(g,"AverageEncodingTime")," ms"),codec,color,protocol,
-     loss<=100?Metric(loss," %"):"--",
-     Channels(Get(n,"CurrentTCPBandwidth")/1000,Get(n,"CurrentUDPBandwidth")/1000," Mbps")};
-    string report=id+" "+note+" "+profileNote;
-    if(CurrentName()!=id || (DateTime.UtcNow-started).TotalSeconds>5){
-     ResetSample();BeginInvoke((MethodInvoker)delegate{ClearMetrics("会话变化或采样超时，正在重新匹配");});return;
-    }
-    BeginInvoke((MethodInvoker)delegate{Record(report);latency=rt>0?Metric(rt,""):"--";fps=Metric(Get(g,"OutputFramesPerSecond"),"");rate=r;miniConnectedAt=connectedAt;miniBandwidth=estimate;values=a;Invalidate();});
-   }catch(Exception ex){
-    string err="采样异常 "+ex.GetType().Name;
-    if(!IsDisposed && IsHandleCreated)try{BeginInvoke((MethodInvoker)delegate{ClearMetrics(err);});}catch(InvalidOperationException){}
-   }finally{Interlocked.Exchange(ref busy,0);}
-  });
- }
- const int DetailTop=68, RowHeight=22;
- const int MiniWidth=148, MiniLine=16;
- static readonly string[] MiniLabels={"时间","分辨率","协议","编码","色彩","帧率","码率","延迟","编码耗时","丢包率","带宽"};
- bool compact=true,inactive;
- long miniConnectedAt;
- string miniBandwidth="-- Mbps";
- static string ConnectionTime(long start,long now){
-  if(start<=0 || start>now)return "--:--:--";
-  TimeSpan t=TimeSpan.FromTicks(now-start);
-  return String.Format("{0:00}:{1:00}:{2:00}",(long)t.TotalHours,t.Minutes,t.Seconds);
- }
- void PaintMini(Graphics g){
-  string timer=ConnectionTime(miniConnectedAt,DateTime.UtcNow.ToFileTimeUtc());
-  string transport=(values[4]??"--").Replace("TCP + UDP","TCP+UDP");
-  Rectangle screen=Screen.FromControl(this).Bounds;
-  string resolution=screen.Width+"×"+screen.Height;
-  string[] rows={timer,resolution,transport,values[2]??"--",values[3]??"--",fps+" fps",rate+" Mbps",latency+" ms",values[1]??"--",(values[5]??"--").Replace(" %","%"),miniBandwidth};
-  using(var label=new Font("Microsoft YaHei UI",11,GraphicsUnit.Pixel))
-  using(var font=new Font("Consolas",12,GraphicsUnit.Pixel))
-  using(var muted=new SolidBrush(Color.FromArgb(197,208,229)))
-  using(var ink=new SolidBrush(Color.FromArgb(249,250,255))){
-   for(int i=0;i<rows.Length;i++){
-    int y=4+i*MiniLine;
-    Label(g,MiniLabels[i],label,muted,4,y,52,MiniLine,StringAlignment.Near);
-    Label(g,rows[i],i==2 || i==3 || i==4?label:font,ink,56,y,MiniWidth-60,MiniLine,StringAlignment.Far);
-   }
-  }
- }
- float scale=1;
- string latency="--";
- void FitPanel(){
-  bool mini=compact && !inactive;
-  int width=inactive?188:mini?MiniWidth:336;
-  int height=inactive?36:mini?MiniLabels.Length*MiniLine+8:DetailTop+labels.Length*RowHeight+10;
-  ClientSize=new Size((int)Math.Ceiling(width*scale),(int)Math.Ceiling(height*scale));
-  int r=(int)((mini || inactive?6:24)*scale),w=ClientSize.Width,h=ClientSize.Height;
-  using(var outline=new System.Drawing.Drawing2D.GraphicsPath()){
-   outline.AddArc(0,0,r,r,180,90);
-   outline.AddArc(w-r,0,r,r,270,90);
-   outline.AddArc(w-r,h-r,r,r,0,90);
-   outline.AddArc(0,h-r,r,r,90,90);
-   outline.CloseFigure();
-   Region=new Region(outline);
-  }
-  var area=Screen.FromControl(this).WorkingArea;
-  Location=new Point(Math.Max(area.Left,Math.Min(Left,area.Right-w)),Math.Max(area.Top,Math.Min(Top,area.Bottom-h)));
-  Invalidate();
- }
- protected override void OnMouseDoubleClick(MouseEventArgs e){
-  if(e.Button!=MouseButtons.Left)return;
-  if(inactive)return;
-  int right=Right;
-  bool alignRight=Left+Width/2>Screen.FromControl(this).WorkingArea.Left+Screen.FromControl(this).WorkingArea.Width/2;
-  compact=!compact;FitPanel();
-  if(alignRight)Left=Math.Max(Screen.FromControl(this).WorkingArea.Left,right-Width);
- }
- public Overlay(){
-  FormBorderStyle=FormBorderStyle.None;ControlBox=false;TopMost=true;ShowInTaskbar=false;
-  DoubleBuffered=true;Opacity=.82;BackColor=Color.FromArgb(9,12,27);
-  AutoScaleMode=AutoScaleMode.None;StartPosition=FormStartPosition.Manual;
-  using(var g=CreateGraphics())scale=Math.Max(1f,g.DpiX/96f);
-  inactive=session=="" || session=="Console";
-  var area=Screen.PrimaryScreen.WorkingArea;
-  Location=new Point(area.Right-(int)((MiniWidth+16)*scale),area.Top+16);
-  FitPanel();
-  Cursor=Cursors.SizeAll;
-  MouseDown+=delegate(object o,MouseEventArgs e){if(e.Button==MouseButtons.Left)anchor=e.Location;};
-  MouseMove+=delegate(object o,MouseEventArgs e){if(e.Button==MouseButtons.Left && Capture)Location=new Point(Left+e.X-anchor.X,Top+e.Y-anchor.Y);};
-  MouseWheel+=delegate(object o,MouseEventArgs e){Opacity=Math.Min(1,Math.Max(.55,Opacity+.05*Math.Sign(e.Delta)));};
-  Shown+=delegate{hot=RegisterHotKey(Handle,1,0x4003,(uint)Keys.F10);clock.Interval=1000;clock.Tick+=Tick;clock.Start();Tick(null,null);};
-  FormClosed+=delegate{clock.Stop();clock.Dispose();if(hot)UnregisterHotKey(Handle,1);};
- }
- public bool HotkeyReady {get{return hot;}}
- protected override void WndProc(ref Message m){
-  if(m.Msg==0x312 && m.WParam.ToInt32()==1){Close();return;}base.WndProc(ref m);
- }
- static void Label(Graphics g,string text,Font font,Brush brush,int x,int y,int w,int h,StringAlignment align){
-  using(var fmt=new StringFormat()){
-   fmt.Alignment=align;fmt.LineAlignment=StringAlignment.Center;
-   fmt.FormatFlags=StringFormatFlags.NoWrap;fmt.Trimming=StringTrimming.EllipsisCharacter;
-   g.DrawString(text,font,brush,new RectangleF(x,y,w,h),fmt);
-  }
- }
- protected override void OnPaint(PaintEventArgs e){
-  Graphics g=e.Graphics;g.ScaleTransform(scale,scale);
-  g.TextRenderingHint=System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
-  if(inactive || session=="" || session=="Console"){
-   string message=status.Contains("Console")?"请在远程桌面内打开":status.StartsWith("采样")?"采样异常，正在重试":"等待 RDP 会话";
-   using(var hint=new Font("Microsoft YaHei UI",12,GraphicsUnit.Pixel))
-    Label(g,message,hint,Brushes.White,2,0,(int)(ClientSize.Width/scale)-4,(int)(ClientSize.Height/scale),StringAlignment.Center);
-   return;
-  }
-  if(compact){PaintMini(g);return;}
-  using(var small=new Font("Microsoft YaHei UI",12,GraphicsUnit.Pixel))
-  using(var big=new Font("Segoe UI",21,FontStyle.Bold,GraphicsUnit.Pixel))
-  using(var medium=new Font("Segoe UI",16,FontStyle.Bold,GraphicsUnit.Pixel))
-  using(var muted=new SolidBrush(Color.FromArgb(175,186,200)))
-  using(var accent=new SolidBrush(Color.FromArgb(89,239,185)))
-  using(var line=new Pen(Color.FromArgb(51,59,71))){
-   string[] stats={fps,rate,latency};
-   string[] units={"帧率  FPS","码率  Mbps","延迟  ms"};
-   for(int i=0;i<3;i++){
-    if(i>0)g.DrawLine(line,i*112,15,i*112,45);
-    Label(g,stats[i],stats[i].Length>7?medium:big,i==0?accent:Brushes.White,i*112,4,112,29,StringAlignment.Center);
-    Label(g,units[i],small,muted,i*112,32,112,21,StringAlignment.Center);
-   }
-   g.DrawLine(line,15,60,321,60);
-   Rectangle b=Screen.FromControl(this).Bounds;
-   values[0]=b.Width+" × "+b.Height+(Screen.AllScreens.Length>1?"（所在屏）":"");
-   for(int i=0;i<labels.Length;i++){
-    int y=DetailTop+i*RowHeight;
-    Label(g,labels[i],small,muted,14,y,99,RowHeight,StringAlignment.Near);
-    Label(g,values[i]??"--",small,Brushes.White,113,y,209,RowHeight,StringAlignment.Far);
-   }
-  }
- }
+# The two per-user shortcuts are the saved settings. Never modify them at startup.
+$script:OsdMenuPath=Join-Path ([Environment]::GetFolderPath('Programs')) 'MyRDP OSD.lnk'
+$script:OsdLoginPath=Join-Path ([Environment]::GetFolderPath('Startup')) 'MyRDP OSD.lnk'
+$script:OsdDescription='MyRDP OSD · RDP 会话悬浮监控'
+$script:OsdArgs='-NoProfile -STA -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+$script:AppPath+'" -OsdOnly'
+$script:OsdExe=Join-Path $PSHOME 'powershell.exe'
+$script:OsdStartingUntil=[datetime]::MinValue
+$script:OsdCancelUntil=[datetime]::MinValue
+function Test-OsdWatcher([switch]$Stop) {
+    [Threading.EventWaitHandle]$signal=$null
+    if (![Threading.EventWaitHandle]::TryOpenExisting($script:OsdSignalName,[ref]$signal)) { return $false }
+    try {
+        if ($Stop) { [void]$signal.Set() }
+        return $true
+    } finally { $signal.Dispose() }
 }
+function Start-OsdWatcher {
+    $script:OsdCancelUntil=[datetime]::MinValue
+    if ((Test-OsdWatcher) -or [datetime]::UtcNow -lt $script:OsdStartingUntil) { return }
+    if ($script:Overlay) { $script:Overlay.Close() }
+    $shell=New-Object -ComObject Shell.Application
+    $shell.ShellExecute($script:OsdExe,$script:OsdArgs,(Split-Path -Parent $script:AppPath),'open',0)
+    $script:OsdStartingUntil=[datetime]::UtcNow.AddSeconds(12)
 }
-'@
+function Stop-OsdWatcher {
+    $script:OsdCancelUntil=$script:OsdStartingUntil
+    $script:OsdStartingUntil=[datetime]::MinValue
+    [void](Test-OsdWatcher -Stop)
 }
+function Get-OsdLink([string]$file) {
+    if (![IO.File]::Exists($file)) { return $false }
+    if (([IO.File]::GetAttributes($file) -band [IO.FileAttributes]::ReparsePoint)) { throw 'OSD 快捷方式路径异常。' }
+    $shell=New-Object -ComObject WScript.Shell
+    $link=$shell.CreateShortcut($file)
+    if ($link.Description -ne $script:OsdDescription -or $link.Arguments -notlike '* -OsdOnly') {
+        throw "已存在同名快捷方式，未覆盖：$file"
+    }
+    return $true
+}
+function Set-OsdLink([string]$file,[bool]$enabled) {
+    $exists=Get-OsdLink $file
+    if (!$enabled) {
+        if ($exists) { [IO.File]::Delete($file) }
+        return
+    }
+    $shell=New-Object -ComObject WScript.Shell
+    $link=$shell.CreateShortcut($file)
+    $link.TargetPath=$script:OsdExe
+    $link.Arguments=$script:OsdArgs
+    $link.WorkingDirectory=(Split-Path -Parent $script:AppPath)
+    $link.Description=$script:OsdDescription
+    $link.Save()
+}
+function Init-OsdOptions {
+    $script:OsdLogin=Get-OsdLink $script:OsdLoginPath
+    $script:OsdSeparate=(Get-OsdLink $script:OsdMenuPath) -or $script:OsdLogin
+    $ui.OsdSeparate.IsChecked=$script:OsdSeparate
+    $ui.OsdLogin.IsChecked=$script:OsdLogin
+    Sync-OsdSwitch
+}
+function Save-OsdOptions {
+    $separate=[bool]$ui.OsdSeparate.IsChecked
+    $login=$separate -and $ui.OsdLogin.IsChecked
+    if ($separate -eq $script:OsdSeparate -and $login -eq $script:OsdLogin) {
+        return
+    }
+    Assert-RdpUserContext
+    $beforeMenu=Get-OsdLink $script:OsdMenuPath
+    $null=Get-OsdLink $script:OsdLoginPath
+    try {
+        Set-OsdLink $script:OsdMenuPath $separate
+        Set-OsdLink $script:OsdLoginPath $login
+    } catch {
+        if ($beforeMenu -ne $separate) { Set-OsdLink $script:OsdMenuPath $beforeMenu }
+        throw
+    }
+    $script:OsdSeparate=$separate
+    $script:OsdLogin=$login
+    if ($separate) { Start-OsdWatcher } else { Stop-OsdWatcher }
+    Sync-OsdSwitch
+}
+$ui.OsdSeparate.Add_Unchecked({ $ui.OsdLogin.IsChecked=$false })
+$ui.OsdLogin.Add_Checked({ $ui.OsdSeparate.IsChecked=$true })
 $script:OsdStartedMonitor=$false
 function Sync-OsdSwitch {
-    $ui.OsdToggle.IsChecked=($null -ne $script:Overlay)
+    $running=Test-OsdWatcher
+    if ($running -and [datetime]::UtcNow -lt $script:OsdCancelUntil) { [void](Test-OsdWatcher -Stop); return }
+    $starting=!$running -and [datetime]::UtcNow -lt $script:OsdStartingUntil
+    if ($running) {
+        $script:OsdStartingUntil=[datetime]::MinValue
+        if ($script:Overlay) { $script:Overlay.Close(); return }
+    }
+    $ui.OsdToggle.IsChecked=($running -or $starting -or $null -ne $script:Overlay)
+    $ui.OsdRunState.Text=if ($running) {'独立 OSD 正在运行 · 右击托盘图标可暂停或退出'} elseif ($starting) {'正在启动独立 OSD…'} elseif ($script:OsdSeparate) {'独立 OSD 未运行 · 可从开始菜单打开 MyRDP OSD'} else {'开启独立运行后，可从开始菜单单独启动。开机自启在当前用户登录后生效。'}
 }
 function Close-OsdMonitor {
     $script:Overlay=$null
@@ -2886,6 +3065,7 @@ function Close-OsdMonitor {
     Sync-OsdSwitch
 }
 function Open-LiveOverlay {
+    if ($script:OsdSeparate -or (Test-OsdWatcher)) { Start-OsdWatcher; Sync-OsdSwitch; return }
     if ($script:Overlay) { $script:Overlay.Activate(); return }
     Initialize-SessionOsd
     if (-not $script:LiveRunning) {
@@ -2910,6 +3090,7 @@ $ui.OsdToggle.Add_Click({
         Invoke-Ui 'OSD 悬浮监控' {
             if ($ui.OsdToggle.IsChecked) { Open-LiveOverlay }
             elseif ($script:Overlay) { $script:Overlay.Close() }
+            else { Stop-OsdWatcher }
         }
     } finally { Sync-OsdSwitch }
 })
@@ -3529,7 +3710,8 @@ $window.Add_PreviewKeyDown({
         $ui.SearchPanel.Visibility='Visible';$window.Dispatcher.BeginInvoke([Action]{$ui.GlobalSearch.Focus()})|Out-Null;$_.Handled=$true
     }elseif($_.Key -eq [Windows.Input.Key]::Escape -and $ui.SearchPanel.Visibility -eq 'Visible'){$ui.SearchPanel.Visibility='Collapsed';$_.Handled=$true}
 })
-$ui.SaveAppPrefs.Add_Click({Invoke-Ui '保存软件设置' {Save-Preferences;Apply-Theme $script:Preferences.Theme;$window.FontSize=13*$script:Preferences.Zoom/100}})
+$ui.SaveOsdOptions.Add_Click({Invoke-Ui '保存 OSD 设置' { Save-OsdOptions }})
+$ui.SaveAppPrefs.Add_Click({Invoke-Ui '保存软件设置' {Save-OsdOptions;Save-Preferences;Apply-Theme $script:Preferences.Theme;$window.FontSize=13*$script:Preferences.Zoom/100}})
 $ui.OpenDataDir.Add_Click({if(Test-Path -LiteralPath $script:AppDataDir){Start-Process explorer.exe -ArgumentList ('"'+$script:AppDataDir+'"')}})
 $ui.OpenAppLog.Add_Click({$logs=@((Join-Path $env:LOCALAPPDATA 'MyRDP\myrdp.log'),(Join-Path $env:LOCALAPPDATA 'MyRDP\launcher.log'))|Where-Object {Test-Path -LiteralPath $_};if($logs.Count){Start-Process notepad.exe -ArgumentList $logs}else{[void][Windows.MessageBox]::Show('尚无运行日志。')}})
 $ui.NetCsv.Add_Click({Invoke-Ui '导出网络采样' {Save-SamplesCsv $script:NetSamples 'MyRDP-Network.csv'}})
@@ -3549,13 +3731,16 @@ $ui.HostReport.Text = '尚未执行本机检查。'
 $ui.HostNotice.Text = '点击“检查”读取端口、防火墙和显卡状态。'
 $ui.ClientReport.Text = '暂无检测结果。请先选择一项网络检测。'
 $ui.SessionReport.Text = '进入会话诊断后再启动采样。'
+$script:OsdSeparate=$false
+$script:OsdLogin=$false
+try { Init-OsdOptions } catch { $ui.OsdRunState.Text=$_.Exception.Message }
 try { Init-Preferences } catch { $ui.Status.Text='软件偏好读取失败：'+$_.Exception.Message }
 $script:StartupStage=0
 $script:StartupReady=$false
 $script:StartupScheduled=$false
 $script:ProductTimer=New-Object Windows.Threading.DispatcherTimer
 $script:ProductTimer.Interval=[timespan]::FromSeconds(1)
-$script:ProductTimer.Add_Tick({if($script:StartupReady){try{Update-DirtyBadge}catch{}}})
+$script:ProductTimer.Add_Tick({if($script:StartupReady){try{Sync-OsdSwitch;Update-DirtyBadge}catch{}}})
 $window.Add_ContentRendered({
     if($script:StartupScheduled){return}
     $script:StartupScheduled=$true
@@ -3609,6 +3794,9 @@ $window.Add_ContentRendered({
                     $script:StartupReady=$true
                     $ui.Status.Text='就绪'
                     Complete-PanelTransfer
+                    if ($script:OsdSeparate) {
+                        try { Start-OsdWatcher } catch { $ui.Status.Text='独立 OSD 启动失败：'+$_.Exception.Message }
+                    }
                     $ui.DirtyIndicator.Text='无待应用修改'
                     $script:ProductTimer.Start()
                     if($script:Preferences.AutoCheck -and -not $script:Preferences.Pause -and -not $script:DidAutoCheck){
