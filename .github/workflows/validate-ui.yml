@@ -31,6 +31,28 @@ jobs:
           . ([scriptblock]::Create($init.Extent.Text))
           Initialize-SessionOsd
           if (!('MyRDP.Overlay' -as [type]) -or !('MyRDP.ConnectionBarControl' -as [type])) { throw 'OSD types missing' }
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          $maskType = [MyRDP.ConnectionBarControl].GetNestedType('BarMask',[Reflection.BindingFlags]::NonPublic)
+          $mask = [Activator]::CreateInstance($maskType,[object[]]@([int]$PID))
+          $probeForm = [Windows.Forms.Form]::new()
+          $probeForm.ShowInTaskbar = $false
+          $probeForm.Region = [Drawing.Region]::new([Drawing.Rectangle]::new(0,0,80,25))
+          $readRegion = [MyRDP.ConnectionBarControl].GetMethod('GetWindowRgn',[Reflection.BindingFlags]'Static,NonPublic')
+          $region = [MyRDP.ConnectionBarControl].GetMethod('CreateRectRgn',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,@(0,0,0,0))
+          try {
+            $hwnd = $probeForm.Handle
+            foreach ($n in 1..3) {
+              if (!$mask.Apply($hwnd)) { throw 'Could not mask test bar' }
+              $probeForm.Show()
+              if ($readRegion.Invoke($null,@($hwnd,$region)) -ne 1) { throw 'Bar repainted after Show' }
+              $probeForm.Hide()
+            }
+            if (!$mask.Restore($hwnd) -or $readRegion.Invoke($null,@($hwnd,$region)) -ne 2) { throw 'Bar shape not restored' }
+          } finally {
+            [void][MyRDP.ConnectionBarControl].GetMethod('DeleteObject',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,@($region))
+            $mask.Dispose()
+            $probeForm.Dispose()
+          }
           $barPanel = [MyRDP.ConnectionBarControl]::new($false)
           $probe = [MyRDP.ConnectionBarControl].GetMethod('StandalonePresent', [Reflection.BindingFlags]'NonPublic,Instance')
           try {
