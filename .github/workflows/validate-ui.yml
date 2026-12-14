@@ -323,3 +323,40 @@ jobs:
           $ui.DiagRedact.IsChecked=$true;$sample=Protect-DiagnosticText 'username: admin; address 192.168.1.20';if($sample -match 'admin' -or $sample.Contains('192.168.1.20')){throw 'Diagnostic redaction failed.'};$ui.DiagRedact.IsChecked=$false;$schemeLine=Get-ConnectionProfileLines;if($schemeLine -notcontains 'username:s:test-user'){throw 'Profile username export failed.'};$firstTitle=[string]$ui.PageTitle.Text;$ui.MainTabs.SelectedIndex=3;Update-PageHeader;if([string]::IsNullOrWhiteSpace($ui.PageTitle.Text) -or $ui.PageTitle.Text -eq $firstTitle){throw 'Page header did not follow navigation.'};$ui.MainTabs.SelectedIndex=0;Update-PageHeader;Write-Host 'Scheme whitelist, dirty state, theme, WTS, username, diagnostic redaction and dynamic page title binding passed.'
           $window.Close()
           Write-Host 'PowerShell syntax and WPF XAML validation passed.'
+      - name: Verify standalone OSD shortcut and launch
+        shell: powershell
+        run: |
+          $ErrorActionPreference='Stop'
+          $script:AppPath=(Resolve-Path 'RDP-Panel.ps1').Path
+          $tokens=$null
+          $errors=$null
+          $ast=[System.Management.Automation.Language.Parser]::ParseFile($script:AppPath,[ref]$tokens,[ref]$errors)
+          foreach ($node in $ast.EndBlock.Statements) {
+            if (($node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -in @('Get-OsdLink','Test-OsdLinkTarget','Set-OsdLink','Test-OsdWatcher')) -or
+              ($node -is [System.Management.Automation.Language.AssignmentStatementAst] -and $node.Left.Extent.Text -in @('$script:OsdExe','$script:OsdDescription','$script:OsdArgs','$script:OsdSignalName'))) {
+              . ([scriptblock]::Create($node.Extent.Text))
+            }
+          }
+          $file=Join-Path $env:RUNNER_TEMP 'MyRDP OSD.lnk'
+          $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+          try {
+            $original=$script:OsdArgs
+            $script:OsdArgs=$original.Replace('RDP-Panel.ps1','old.ps1')
+            Set-OsdLink $file $true
+            $script:OsdArgs=$original
+            if (Test-OsdLinkTarget $file) { throw 'Stale shortcut accepted' }
+            Set-OsdLink $file $true
+            if (!(Test-OsdLinkTarget $file)) { throw 'Shortcut repair failed' }
+            Start-Process -FilePath $file
+            [Threading.EventWaitHandle]$ready=$null
+            for ($i=0;$i -lt 60;$i++) {
+              if ([Threading.EventWaitHandle]::TryOpenExisting(('Local\MyRDP-WindowReceiver-'+$sid),[ref]$ready)) { break }
+              Start-Sleep -Milliseconds 500
+            }
+            if (!$ready) { throw 'Standalone OSD did not reach receiver initialization' }
+            $ready.Dispose()
+          } finally {
+            [void](Test-OsdWatcher -Stop)
+            Set-OsdLink $file $false
+          }
+          if (Test-Path $file) { throw 'Shortcut removal failed' }
