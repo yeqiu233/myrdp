@@ -356,6 +356,11 @@ jobs:
             if (!$ready) { throw 'Standalone OSD did not reach receiver initialization' }
             $ready.Dispose()
           } finally {
+            if (Test-Path $file) {
+              $shortcut=(New-Object -ComObject WScript.Shell).CreateShortcut($file)
+              Write-Host "Description=[$($shortcut.Description)] Arguments=[$($shortcut.Arguments)] Target=[$($shortcut.TargetPath)]"
+              Write-Host "Expected=[$script:OsdDescription] Args=[$script:OsdArgs] Target=[$script:OsdExe]"
+            }
             [void](Test-OsdWatcher -Stop)
             Set-OsdLink $file $false
           }
