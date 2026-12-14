@@ -332,11 +332,13 @@ jobs:
           $errors=$null
           $ast=[System.Management.Automation.Language.Parser]::ParseFile($script:AppPath,[ref]$tokens,[ref]$errors)
           foreach ($node in $ast.EndBlock.Statements) {
-            if (($node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -in @('Get-OsdLink','Test-OsdLinkTarget','Set-OsdLink','Test-OsdWatcher','New-OsdDefinition','Get-OsdTaskFolder','Get-OsdTask')) -or
+            if (($node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -in @('Install-OsdHost','Get-OsdLink','Test-OsdLinkTarget','Set-OsdLink','Test-OsdWatcher','New-OsdDefinition','Get-OsdTaskFolder','Get-OsdTask')) -or
               ($node -is [System.Management.Automation.Language.AssignmentStatementAst] -and $node.Left.Extent.Text -in @('$script:OsdExe','$script:OsdDescription','$script:OsdArgs','$script:OsdSignalName','$script:OsdSid','$script:OsdTaskName','$script:OsdTaskTag'))) {
               . ([scriptblock]::Create($node.Extent.Text))
             }
           }
+          $script:OsdExe=Join-Path $env:RUNNER_TEMP 'MyRDP.OSD.v1.exe'
+          Install-OsdHost
           $def=New-OsdDefinition
           if ($def.Triggers.Item(1).Delay -ne 'PT10S' -or $def.Principal.RunLevel -ne 0 -or $def.Principal.LogonType -ne 3) { throw 'Incorrect logon trigger or principal' }
           if ($def.Actions.Item(1).Arguments -cne $script:OsdArgs -or $def.Actions.Item(1).Path -ne $script:OsdExe) { throw 'Unexpected action' }
@@ -362,6 +364,8 @@ jobs:
             }
             if (!$ready) { throw 'Standalone OSD did not reach receiver initialization' }
             $ready.Dispose()
+            $log=Join-Path $env:LOCALAPPDATA 'MyRDP\myrdp.log'
+            if (!(Select-String -LiteralPath $log -SimpleMatch 'Console=False' -Quiet)) { throw 'Standalone process has a console' }
           } finally {
             if (Test-Path $file) {
               $shortcut=(New-Object -ComObject WScript.Shell).CreateShortcut($file)
