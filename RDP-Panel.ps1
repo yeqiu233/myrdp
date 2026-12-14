@@ -1,5 +1,5 @@
 ﻿# MyRDP
-$script:AppVersion = '1.1.66'
+$script:AppVersion = '1.1.67'
 $script:AppIconPngBase64 = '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'
 $ErrorActionPreference = 'Stop'
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
@@ -397,8 +397,6 @@ $nl = [Environment]::NewLine
 <Button x:Name="LiveStart" Content="开始监控" Style="{StaticResource Primary}" Tag="&#xE768;" ContentTemplate="{StaticResource ToolLabel}" HorizontalAlignment="Stretch" Padding="5,7" Margin="4,4"/>
 <Button x:Name="LiveStop" Content="停止" Tag="&#xE71A;" ContentTemplate="{StaticResource ToolLabel}" HorizontalAlignment="Stretch" Padding="5,7" Margin="4,4"/>
 <Button x:Name="LiveOverlay" Content="悬浮监控" Tag="&#xE8A7;" ContentTemplate="{StaticResource ToolLabel}" HorizontalAlignment="Stretch" Padding="5,7" Margin="4,4"/></UniformGrid><TextBlock Style="{StaticResource Hint}" Text="双击顶部数据切换精简与详细模式，滚轮调节透明度。采集异常请点「查看原始样本」。按 Ctrl + Alt + F10 或使用设置开关关闭。" TextWrapping="Wrap" Margin="0,0,0,8"/>
-<CheckBox x:Name="AutoDecode" Content="自动采样并共享本机解码状态" IsChecked="True" Margin="0,6,0,6"/>
-<WrapPanel><Button x:Name="DecodeToggle" Content="手动采样" ToolTip="在控制端运行，选择 mstsc 或 msrdc 进程，保存到被控端可访问的专用目录。"/><TextBlock x:Name="DecodeState" Style="{StaticResource Hint}" VerticalAlignment="Center"/></WrapPanel><TextBlock Style="{StaticResource Hint}" TextWrapping="Wrap" Text="两端运行 MyRDP，直连且已重定向控制端 C 盘时自动匹配。多连接可手动采样，双击悬浮窗解码行选择文件，右击恢复自动。"/>
 <UniformGrid Columns="2" Margin="-4,0,-4,0">
 <Button x:Name="LiveToggleRaw" Content="查看原始样本" Tag="&#xE8A5;" ContentTemplate="{StaticResource ToolLabel}" HorizontalAlignment="Stretch" Padding="5,7" Margin="4,4"/>
 <Button x:Name="LiveCsv" Content="导出 CSV" Tag="&#xE896;" ContentTemplate="{StaticResource ToolLabel}" HorizontalAlignment="Stretch" Padding="5,7" Margin="4,4"/></UniformGrid></StackPanel></Border>
@@ -2533,13 +2531,8 @@ public class Overlay:Form {
    }
   }catch(Exception ex){note+=" 备用源 "+ex.GetType().Name;}
  }
- string[] values=new string[8];
- string[] labels={"分辨率","编码耗时","编码格式","真彩模式","客户端解码","传输协议","网络丢包率","可用带宽"};
- static string lastFolder="";
- const string NoDecoder="未获取";
- public int ListenerPort=3389;
- volatile string decoder=NoDecoder,path="";
- int reading;
+ string[] values=new string[7];
+ string[] labels={"分辨率","编码耗时","编码格式","真彩模式","传输协议","网络丢包率","可用带宽"};
  long connect;
  DateTime check;
  string codec="未确认",color="未确认";
@@ -2670,47 +2663,6 @@ public class Overlay:Form {
   if(c444!=c420)color=c444?"4:4:4":"4:2:0";
   profileNote="事件 162 初始协商（"+(matched==1?"会话 ID":"时间匹配")+"） AVC="+avc+" Profile="+profile+" → "+codec+" / "+color;
  }
- public static string DecodeLabel(string mode){
-  // Only an explicit software decoder report can establish CPU decoding.
-  switch(mode){
-   case "gpu":return "GPU硬解";
-   case "cpu":return "CPU软解";
-   case "idle":return "暂无硬解活动";
-   case "na":return "计数器不可用";
-   default:return "采样格式无效";
-  }
- }
- void PollDecoder(){
-  string file=path;
-  if(Interlocked.Exchange(ref reading,1)!=0){decoder=file==""?NoDecoder:"等待控制端";return;}
-  string captured=session;long connection=connect;
-  if(file==""){
-   ThreadPool.QueueUserWorkItem(delegate{
-    string value=null;
-    try{value=DecodeBridge.Receive(ListenerPort);}catch(Exception){}
-    finally{
-     if(path=="" && captured==session && connection==connect)decoder=value??NoDecoder;
-     Interlocked.Exchange(ref reading,0);
-    }
-   });
-   return;
-  }
-  ThreadPool.QueueUserWorkItem(delegate{
-   string result="采样格式无效";
-   try{
-    using(var f=new FileStream(file,FileMode.Open,FileAccess.Read,FileShare.ReadWrite)){
-     if(f.Length==0){result="等待采样";return;}
-     if(f.Length>128)return;
-     using(var sr=new StreamReader(f)){
-      string[] data=sr.ReadToEnd().Trim().Split('|');long ticks;
-      if(data.Length==2 && long.TryParse(data[0],out ticks) && ticks>=0 && ticks<=DateTime.MaxValue.Ticks)
-       result=Math.Abs((DateTime.UtcNow-new DateTime(ticks,DateTimeKind.Utc)).TotalSeconds)<6
-        ? DecodeLabel(data[1]) : "采样过期或时钟不同步";
-     }
-    }
-   }catch(Exception){result="采样文件不可读";}finally{if(file==path)decoder=result;Interlocked.Exchange(ref reading,0);}
-  });
- }
  [DllImport("wtsapi32.dll",EntryPoint="WTSQuerySessionInformationW")]
  static extern bool Query(IntPtr server,int sessionId,int info,out IntPtr buffer,out int size);
  [DllImport("wtsapi32.dll")] static extern void WTSFreeMemory(IntPtr buffer);
@@ -2721,7 +2673,7 @@ public class Overlay:Form {
   if(!Query(IntPtr.Zero,-1,24,out ptr,out size)){note+=" WTS 统计不可用";last=0;return "--";}
   try{
    if(size<16)return "--";
-   long start=size>=208?Marshal.ReadInt64(ptr,size-40):0;if(start>0 && start!=connect){if(connect!=0){path="";decoder=NoDecoder;}connect=start;ResetSample();}
+   long start=size>=208?Marshal.ReadInt64(ptr,size-40):0;if(start>0 && start!=connect){connect=start;ResetSample();}
    uint current=unchecked((uint)Marshal.ReadInt32(ptr,12));
    long now=System.Diagnostics.Stopwatch.GetTimestamp();
    double seconds=(now-last)/(double)System.Diagnostics.Stopwatch.Frequency;
@@ -2745,7 +2697,7 @@ public class Overlay:Form {
  }
  DateTime started;
  void ClearMetrics(string reason){
-  fps=latency=rate="--";values=new string[8];Record(reason);Invalidate();
+  fps=latency=rate="--";values=new string[7];Record(reason);Invalidate();
  }
  void Tick(object sender,EventArgs e){
   if(Interlocked.Exchange(ref busy,1)!=0){
@@ -2756,14 +2708,13 @@ public class Overlay:Form {
   ThreadPool.QueueUserWorkItem(delegate{
    try{
     string id=CurrentName();
-    if(id!=session){session=id;connect=0;ResetSample();path="";decoder=NoDecoder;}
+    if(id!=session){session=id;connect=0;ResetSample();}
     if(id=="" || id=="Console"){
      BeginInvoke((MethodInvoker)delegate{ClearMetrics(id==""?"未检测到活动 RDP 会话":"本地 Console · 请在远程桌面内打开");});
      return;
     }
     note="";
     string r=Rate();
-    PollDecoder();
     var g=Read("Graphics");var n=Read("Network");
     Profile();
     double tcp=Get(n,"TCPSentRate"),udp=Get(n,"UDPSentRate"),loss=Get(n,"LossRate");
@@ -2776,11 +2727,10 @@ public class Overlay:Form {
     if(loss<0 || loss>100)note+=" 丢包率不可用";
     if(Get(n,"CurrentTCPBandwidth")<=0 && Get(n,"CurrentUDPBandwidth")<=0)note+=" 无带宽估计";
     if(r=="--" && tcp>=0 && udp>=0)r=((tcp+udp)/1000000).ToString("0.00");
-    var a=new string[]{"",Metric(Get(g,"AverageEncodingTime")," ms"),codec,color,decoder,protocol,
+    var a=new string[]{"",Metric(Get(g,"AverageEncodingTime")," ms"),codec,color,protocol,
      loss<=100?Metric(loss," %"):"--",
      Channels(Get(n,"CurrentTCPBandwidth")/1000,Get(n,"CurrentUDPBandwidth")/1000," Mbps")};
     string report=id+" "+note+" "+profileNote;
-    if(path!="" && (decoder.Contains("过期") || decoder.Contains("不可读")))report+=" "+decoder;
     if(CurrentName()!=id || (DateTime.UtcNow-started).TotalSeconds>5){
      ResetSample();BeginInvoke((MethodInvoker)delegate{ClearMetrics("会话变化或采样超时，正在重新匹配");});return;
     }
@@ -2815,12 +2765,6 @@ public class Overlay:Form {
   float y=e.Y/scale;
   if(inactive)return;
   if(y<BarHeight){compact=!compact;FitPanel();return;}
-  if(y<DetailTop+4*RowHeight || y>=DetailTop+5*RowHeight)return;
-  using(var dlg=new OpenFileDialog()){
-   if(lastFolder!="")dlg.InitialDirectory=lastFolder;
-   dlg.FileName="RdpDecode.txt";dlg.Filter="RDP 解码采样|*.txt";dlg.Title="选择控制端重定向目录中的 RdpDecode.txt";
-   if(dlg.ShowDialog(this)==DialogResult.OK){lastFolder=Path.GetDirectoryName(dlg.FileName);path=dlg.FileName;decoder="等待采样";}
-  }
  }
  public Overlay(){
   FormBorderStyle=FormBorderStyle.None;ControlBox=false;TopMost=true;ShowInTaskbar=false;
@@ -2833,12 +2777,6 @@ public class Overlay:Form {
   Cursor=Cursors.SizeAll;
   MouseDown+=delegate(object o,MouseEventArgs e){if(e.Button==MouseButtons.Left)anchor=e.Location;};
   MouseMove+=delegate(object o,MouseEventArgs e){if(e.Button==MouseButtons.Left && Capture)Location=new Point(Left+e.X-anchor.X,Top+e.Y-anchor.Y);};
-  MouseClick+=delegate(object sender,MouseEventArgs e){
-   float y=e.Y/scale;
-   if(!compact && !inactive && e.Button==MouseButtons.Right && y>=DetailTop+4*RowHeight && y<DetailTop+5*RowHeight){
-    path="";decoder=NoDecoder;Invalidate();
-   }
-  };
   MouseWheel+=delegate(object o,MouseEventArgs e){Opacity=Math.Min(1,Math.Max(.55,Opacity+.05*Math.Sign(e.Delta)));};
   Shown+=delegate{hot=RegisterHotKey(Handle,1,0x4003,(uint)Keys.F10);clock.Interval=1000;clock.Tick+=Tick;clock.Start();Tick(null,null);};
   FormClosed+=delegate{clock.Stop();clock.Dispose();if(hot)UnregisterHotKey(Handle,1);};
@@ -2879,138 +2817,12 @@ public class Overlay:Form {
    g.DrawLine(line,15,60,321,60);
    Rectangle b=Screen.FromControl(this).Bounds;
    values[0]=b.Width+" × "+b.Height+(Screen.AllScreens.Length>1?"（所在屏）":"");
-   values[4]=decoder;
    for(int i=0;i<labels.Length;i++){
     int y=DetailTop+i*RowHeight;
     Label(g,labels[i],small,muted,14,y,99,RowHeight,StringAlignment.Near);
-    Label(g,values[i]??"--",small,i==4?(decoder==NoDecoder?muted:accent):Brushes.White,113,y,209,RowHeight,StringAlignment.Far);
+    Label(g,values[i]??"--",small,Brushes.White,113,y,209,RowHeight,StringAlignment.Far);
    }
   }
- }
-}
-// Ephemeral local status only. No listener, no changes to redirection policy.
-public sealed class DecodeBridge : IDisposable {
- const string Name="MyRDP-Decode-v1.tmp";
- readonly ManualResetEvent quit=new ManualResetEvent(false);
- public volatile string State="等待远程桌面连接";
- public DecodeBridge(){ThreadPool.QueueUserWorkItem(Run);}
- public void Dispose(){quit.Set();}
- static string Key(System.Net.IPEndPoint client,System.Net.IPEndPoint host){
-  using(var sha=System.Security.Cryptography.SHA256.Create()){
-   return BitConverter.ToString(sha.ComputeHash(System.Text.Encoding.ASCII.GetBytes(client.ToString()+"|"+host.ToString()))).Replace("-","");
-  }
- }
- public static string Receive(int port){
-  // Never accept a path, PID or instruction from a redirected file.
-  byte[] buffer=new byte[128];int used=0;
-  using(var f=new FileStream(@"\\tsclient\C\ProgramData\"+Name,FileMode.Open,FileAccess.Read,FileShare.ReadWrite|FileShare.Delete)){
-   if(f.Length<1 || f.Length>=buffer.Length)return null;
-   int n;
-   while(used<buffer.Length && (n=f.Read(buffer,used,buffer.Length-used))>0)used+=n;
-  }
-  string[] fields=System.Text.Encoding.ASCII.GetString(buffer,0,used).Split('|');
-  long ticks;
-  if(fields.Length!=3 || !long.TryParse(fields[0],out ticks) || ticks<0 ||
-     Math.Abs(DateTime.UtcNow.Ticks-ticks)>TimeSpan.TicksPerSecond*6)return null;
-  if(fields[1]!="gpu" && fields[1]!="idle" && fields[1]!="na")return null;
-  foreach(var tcp in System.Net.NetworkInformation.IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpConnections()){
-   if(tcp.State==System.Net.NetworkInformation.TcpState.Established && tcp.LocalEndPoint.Port==port &&
-      fields[2]==Key(tcp.RemoteEndPoint,tcp.LocalEndPoint))return Overlay.DecodeLabel(fields[1]);
-  }
-  return null;
- }
- static string FindConnection(out int pid){
-  pid=0;
-  int sid;using(var self=Process.GetCurrentProcess())sid=self.SessionId;
-  bool ambiguous=false;
-  foreach(string name in new string[]{"mstsc","msrdc"}){
-   foreach(Process p in Process.GetProcessesByName(name))using(p){
-    if(p.SessionId!=sid || pid!=0)ambiguous=true;
-    else pid=p.Id;
-   }
-  }
-  if(ambiguous){pid=-1;return null;}
-  if(pid==0)return null;
-  string key=null;
-  using(var q=new ManagementObjectSearcher(@"root\StandardCimv2","SELECT LocalAddress,LocalPort,RemoteAddress,RemotePort FROM MSFT_NetTCPConnection WHERE State=5 AND OwningProcess="+pid))
-  using(var rows=q.Get()){
-   foreach(ManagementObject row in rows)using(row){
-    if(key!=null){pid=-1;return null;}
-    var local=new System.Net.IPEndPoint(System.Net.IPAddress.Parse((string)row["LocalAddress"]),Convert.ToInt32(row["LocalPort"]));
-    var target=new System.Net.IPEndPoint(System.Net.IPAddress.Parse((string)row["RemoteAddress"]),Convert.ToInt32(row["RemotePort"]));
-    key=Key(local,target);
-   }
-  }
-  return key;
- }
- void Run(object ignored){
-  var old=new Dictionary<string,ulong>();
-  string previous=null;
-  FileStream output=null;
-  try{
-   do{
-    try{
-     int pid;string key=FindConnection(out pid);
-     if(key!=previous){old.Clear();previous=key;}
-     if(key==null){
-      if(output!=null){output.Dispose();output=null;}
-      State=pid<0?"多连接，请手动采样":"等待远程桌面连接";
-     }else{
-      string mode=DecodeSampler.Sample(pid,ref old);
-      if(quit.WaitOne(0))break;
-      if(output==null)output=new FileStream(@"C:\ProgramData\"+Name,FileMode.CreateNew,FileAccess.Write,FileShare.Read,128,FileOptions.DeleteOnClose);
-      byte[] data=System.Text.Encoding.ASCII.GetBytes(DateTime.UtcNow.Ticks+"|"+mode+"|"+key);
-      output.Position=0;output.Write(data,0,data.Length);output.SetLength(data.Length);output.Flush();
-      State="本机采样 · "+Overlay.DecodeLabel(mode);
-     }
-    }catch(Exception){
-     if(output!=null){output.Dispose();output=null;}
-     old.Clear();State="自动采样不可用，可手动采样";
-    }
-   }while(!quit.WaitOne(previous==null?3000:1500));
-  }finally{if(output!=null)output.Dispose();}
- }
-}
-public sealed class DecodeSampler : IDisposable {
- internal static string Sample(int pid,ref Dictionary<string,ulong> old){
-   var now=new Dictionary<string,ulong>();
-   string status="na";
-   try{
-    using(var q=new ManagementObjectSearcher("SELECT Name,RunningTime FROM Win32_PerfRawData_GPUPerformanceCounters_GPUEngine WHERE Name LIKE 'pid_"+pid+"_%VideoDecode%'"))
-    using(var list=q.Get()){
-     foreach(ManagementObject row in list)using(row){
-      string key=(string)row["Name"];ulong prev;if(!key.StartsWith("pid_"+pid+"_"))continue;
-      ulong value=Convert.ToUInt64(row["RunningTime"]);now[key]=value;
-      if(old.TryGetValue(key,out prev)){
-       if(value>prev)status="gpu";else if(status=="na")status="idle";
-      }
-     }
-    }
-   }catch(Exception){status="na";}
-   old=now;
-   return status;
- }
- volatile bool stop;
- public volatile string State="等待采样";
- public void Dispose(){stop=true;}
- public DecodeSampler(int pid,string file){
-  var p=Process.GetProcessById(pid);
-  if((p.ProcessName!="mstsc" && p.ProcessName!="msrdc") || p.SessionId!=Process.GetCurrentProcess().SessionId)
-   throw new InvalidOperationException("请选择当前用户会话内的远程桌面进程");
-  ThreadPool.QueueUserWorkItem(delegate{
-   try{using(p){
-  var old=new Dictionary<string,ulong>();
-  while(!stop && !p.HasExited){
-   string status=Sample(pid,ref old);
-
-    if(stop)return;
-    File.WriteAllText(file,DateTime.UtcNow.Ticks+"|"+status);
-    State=status=="gpu"?"检测到 GPU 解码":status=="idle"?"暂无硬解活动":"暂无计数器";
-    Thread.Sleep(1000);
-   }
-   State="进程已结束";
-   }}catch(Exception){State="采样中断，请检查路径";}
-  });
  }
 }
 }
@@ -3039,7 +2851,6 @@ function Open-LiveOverlay {
     }
     try {
         $w=New-Object MyRDP.Overlay
-        $w.ListenerPort=Get-RdpPort
         $w.Add_FormClosed({ Close-OsdMonitor })
         $script:Overlay=$w
         $w.Show()
@@ -3058,65 +2869,6 @@ $ui.OsdToggle.Add_Click({
         }
     } finally { Sync-OsdSwitch }
 })
-$script:DecoderJob=$null
-$script:AutoBridge=$null
-function Stop-AutoDecode {
-    if ($script:AutoBridge) { $script:AutoBridge.Dispose(); $script:AutoBridge=$null }
-}
-$ui.AutoDecode.Add_Unchecked({ Stop-AutoDecode; $ui.DecodeState.Text='' })
-$script:DecoderClock=New-Object Windows.Threading.DispatcherTimer
-$script:DecoderClock.Interval=[TimeSpan]::FromSeconds(1)
-$script:DecoderClock.Add_Tick({
-    if ($script:DecoderJob) {
-        $ui.DecodeState.Text=$script:DecoderJob.State
-        if ($script:DecoderJob.State -eq '进程已结束') { Stop-DecodeSampler }
-        return
-    }
-    if (!$ui.AutoDecode.IsChecked -or !$script:StartupReady) { return }
-    try {
-        if (!$script:AutoBridge) {
-            if (!(Get-Process -Name mstsc,msrdc -ErrorAction SilentlyContinue)) { return }
-            Initialize-SessionOsd
-            $script:AutoBridge=[MyRDP.DecodeBridge]::new()
-        }
-        $ui.DecodeState.Text=$script:AutoBridge.State
-    } catch { $ui.AutoDecode.IsChecked=$false; $ui.DecodeState.Text='自动采样不可用' }
-})
-$script:DecoderClock.Start()
-function Stop-DecodeSampler {
-    if ($script:DecoderJob) { $script:DecoderJob.Dispose(); $script:DecoderJob=$null }
-    $ui.DecodeToggle.Content='手动采样'
-    $ui.DecodeState.Text=''
-}
-$ui.DecodeToggle.Add_Click({ Invoke-Ui '手动采样' {
-    if ($script:DecoderJob) { Stop-DecodeSampler; return }
-    $sid=[Diagnostics.Process]::GetCurrentProcess().SessionId
-    $clients=@(Get-Process -Name mstsc,msrdc -ErrorAction SilentlyContinue | Where-Object { $_.SessionId -eq $sid })
-    if (!$clients.Count) { throw '请在控制端建立远程桌面连接后，再在控制端的 MyRDP 中开启采样。' }
-    $client=$clients[0]
-    if ($clients.Count -gt 1) {
-        Add-Type -AssemblyName Microsoft.VisualBasic
-        $choices=($clients | ForEach-Object { "$($_.Id)   $($_.MainWindowTitle)" }) -join [Environment]::NewLine
-        $answer=[Microsoft.VisualBasic.Interaction]::InputBox($choices,'输入要采样的远程桌面进程 PID')
-        if (!$answer) { return }
-        $client=$clients | Where-Object { [string]$_.Id -eq $answer.Trim() } | Select-Object -First 1
-        if (!$client) { throw '请选择列表中的进程。' }
-    }
-    $dlg=New-Object Microsoft.Win32.SaveFileDialog
-    $dlg.Title="选择用于共享解码状态的专用目录 · PID $($client.Id)"
-    $dlg.Filter='解码状态 (*.txt)|*.txt'
-    $dlg.FileName='RdpDecode.txt'
-    if ($script:PreviousDecodeFile) { $dlg.FileName=$script:PreviousDecodeFile }
-    if (!$dlg.ShowDialog($window)) { return }
-    Initialize-SessionOsd
-    $script:DecoderJob=[MyRDP.DecodeSampler]::new($client.Id,$dlg.FileName)
-    Stop-AutoDecode
-    $script:PreviousDecodeFile=$dlg.FileName
-    $ui.DecodeToggle.Content='停止解码采样'
-    $ui.DecodeState.Text='等待采样'
-    $script:DecoderClock.Start()
-} })
-$window.Add_Closed({ $script:DecoderClock.Stop(); Stop-AutoDecode; Stop-DecodeSampler })
 
 $script:MonitorTimer=New-Object Windows.Threading.DispatcherTimer
 $script:MonitorTimer.Interval=[TimeSpan]::FromMilliseconds(250)
@@ -3303,7 +3055,7 @@ $script:Palette=@{
     Accent=@('#2563EB','#4C8DFF')
     LightText=@('#FFFFFF','#FFFFFF')
 }
-$script:Preferences=[ordered]@{Theme='system';Zoom=100;Remember=$true;AutoDecode=$true;AutoCheck=$true;Pause=$false;Bounds=$null;Maximized=$false;LayoutVersion=2}
+$script:Preferences=[ordered]@{Theme='system';Zoom=100;Remember=$true;AutoCheck=$true;Pause=$false;Bounds=$null;Maximized=$false;LayoutVersion=2}
 $script:DirtyBaseline=@{}
 $script:SchemeSelected=$null
 $script:SavedSchemes=@()
@@ -3467,7 +3219,6 @@ function Save-Preferences {
     $script:Preferences.Theme=[string]$ui.AppTheme.SelectedItem.Tag
     $script:Preferences.Zoom=[int]$ui.AppZoom.SelectedItem.Tag
     $script:Preferences.Remember=[bool]$ui.RememberWindow.IsChecked
-    $script:Preferences.AutoDecode=[bool]$ui.AutoDecode.IsChecked
     $script:Preferences.AutoCheck=[bool]$ui.AutoCheck.IsChecked
     $script:Preferences.Pause=[bool]$ui.PauseUpdate.IsChecked
     if ($script:Preferences.Remember) {
@@ -3483,7 +3234,7 @@ function Init-Preferences {
         if ($p) {
             if ($p.Theme -in @('system','light','dark','gradient-ocean','gradient-aurora','gradient-mint','gradient-sunset')) {$script:Preferences.Theme=$p.Theme}
             if ($p.Zoom -in @(90,100,110,125,150)) {$script:Preferences.Zoom=[int]$p.Zoom}
-            foreach ($k in @('Remember','AutoCheck','AutoDecode','Pause','Maximized')) {if ($p.$k -is [bool]) {$script:Preferences[$k]=$p.$k}}
+            foreach ($k in @('Remember','AutoCheck','Pause','Maximized')) {if ($p.$k -is [bool]) {$script:Preferences[$k]=$p.$k}}
             $storedLayoutVersion=if ($p.PSObject.Properties['LayoutVersion']) {[int]$p.LayoutVersion} else {0}
             if ($storedLayoutVersion -lt 2) {
                 $script:Preferences.Bounds=$null
@@ -3497,7 +3248,6 @@ function Init-Preferences {
     Add-Options $ui.AppTheme @(, @('跟随系统','system'); , @('浅色','light'); , @('深色','dark'); , @('深海蓝渐变','gradient-ocean'); , @('极光紫渐变','gradient-aurora'); , @('薄荷青渐变','gradient-mint'); , @('落日暖橙渐变','gradient-sunset'))
     Add-Options $ui.AppZoom @(, @('90%',90); , @('100%',100); , @('110%',110); , @('125%',125); , @('150%',150))
     Select-Value $ui.AppTheme $script:Preferences.Theme; Select-Value $ui.AppZoom $script:Preferences.Zoom
-    $ui.AutoDecode.IsChecked=$script:Preferences.AutoDecode
     $ui.RememberWindow.IsChecked=$script:Preferences.Remember; $ui.AutoCheck.IsChecked=$script:Preferences.AutoCheck; $ui.PauseUpdate.IsChecked=$script:Preferences.Pause
     $window.FontSize=13*$script:Preferences.Zoom/100
     Apply-Theme $script:Preferences.Theme
