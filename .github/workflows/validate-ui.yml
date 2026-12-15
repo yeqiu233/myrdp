@@ -61,6 +61,23 @@ jobs:
               if (!$probe.Invoke($barPanel,$null) -or $probe.Invoke($barOsd,$null)) { throw 'OSD receiver ownership failed' }
               $barOsd.SetExitKey('F8')
               $barOsd.ReceiveRequests($true)
+              $flags=[Reflection.BindingFlags]'Instance,NonPublic'
+              $send=[MyRDP.Overlay].GetMethod('SendRequest',[Reflection.BindingFlags]'Static,NonPublic')
+              $read=[MyRDP.ConnectionBarControl].GetMethod('ReadRequest',$flags)
+              $check=[MyRDP.ConnectionBarControl].GetMethod('CheckRequest',$flags)
+              $pending=[MyRDP.ConnectionBarControl].GetField('pending',$flags)
+              foreach ($receiver in @($barOsd,$barPanel)) {
+                $receiver.ReceiveRequests($true)
+                foreach ($entry in @{'MyRDP.ShowBar.v1'=1;'MyRDP.HideBar.v1'=2;'MR.Show.v1'=1;'MR.Hide.v1'=2}.GetEnumerator()) {
+                  $send.Invoke($null,@($entry.Key))
+                  if ($read.Invoke($receiver,$null) -ne $entry.Value) { throw 'Unexpected bar request' }
+                  if ($check.Invoke($receiver,@(0))) { throw 'Applied request without foreground client' }
+                  if (!$pending.GetValue($receiver).IsRunning) { throw 'Dropped pending request' }
+                }
+                $receiver.ReceiveRequests($false)
+                if ($pending.GetValue($receiver).IsRunning) { throw 'Request survived disabled receiver' }
+              }
+              [Windows.Forms.Clipboard]::Clear()
               $barOsd.SetDefault($true)
             } finally { $barOsd.Dispose() }
             if ($probe.Invoke($barPanel,$null)) { throw 'Panel receiver handoff failed' }
