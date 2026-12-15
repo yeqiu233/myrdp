@@ -53,6 +53,51 @@ jobs:
             $mask.Dispose()
             $probeForm.Dispose()
           }
+          # Build a synthetic RDP window tree in this test process, never contact a real client.
+          Add-Type -TypeDefinition @'
+          using System;
+          using System.Runtime.InteropServices;
+          public static class TestRdpWindows {
+            [StructLayout(LayoutKind.Sequential,CharSet=CharSet.Unicode)]
+            struct WC {
+              public uint style;
+              public IntPtr proc;
+              public int extra1,extra2;
+              public IntPtr module,icon,cursor,brush,menu;
+              public string name;
+            }
+            [DllImport("kernel32.dll",CharSet=CharSet.Unicode)] static extern IntPtr GetModuleHandle(string name);
+            [DllImport("kernel32.dll",CharSet=CharSet.Ansi,ExactSpelling=true)] static extern IntPtr GetProcAddress(IntPtr module,string name);
+            [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern ushort RegisterClass(ref WC wc);
+            [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern IntPtr CreateWindowEx(int ex,string cls,string caption,uint style,int x,int y,int w,int h,IntPtr parent,IntPtr menu,IntPtr module,IntPtr args);
+            [DllImport("user32.dll")] public static extern bool DestroyWindow(IntPtr hwnd);
+            public static IntPtr Make(string cls,IntPtr parent){
+              var wc=new WC{module=GetModuleHandle(null),name=cls,proc=GetProcAddress(GetModuleHandle("user32.dll"),"DefWindowProcW")};
+              RegisterClass(ref wc);
+              var h=CreateWindowEx(0,cls,"",parent==IntPtr.Zero?0x80000000u:0x40000000u,0,0,160,25,parent,IntPtr.Zero,wc.module,IntPtr.Zero);
+              if(h==IntPtr.Zero)throw new Exception("Cannot create synthetic RDP window");
+              return h;
+            }
+          }
+          '@
+          $frame=[TestRdpWindows]::Make('TscShellContainerClass',[IntPtr]::Zero)
+          $hostWindow=[TestRdpWindows]::Make('TestBarHost',[IntPtr]::Zero)
+          $client=[MyRDP.ConnectionBarControl]::new($false)
+          $update=[MyRDP.ConnectionBarControl].GetMethod('UpdateBars',[Reflection.BindingFlags]'NonPublic,Instance')
+          $region=[MyRDP.ConnectionBarControl].GetMethod('CreateRectRgn',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,@(0,0,0,0))
+          try {
+            $first=[TestRdpWindows]::Make('BBarWindowClass',$hostWindow)
+            if (!$update.Invoke($client,@([int]$PID,$true,$true)) -or $readRegion.Invoke($null,@($first,$region)) -ne 1) { throw 'Hide failed' }
+            $second=[TestRdpWindows]::Make('BBarWindowClass',$hostWindow)
+            [void][TestRdpWindows]::DestroyWindow($first)
+            if (!$update.Invoke($client,@([int]$PID,$false,$null)) -or $readRegion.Invoke($null,@($second,$region)) -ne 1) { throw 'Mask lost after native bar recreation' }
+            if (!$update.Invoke($client,@([int]$PID,$true,$false)) -or $readRegion.Invoke($null,@($second,$region)) -eq 1) { throw 'Show failed' }
+          } finally {
+            $client.Dispose()
+            [void][TestRdpWindows]::DestroyWindow($hostWindow)
+            [void][TestRdpWindows]::DestroyWindow($frame)
+            [void][MyRDP.ConnectionBarControl].GetMethod('DeleteObject',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,@($region))
+          }
           $barPanel = [MyRDP.ConnectionBarControl]::new($false)
           $probe = [MyRDP.ConnectionBarControl].GetMethod('StandalonePresent', [Reflection.BindingFlags]'NonPublic,Instance')
           try {
